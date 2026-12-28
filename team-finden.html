@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101722">
+<title>BadminOne · Team finden</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261102">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
+<link rel="stylesheet" href="assets/css/turniere.css?v=20261214-3">
+<link rel="stylesheet" href="assets/css/team-finden.css?v=20261220-1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/team-finden.js?v=20261220-1" defer></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation"><div class="pn-brandbar"><a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a><div class="pn-actions"><div class="pn-profile-wrap"><button class="pn-profile-btn" type="button" data-auth-open="login" aria-label="Anmelden / Profil" title="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button></div></div></div><div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div></nav>
+<main class="page tournaments-page team-discovery-page">
+<section class="welcome tournaments-hero"><div class="welcome-copy"><p class="eyebrow">TURNIERE · TEAMFINDUNG</p><h1>Team finden</h1><p>Finde vollständige oder unvollständige Mannschaften und einzelne Spieler für veröffentlichte Mannschaftswettbewerbe. Persönliche Teilnehmerdaten bleiben geschützt.</p></div><div class="welcome-mark" aria-hidden="true">🤝</div></section>
+<div id="teamBoardMessage" class="tournament-message" role="status" aria-live="polite">Turniere werden geladen …</div>
+<section class="tournament-filter-panel" id="teamBoardPanel" hidden>
+ <div class="tournament-section-head"><div><p class="eyebrow">PASSENDE MANNSCHAFTEN</p><h2>Teilnehmer suchen</h2><p class="tournament-muted">Die Übersicht zeigt nur Teambezeichnung, Wettbewerb und Anzahl gemeldeter Personen – keine Namen oder Kontaktdaten.</p></div><span class="tournament-section-mark">🏸</span></div>
+ <div class="team-discovery-filters">
+  <div class="tournament-field"><label for="teamTournament">Turnier</label><select id="teamTournament"><option value="">Turnier auswählen …</option></select></div>
+  <div class="tournament-field"><label for="teamSearch">Suche</label><input id="teamSearch" type="search" placeholder="Team oder Wettbewerb …"></div>
+  <div class="tournament-field"><label for="teamField">Spielstärkefeld</label><select id="teamField"><option value="">Alle Felder</option></select></div>
+  <div class="tournament-field"><label for="teamEntryType">Meldungsart</label><select id="teamEntryType"><option value="">Alle</option><option value="full_team">Vollständiges Team</option><option value="partial_team">Team sucht Ergänzung</option><option value="individual">Einzelspieler sucht Team</option></select></div>
+ </div>
+ <div id="teamDiscoveryResults" class="team-discovery-results"><p class="tournament-muted">Bitte wähle ein Turnier.</p></div>
+</section>
+<section class="tournament-filter-panel team-discovery-note"><strong>Wie geht es weiter?</strong><p>Kontaktanfragen, interne Nachrichten und das Zusammenführen von Meldungen werden im nächsten Ausbauschritt ergänzt. Eine Zusammenführung wird später nur nach Zustimmung der beteiligten Seiten möglich sein.</p></section>
+</main>
+<footer class="footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/auth-popup.js?v=20261102"></script><script src="assets/js/shared-nav.js?v=20261104-adminnav3"></script>
+</body></html>

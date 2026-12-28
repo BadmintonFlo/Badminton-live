@@ -1,0 +1,213 @@
+.stats-page{max-width:1200px;margin:0 auto;padding:26px 18px 40px;color:var(--text,#e8eef7)}
+.stats-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 26px;margin:0 0 18px;border:1px solid #344b63;border-radius:20px;background:linear-gradient(125deg,#18324a,#1c405b 65%,#1b3147);color:#f1f7ff}
+.stats-hero h1{margin:0 0 8px;font-size:clamp(25px,4vw,34px);line-height:1.15;color:#fff}
+.stats-hero p:not(.stats-eyebrow){max-width:760px;margin:0;color:#c5d6e7;line-height:1.55}
+.stats-eyebrow{margin:0 0 7px;color:#80bce9;font-size:11px;font-weight:850;letter-spacing:1.2px}
+.stats-hero-icon{font-size:clamp(38px,7vw,66px);opacity:.9}
+.stats-card{margin:0 0 16px;padding:20px;border:1px solid #344357;border-radius:17px;background:#182332;color:#e8eef7;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:0}
+.stats-card h2{margin:0 0 13px;color:#f1f5fb;font-size:19px}
+.stats-muted,.stats-small{color:#b8c7d8;font-size:13px;line-height:1.5}
+.stats-login{max-width:480px;margin:32px auto;padding:24px}
+.stats-login label{display:block;margin:12px 0 5px;font-size:13px;font-weight:700;color:#d9e5f2}
+.stats-login input,.stats-controls select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #46566c;border-radius:10px;background:#111b28;color:#e8eef7;font:inherit}
+.stats-login button{width:100%;margin-top:16px;min-height:44px;border:0;border-radius:10px;background:#247bb5;color:white;font:inherit;font-weight:800;cursor:pointer}
+.stats-login button:hover{background:#2d8bca}
+.stats-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.stats-section-head h2{margin:0 0 5px}
+.stats-section-head .stats-muted{margin:0}
+.stats-toolbar{padding-bottom:18px}
+.stats-toolbar .stats-section-head{align-items:center}
+.stats-toolbar .secondary{padding:10px 14px;border:1px solid #46566c;border-radius:10px;background:#26364a;color:#e8eef7;font:inherit;font-weight:750;cursor:pointer}
+.stats-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.stats-controls label{display:block;margin:0 0 6px;color:#c7d4e3;font-size:12px;font-weight:750}
+.stats-controls select{margin:0}
+.stats-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.stats-kpi{min-width:0;padding:14px;border:1px solid #34485f;border-radius:13px;background:#1d2b3c}
+.stats-kpi .label{color:#b8c7d8;font-size:12px;line-height:1.35}
+.stats-kpi .value{margin-top:5px;color:#f4f8ff;font-size:clamp(20px,2.5vw,27px);font-weight:850;overflow-wrap:anywhere}
+.stats-grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stats-grid-two .stats-card{margin-bottom:16px}
+.stats-statline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #344357;color:#dce6f1}
+.stats-statline:last-child{border-bottom:0}
+.stats-statline strong{color:#fff;font-variant-numeric:tabular-nums}
+.stats-progress{display:block;width:100%;height:12px;margin:12px 0 4px;overflow:hidden;border:0;border-radius:99px;background:#2a394c;accent-color:#3b9bd8}
+.stats-progress::-webkit-progress-bar{border-radius:99px;background:#2a394c}
+.stats-progress::-webkit-progress-value{border-radius:99px;background:#3b9bd8}
+.stats-progress::-moz-progress-bar{border-radius:99px;background:#3b9bd8}
+.stats-note{margin-top:10px}
+.stats-team-note{margin-top:14px}
+.stats-table-wrap{width:100%;overflow-x:auto;margin-top:14px;border:1px solid #344357;border-radius:12px}
+.stats-table{width:100%;min-width:680px;border-collapse:collapse;color:#e8eef7}
+.stats-table th,.stats-table td{padding:11px 10px;border-bottom:1px solid #344357;text-align:left;white-space:nowrap}
+.stats-table th{background:#223248;color:#c6d7e8;font-size:11px;font-weight:850;letter-spacing:.4px;text-transform:uppercase}
+.stats-table td{background:transparent;font-size:13px}
+.stats-table tbody tr:nth-child(even){background:#1d2b3b}
+.stats-table tbody tr:last-child td{border-bottom:0}
+.stats-table td.good{color:#78dfb0;font-weight:800}
+.stats-table td.bad{color:#ff9c9c;font-weight:800}
+.stats-pill{display:inline-block;padding:4px 9px;border:1px solid #40546b;border-radius:999px;background:#26364a;color:#e5eef8;font-size:11px;font-weight:750}
+.stats-message{margin-top:12px;padding:11px 13px;border:1px solid #40546b;border-radius:10px;background:#223248;color:#e8eef7;font-size:13px}
+.stats-message.bad{border-color:#75464a;background:#482729;color:#ffd1d1}
+.stats-message.ok{border-color:#28624e;background:#153d32;color:#b9f4d8}
+.stats-footer{padding:10px 0 0;color:#8fa2b8;text-align:center;font-size:12px}
+.stats-page .hidden{display:none!important}
+#playerView{margin-top:0}
+@media(max-width:900px){.stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.stats-page{padding:16px 12px 30px}.stats-hero{padding:19px 17px}.stats-hero-icon{display:none}.stats-card{padding:15px}.stats-grid-two{grid-template-columns:1fr;gap:0}.stats-controls{grid-template-columns:1fr}.stats-section-head{align-items:flex-start}.stats-table{min-width:620px}}
+/* Klassen der wiederhergestellten Statistik-Auswertung */
+.stats-page .kpi{min-width:0;padding:14px;border:1px solid #34485f;border-radius:13px;background:#1d2b3c}
+.stats-page .kpi .label{color:#b8c7d8;font-size:12px;line-height:1.35}
+.stats-page .kpi .value{margin-top:5px;color:#f4f8ff;font-size:clamp(20px,2.5vw,27px);font-weight:850;overflow-wrap:anywhere}
+.stats-page .statline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #344357;color:#dce6f1}
+.stats-page .statline:last-child{border-bottom:0}
+.stats-page .statline strong{color:#fff;font-variant-numeric:tabular-nums}
+.stats-page .pill{display:inline-block;padding:4px 9px;border:1px solid #40546b;border-radius:999px;background:#26364a;color:#e5eef8;font-size:11px;font-weight:750}
+.stats-page .msg{margin-top:12px;padding:11px 13px;border:1px solid #40546b;border-radius:10px;background:#223248;color:#e8eef7;font-size:13px}
+.stats-page .msg.bad{border-color:#75464a;background:#482729;color:#ffd1d1}
+.stats-page .msg.ok{border-color:#28624e;background:#153d32;color:#b9f4d8}
+.stats-page .small{color:#b8c7d8;font-size:12px;line-height:1.5}
+.stats-page .empty{color:#b8c7d8;padding:10px 0}
+
+.stats-compare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+.stats-compare-controls label{display:block;margin:0 0 6px;color:#c7d4e3;font-size:12px;font-weight:750}
+.stats-compare-controls select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #46566c;border-radius:10px;background:#111b28;color:#e8eef7;font:inherit}
+@media(max-width:620px){.stats-compare-controls{grid-template-columns:1fr}}
+
+
+/* Umschaltbare Hauptbereiche: Spielerstatistik und Spielervergleich */
+.stats-mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.stats-mode-tab{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-width:0;padding:15px 17px;border:1px solid #34485f;border-radius:15px;background:#182332;color:#dce7f3;text-align:left;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.stats-mode-tab:hover{background:#203248;border-color:#52708e}
+.stats-mode-tab.is-active{background:linear-gradient(135deg,#21496b,#1d3b56);border-color:#4389ba;box-shadow:inset 0 0 0 1px rgba(100,181,235,.16)}
+.stats-mode-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:rgba(120,174,215,.13);font-size:22px}
+.stats-mode-tab strong,.stats-mode-tab small{display:block}
+.stats-mode-tab strong{color:#f2f7fc;font-size:15px;font-weight:850}
+.stats-mode-tab small{margin-top:4px;color:#b8c7d8;font-size:11px;line-height:1.35}
+.stats-mode-tab:focus-visible{outline:2px solid #76bce9;outline-offset:3px}
+@media(max-width:620px){.stats-mode-tabs{gap:8px}.stats-mode-tab{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 10px}.stats-mode-icon{width:36px;height:36px;flex-basis:36px;font-size:19px}.stats-mode-tab strong{font-size:13px}.stats-mode-tab small{font-size:10px}}
+
+/* BadminOne: kompakter, mobilfreundlicher Spieler-Vergleich */
+.stats-compare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.stats-compare-controls label{display:block;margin:0 0 7px;color:#c7d4e3;font-size:12px;font-weight:800}
+.compare-search-field{position:relative;min-width:0}
+.compare-search-field input{width:100%;min-height:46px;padding:11px 13px;border:1px solid #46566c;border-radius:12px;background:#111b28;color:#e8eef7;font:inherit;box-sizing:border-box;outline:none}
+.compare-search-field input:focus{border-color:#3b94cf;box-shadow:0 0 0 3px rgba(59,148,207,.15)}
+.compare-search-field input::placeholder{color:#8799ad}
+.compare-suggestions{display:none;position:static;width:100%;max-height:min(42vh,280px);overflow-y:auto;overscroll-behavior:contain;margin-top:8px;padding:6px;border:1px solid #40546b;border-radius:13px;background:#172638;box-shadow:0 8px 20px rgba(0,0,0,.20);box-sizing:border-box}
+.compare-suggestions.is-open{display:block}
+.compare-suggestion{display:flex;flex-direction:column;gap:3px;width:100%;padding:10px 11px;border:0;border-radius:9px;background:transparent;color:#e8eef7;text-align:left;font:inherit;cursor:pointer}
+.compare-suggestion:hover,.compare-suggestion:focus{background:#263b52;outline:none}
+.compare-suggestion strong{font-size:14px}.compare-suggestion span,.compare-no-suggestion{color:#aebfd1;font-size:12px}
+.compare-no-suggestion{padding:12px}
+.compare-selected{margin-top:7px}
+.compare-selected-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #3c617d;border-radius:11px;background:#20364b;color:#edf6ff}
+.compare-selected-chip span{display:flex;min-width:0;flex-direction:column;gap:2px}.compare-selected-chip strong{font-size:13px;overflow-wrap:anywhere}.compare-selected-chip small{color:#aec2d5;font-size:11px}
+.compare-selected-chip button{flex:0 0 30px;width:30px;height:30px;border:1px solid #526b82;border-radius:9px;background:#172638;color:#eaf3fc;font-size:20px;line-height:1;cursor:pointer}
+.compare-empty{padding:18px;border:1px dashed #40546b;border-radius:13px;color:#b8c7d8;text-align:center;font-size:13px;line-height:1.5}
+.compare-player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.compare-player-card{min-width:0;padding:14px;border:1px solid #344b63;border-radius:15px;background:#1b2a3b}
+.compare-player-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #34485f}
+.compare-player-heading h3{margin:0;color:#f1f6fc;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.compare-player-heading p{margin:4px 0 0;color:#aebfd1;font-size:12px}
+.compare-player-mark{padding:4px 7px;border:1px solid #3b6686;border-radius:7px;background:#203e58;color:#8ec9f1;font-size:10px;font-weight:900;letter-spacing:.5px}
+.compare-value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.compare-value{display:flex;min-width:0;flex-direction:column;gap:5px;padding:10px 8px;border:1px solid #34485f;border-radius:10px;background:#202f41;text-align:center}
+.compare-value span{color:#b8c7d8;font-size:11px;font-weight:750}
+.compare-value strong{color:#f4f8ff;font-size:clamp(18px,3vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.compare-value strong.no-value{color:#8193a7}
+.compare-value small{color:#9eafc2;font-size:10px;line-height:1.3}
+@media(max-width:620px){.stats-compare-controls{grid-template-columns:1fr;gap:12px}.compare-player-grid{grid-template-columns:1fr}.compare-player-card{padding:12px}.compare-value{padding:9px 5px}}
+
+
+/* BAX-Verlauf und visuelle Hervorhebung der Vergleichs-Spitzenwerte */
+.bax-history{display:grid;grid-template-columns:1fr;gap:14px}
+.bax-history-discipline{padding:14px;border:1px solid #34485f;border-radius:13px;background:#1b2a3b;min-width:0}
+.bax-history-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bax-history-title h3{margin:0;color:#f1f6fc;font-size:15px}
+.bax-history-title span,.bax-history-empty{color:#aebfd1;font-size:11px}
+.bax-history-chart{display:flex;align-items:flex-end;gap:8px;min-height:145px;overflow-x:auto;padding:6px 2px 0}
+.bax-history-point{display:flex;flex:1 0 54px;min-width:0;max-width:100px;height:135px;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.bax-history-point strong{color:#eaf3fc;font-size:12px;font-variant-numeric:tabular-nums}
+.bax-history-bar-wrap{display:flex;align-items:flex-end;justify-content:center;width:100%;height:86px;border-bottom:1px solid #53677e}
+.bax-history-bar{display:block;width:min(28px,65%);min-height:8px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#58b4e8,#2876aa)}
+.bax-history-bar.is-latest{background:linear-gradient(180deg,#75d6b0,#278d72)}
+.bax-history-point small{color:#9eafc2;font-size:10px;white-space:nowrap}
+.compare-winner-legend{display:flex;align-items:center;gap:7px;margin:12px 0 0;color:#b8c7d8;font-size:11px}
+.compare-winner-dot,.compare-best-star{color:#ffd36b}
+.compare-best-star{font-size:13px}
+.compare-value.is-best{border-color:#9b7938;background:linear-gradient(160deg,#3a3425,#263448);box-shadow:inset 0 0 0 1px rgba(255,211,107,.15)}
+.compare-value.is-best strong{color:#ffe3a0}
+.compare-value em{color:#f5cf77;font-size:9px;font-style:normal;font-weight:850;letter-spacing:.3px;text-transform:uppercase}
+
+.bax-history-delta{font-size:9px;font-style:normal;font-weight:800}.bax-history-delta.up{color:#79dfb4}.bax-history-delta.down{color:#ffaaaa}.bax-history-delta.same{color:#aebfd1}
+
+
+/* BAX-Saisonübersicht unter dem Verlaufdiagramm */
+.bax-history-latest{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:0 0 8px;padding:10px 12px;border:1px solid #38536d;border-radius:10px;background:#203449}
+.bax-history-latest strong{color:#f3f8ff;font-size:21px;font-variant-numeric:tabular-nums}
+.bax-history-latest span{color:#b8c7d8;font-size:11px}
+.bax-history-latest em{font-size:10px;font-style:normal;font-weight:800}
+.bax-history-table-wrap{overflow-x:auto;margin-top:12px;border:1px solid #34485f;border-radius:10px}
+.bax-history-table{width:100%;border-collapse:collapse;font-size:12px}
+.bax-history-table th,.bax-history-table td{padding:9px 10px;text-align:left;border-bottom:1px solid #34485f;white-space:nowrap}
+.bax-history-table th{color:#aebfd1;background:#203449;font-size:10px;text-transform:uppercase;letter-spacing:.35px}
+.bax-history-table td{color:#eaf2fc}
+.bax-history-table tr:last-child td{border-bottom:0}
+.bax-history-table td strong{font-variant-numeric:tabular-nums}
+@media(max-width:480px){.bax-history-discipline{padding:11px}.bax-history-chart{gap:5px}.bax-history-point{flex-basis:48px}.bax-history-table th,.bax-history-table td{padding:8px 7px;font-size:11px}}
+
+/* Drei eigenständige Statistik-Kacheln und globale BAX-Verwaltung */
+.stats-mode-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats-release-button{min-height:44px;padding:11px 16px;border:1px solid #47769a;border-radius:11px;background:#1e5d85;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.stats-release-button:hover{background:#2675a5}
+.stats-release-button:disabled{opacity:.65;cursor:wait}
+@media(max-width:760px){.stats-mode-tabs{grid-template-columns:1fr}}
+
+
+/* Klar erkennbare Bereichsauswahl und gut sichtbare Spielersuche */
+.stats-mode-heading{margin:0 0 10px;padding:0 2px}
+.stats-mode-heading .stats-eyebrow{margin-bottom:4px}
+.stats-mode-heading .stats-muted{margin:0;font-size:12px}
+.stats-mode-tabs{align-items:stretch}
+.stats-mode-tab{min-height:94px}
+.compare-suggestion-hint{padding:7px 10px 8px;color:#8fa9c1;font-size:11px;font-weight:750;border-bottom:1px solid #34485f;margin-bottom:4px}
+.compare-no-suggestion{padding:12px 10px}
+#statsPlayerSuggestions{z-index:80;max-height:min(320px,45vh);overscroll-behavior:contain}
+#statsPlayerSearch[aria-expanded=true]{border-color:#3b94cf;box-shadow:0 0 0 3px rgba(59,148,207,.15)}
+@media(max-width:760px){.stats-mode-tabs{grid-template-columns:1fr;gap:10px}.stats-mode-tab{min-height:76px;flex-direction:row;align-items:center;padding:13px 15px}.stats-mode-icon{width:42px;height:42px;flex-basis:42px;font-size:21px}.stats-mode-tab strong{font-size:14px}.stats-mode-tab small{font-size:11px}}
+
+
+/* Mannschaftsvergleich innerhalb der bestehenden Statistik */
+.team-compare-selects{margin-bottom:14px}
+.team-compare-season{display:block;width:100%;max-width:360px;min-height:44px;margin-top:6px;padding:10px 12px;border:1px solid #46566c;border-radius:10px;background:#111b28;color:#e8eef7;font:inherit}
+.team-compare-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.team-compare-result-grid>div{display:flex;flex-direction:column;gap:4px;padding:9px 10px;border:1px solid #34485f;border-radius:9px;background:#202f41;min-width:0}
+.team-compare-result-grid small{color:#b8c7d8;font-size:10px}
+.team-compare-result-grid strong{color:#f4f8ff;font-size:14px;overflow-wrap:anywhere}
+.team-compare-top{display:flex;flex-direction:column;gap:5px;margin-top:12px;padding-top:10px;border-top:1px solid #34485f;color:#c7d7e7;font-size:12px}
+.team-compare-top strong{color:#f1f6fc;font-size:12px;margin-bottom:2px}
+.team-compare-top span{color:#b8c7d8}
+@media(max-width:620px){.team-compare-result-grid{grid-template-columns:1fr 1fr}.team-compare-season{max-width:none}}
+
+/* Mannschaftssuche im Mannschaftsvergleich – gleiche Vorschlagslogik wie bei der Spielersuche */
+.team-compare-search-field{position:relative;min-width:0}
+.team-compare-search-field input{width:100%;min-height:46px;padding:11px 13px;border:1px solid #46566c;border-radius:12px;background:#111b28;color:#e8eef7;font:inherit;box-sizing:border-box;outline:none}
+.team-compare-search-field input:focus{border-color:#3b94cf;box-shadow:0 0 0 3px rgba(59,148,207,.15)}
+.team-compare-search-field input::placeholder{color:#8799ad}
+.team-compare-suggestions{margin-top:8px;max-height:min(320px,45vh)}
+.team-compare-selected{margin-top:7px}
+.team-compare-selected:empty{display:none}
+.team-compare-selected .compare-selected-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box}
+.team-compare-remove{flex:0 0 auto;border:0;border-radius:8px;background:#34485f;color:#f1f6fc;font-size:21px;line-height:1;padding:5px 10px;cursor:pointer}
+.team-compare-remove:hover,.team-compare-remove:focus{background:#465f7a;outline:2px solid #3b94cf}
+
+/* Wiederhergestellter Mannschaftsvergleich */
+.team-compare-search-field{position:relative;min-width:0}
+.team-compare-search-field input{width:100%;box-sizing:border-box}
+.team-compare-search-field .compare-suggestions{z-index:60}
+#teamComparePanel .stats-compare-controls{align-items:start}
+#teamComparePanel .team-compare-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#teamComparePanel .team-compare-result-grid>div{padding:12px;border:1px solid var(--border);border-radius:12px}
+#teamComparePanel .team-compare-result-grid small{display:block;color:var(--muted)}
+#teamComparePanel .team-compare-result-grid strong{display:block;margin-top:4px}
+@media(max-width:640px){#teamComparePanel .team-compare-result-grid{grid-template-columns:1fr}}

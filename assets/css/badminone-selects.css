@@ -1,0 +1,17 @@
+/* BadminOne dark-blue selection menus; avoids the white native Android popup. */
+.stats-page .bo-select{position:relative;width:100%;min-width:0}
+.stats-page .bo-select-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.stats-page .bo-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:11px 15px;border:1px solid #46566c;border-radius:12px;background:#111b28;color:#e8eef7;text-align:left;font:inherit;line-height:1.35;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.stats-page .bo-select-trigger:hover,.stats-page .bo-select.is-open .bo-select-trigger{border-color:#4389ba;background:#17283b;box-shadow:0 0 0 2px rgba(67,137,186,.13)}
+.stats-page .bo-select-trigger:focus-visible{outline:2px solid #76bce9;outline-offset:2px}
+.stats-page .bo-select-value{min-width:0;overflow-wrap:anywhere}
+.stats-page .bo-select-arrow{flex:0 0 auto;color:#a9c5dc;font-size:23px;line-height:1;transform:translateY(-3px)}
+.stats-page .bo-select-menu{position:absolute;z-index:1500;top:calc(100% + 7px);left:0;right:0;max-height:min(56vh,390px);overflow-y:auto;padding:6px;border:1px solid #405a74;border-radius:14px;background:#17283b;box-shadow:0 18px 42px rgba(0,0,0,.48);overscroll-behavior:contain}
+.stats-page .bo-select-menu[hidden]{display:none!important}
+.stats-page .bo-select-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:45px;padding:11px 12px;border:0;border-bottom:1px solid rgba(119,148,177,.16);border-radius:8px;background:transparent;color:#e8eef7;text-align:left;font:inherit;line-height:1.35;cursor:pointer}
+.stats-page .bo-select-option:last-child{border-bottom:0}
+.stats-page .bo-select-option:hover,.stats-page .bo-select-option:focus-visible{outline:none;background:#223d58}
+.stats-page .bo-select-option.is-selected{background:#21496b;color:#fff;font-weight:750}
+.stats-page .bo-select-check{flex:0 0 20px;color:#8fd0ff;text-align:center;font-weight:900}
+.stats-page .bo-select-option:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:620px){.stats-page .bo-select-menu{max-height:52vh}.stats-page .bo-select-trigger{min-height:48px}}

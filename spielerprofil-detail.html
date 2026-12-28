@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>BadminOne · Spielerprofil</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261102">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
+<link rel="stylesheet" href="assets/css/spielerprofil-detail.css?v=20261211-publicbax2">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261106-profilemenu1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+  <div class="pn-brandbar">
+    <a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite">
+      <span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span>
+    </a>
+    <div class="pn-actions">
+      <div class="pn-profile-wrap">
+        <button class="pn-profile-btn" id="profileBtn" type="button" aria-label="Profil und Kontoeinstellungen" aria-expanded="false" title="Profil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+        </button>
+        <div class="pn-profile-menu" id="profileMenu" hidden>
+          <a href="profil.html">Profil / Kontoeinstellungen</a>
+          <button type="button" id="logoutBtn">Abmelden</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+
+<main class="public-profile-page">
+  <section class="public-profile-hero">
+    <p class="eyebrow">BADMINTON · DEIN SPIELERPROFIL</p>
+    <h1 id="pageTitle">Spielerprofil</h1>
+    <p id="pageIntro">Dein persönliches Profil bei BadminOne – unabhängig von einer Vereinszuordnung.</p>
+  </section>
+  <div id="profileMessage" class="profile-message" role="status" aria-live="polite" hidden></div>
+
+  <section class="public-profile-card" aria-labelledby="profileHeading">
+    <div class="public-profile-heading">
+      <div class="public-profile-avatar" aria-hidden="true">🏸</div>
+      <div>
+        <p class="eyebrow">BADMINONE SPIELERPROFIL</p>
+        <h2 id="profileHeading">Deine Angaben</h2>
+        <p id="profileState" class="profile-state">Wird geladen …</p>
+      </div>
+    </div>
+
+    <form id="profileForm" hidden>
+      <label for="displayName">Anzeigename</label>
+      <input id="displayName" name="displayName" type="text" maxlength="100" autocomplete="name" placeholder="Wie sollen andere dich sehen?" required>
+      <label for="bio">Über mich <span>(optional)</span></label>
+      <textarea id="bio" name="bio" maxlength="500" rows="4" placeholder="Ein kurzer Text über dich und dein Badminton."></textarea>
+      <div class="profile-form-meta"><span>Maximal 500 Zeichen</span><span id="bioCount">0 / 500</span></div>
+      <label class="profile-visibility"><input id="isPublic" type="checkbox"><span><strong>Profil für alle Besucher sichtbar machen</strong><small>Wenn deaktiviert, ist dein Profil nur für dich sichtbar.</small></span></label>
+      <div class="profile-actions">
+        <button class="profile-btn primary" id="saveProfileBtn" type="submit">Änderungen speichern</button>
+        <button class="profile-btn" id="copyProfileLinkBtn" type="button">Profil-Link kopieren</button>
+      </div>
+    </form>
+
+    <section id="publicBaxSection" class="public-bax-card" aria-labelledby="publicBaxHeading" hidden>
+      <div class="public-bax-heading">
+        <div><p class="eyebrow">DEINE LEISTUNGSDATEN</p><h3 id="publicBaxHeading">Aktuelle BAX-Werte</h3></div>
+        <span aria-hidden="true">📊</span>
+      </div>
+      <div id="publicBaxContent" class="public-bax-content"><p class="profile-state">BAX-Werte werden geladen …</p></div>
+      <p class="public-bax-note">Die Werte stammen aus dem zentral gespeicherten Spielerprofil. Frühere Saisons bleiben in der BAX-Historie erhalten.</p>
+    </section>
+
+    <div id="readOnlyProfile" hidden>
+      <h3 id="publicDisplayName"></h3>
+      <p id="publicBio" class="public-profile-bio"></p>
+      <p class="profile-state">Dieses Profil ist für angemeldete BadminOne-Nutzer freigegeben.</p>
+    </div>
+  </section>
+  <p class="profile-footnote">Dein Spielerprofil gehört zu deinem BadminOne-Konto. Eine Vereins- oder Mannschaftszuordnung ist dafür nicht erforderlich und kann später ergänzt werden.</p>
+</main>
+<footer class="footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/spielerprofil-detail.js?v=20261211-authonly1"></script>
+<script src="assets/js/shared-nav.js?v=20261214-tournament-nav"></script>
+</body>
+</html>

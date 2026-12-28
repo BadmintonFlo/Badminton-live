@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>BadminOne · Liga-Matchroom</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261102">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/shared-nav.js?v=20261115" defer></script>
+<style>
+.liga-meta{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.liga-chip{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid #40566d;border-radius:999px;background:#142337;color:#c8d8e8;font-size:.85rem}
+.liga-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.liga-side{min-width:0;border:1px solid #334b63;border-radius:16px;background:rgba(255,255,255,.025);overflow:hidden}
+.liga-side-head{padding:17px;border-bottom:1px solid #334b63;background:rgba(255,255,255,.025)}
+.liga-side-head h3{margin:0;overflow-wrap:anywhere}
+.liga-side-head p{margin:6px 0 0;color:#aebed0;font-size:.88rem}
+.liga-side-body{padding:16px}
+.liga-roster{display:grid;gap:8px;margin:12px 0}
+.liga-player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #334b63;border-radius:11px;background:#142337}
+.liga-player span{overflow-wrap:anywhere}
+.liga-player button{flex:0 0 auto;min-height:34px;padding:5px 9px}
+.liga-form{display:grid;gap:9px;margin-top:14px}
+.liga-form label{font-weight:700}
+.liga-form select,.liga-form input{width:100%;min-height:44px;box-sizing:border-box;border:1px solid #40566d;border-radius:11px;background:#101d2b;color:#edf3fb;padding:10px 12px;font:inherit}
+.liga-form .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.liga-form button{min-height:42px}
+.liga-empty{padding:12px;border:1px dashed #40566d;border-radius:11px;color:#aebed0}
+.liga-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.liga-actions button{min-height:42px}
+.liga-link{margin-top:12px}
+.liga-link input{width:100%;min-height:42px;box-sizing:border-box;border:1px solid #40566d;border-radius:10px;background:#101d2b;color:#edf3fb;padding:10px}
+.liga-footnote{color:#aebed0;font-size:.88rem;margin:10px 0 0}
+@media(max-width:700px){.liga-sides{grid-template-columns:1fr}.liga-side-body{padding:13px}}
+</style>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+ <div class="pn-brandbar">
+  <a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a>
+  <div class="pn-actions"><div class="pn-profile-wrap"><button class="pn-profile-btn" type="button" data-auth-open="login" aria-label="Anmelden / Profil" title="Profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button></div></div>
+ </div><div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+<main class="page functions-page">
+ <section class="welcome functions-hero">
+  <div class="welcome-copy"><p class="eyebrow">LIGASPIELBETRIEB</p><h1>Liga-Matchroom</h1><p>Fester Begegnungsraum für die ausgewählte Liga-Partie – mit Heim- und Gastmannschaft sowie getrennten Spielerpools.</p></div>
+  <div class="welcome-mark" aria-hidden="true">🏸</div>
+ </section>
+ <a class="room-back" id="backToSchedule" href="spielplan.html">← Zurück zum Spielplan</a>
+ <div id="notice" class="functions-message" role="status" aria-live="polite">Liga-Begegnung wird geladen …</div>
+ <section class="card" id="leagueRoom" hidden>
+  <div class="sectionhead"><div><p class="eyebrow">LIGA-BEGEGNUNG</p><h2 id="roomTitle">Begegnung</h2><p class="small" id="roomSub"></p><div class="liga-meta"><span class="liga-chip" id="homeStatus">Heim</span><span class="liga-chip" id="awayStatus">Gast</span></div></div></div>
+  <div class="liga-actions"><button class="secondary" id="refreshRoom" type="button">Aktualisieren</button><button class="secondary" id="copyHomeLink" type="button">Gastlink Heimseite</button><button class="secondary" id="copyAwayLink" type="button">Gastlink Gastseite</button></div>
+  <p class="liga-footnote">Die Begegnung hat genau zwei feste Seiten. Ein Gastteam muss nicht bei BadminOne registriert sein; seine Namen werden hier manuell eingetragen. Ein Gastlink ist an Begegnung und Mannschaftsseite gebunden.</p>
+  <div class="liga-sides">
+   <section class="liga-side" aria-labelledby="homeTitle"><header class="liga-side-head"><p class="eyebrow">HEIMMANNSCHAFT</p><h3 id="homeTitle">Heim</h3><p id="homeKind">Spielerpool</p></header><div class="liga-side-body"><div class="small" id="homeCount">0 Spieler</div><div class="liga-roster" id="homeRoster"></div><form class="liga-form" id="homeForm"><label for="homePlayer">Spieler hinzufügen</label><select id="homePlayer"><option value="">Spieler auswählen …</option></select><input id="homeManual" type="text" maxlength="100" placeholder="Spielername manuell eingeben" hidden><div class="toolbar"><button class="primary" type="submit">＋ Hinzufügen</button></div></form><p class="liga-footnote" id="homeHelp"></p></div></section>
+   <section class="liga-side" aria-labelledby="awayTitle"><header class="liga-side-head"><p class="eyebrow">GASTMANNSCHAFT</p><h3 id="awayTitle">Gast</h3><p id="awayKind">Spielerpool</p></header><div class="liga-side-body"><div class="small" id="awayCount">0 Spieler</div><div class="liga-roster" id="awayRoster"></div><form class="liga-form" id="awayForm"><label for="awayPlayer">Spieler hinzufügen</label><select id="awayPlayer"><option value="">Spieler auswählen …</option></select><input id="awayManual" type="text" maxlength="100" placeholder="Spielername manuell eingeben" hidden><div class="toolbar"><button class="primary" type="submit">＋ Hinzufügen</button></div></form><p class="liga-footnote" id="awayHelp"></p></div></section>
+  </div>
+  <div class="card liga-link" id="linkPanel" hidden><div class="sectionhead"><div><h3 id="linkTitle">Gastlink</h3><p class="small">Link für die ausgewählte Mannschaftsseite</p></div></div><input id="guestUrl" readonly aria-label="Gastlink"><div class="toolbar"><button class="secondary" id="copyGuestUrl" type="button">Link kopieren</button><button class="secondary" id="closeLink" type="button">Schließen</button></div></div>
+ </section>
+</main>
+<script src="assets/js/matchroom-liga.js?v=20261127"></script>
+</body></html>

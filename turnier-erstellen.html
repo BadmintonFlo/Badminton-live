@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722"><title>BadminOne · Turnier anlegen</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261102">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
+<link rel="stylesheet" href="assets/css/turniere.css?v=20261214-3">
+<link rel="stylesheet" href="assets/css/turnier-erstellen.css?v=20261214-2">
+<link rel="stylesheet" href="assets/css/badminone-selects.css?v=20261214-1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/badminone-selects.js?v=20261214-1" defer></script>
+<script src="assets/js/turnier-erstellen.js?v=20261220-rpc-draft-fix5" defer></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+ <div class="pn-brandbar"><a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a><div class="pn-actions"><div class="pn-profile-wrap"><button class="pn-profile-btn" type="button" data-auth-open="login" aria-label="Anmelden / Profil" title="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button></div></div></div>
+ <div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+<main class="page tournaments-page tournament-create-page stats-page">
+ <section class="welcome tournaments-hero"><div class="welcome-copy"><p class="eyebrow">TURNIERE · VERWALTUNG</p><h1>Turnier anlegen</h1><p>Erstelle zunächst einen Entwurf. Ausschreibung und Anmeldung werden erst nach deiner Freigabe öffentlich sichtbar.</p></div><div class="welcome-mark" aria-hidden="true">＋</div></section>
+ <div id="accessMessage" class="tournament-message" role="status">Zugriffsrechte werden geprüft …</div>
+ <form id="tournamentForm" class="tournament-form" hidden novalidate>
+  <section class="tournament-filter-panel"><div class="tournament-section-head"><div><p class="eyebrow">01 · GRUNDDATEN</p><h2>Turnierinformationen</h2><p class="tournament-muted">Name, Art, Veranstalter und Zeitraum.</p></div><span class="tournament-section-mark">✎</span></div>
+   <div class="create-grid">
+    <div class="tournament-field span-2"><label for="name">Turniername *</label><input id="name" name="name" maxlength="160" required placeholder="z. B. BadminOne Frühjahrscup"></div>
+    <div class="tournament-field"><label for="eventType">Turnierart *</label><select id="eventType" required><option value="club">Vereinsturnier</option><option value="association" data-official>Verbandsturnier</option><option value="championship" data-official>Meisterschaft</option></select><small id="eventTypeHelp">Vereinsturnier: Nur ein durch BadminOne freigegebener Verein kann Veranstalter sein. Verbandsturniere und Meisterschaften werden ausschließlich durch die BadminOne-Administration angelegt.</small></div>
+    <div class="tournament-field" id="levelField" hidden><label for="associationLevel">Verbandsebene</label><select id="associationLevel"><option value="district">Bezirk</option><option value="region">Region</option><option value="state">Landesverband</option><option value="national">National / DBV</option></select></div>
+    <div class="tournament-field" id="clubField"><label for="organizerClub">Veranstaltender Verein *</label><select id="organizerClub"><option value="">Verein auswählen …</option></select></div>
+    <div class="tournament-field"><label for="startsOn">Beginn *</label><input id="startsOn" type="date" required></div>
+    <div class="tournament-field"><label for="endsOn">Ende *</label><input id="endsOn" type="date" required></div>
+    <div class="tournament-field"><label for="deadline">Anmeldeschluss</label><input id="deadline" type="datetime-local"></div>
+    <div class="tournament-field"><label for="entryFee">Startgeld (€)</label><input id="entryFee" type="number" min="0" max="9999" step="0.01" placeholder="0,00"></div>
+    <div class="tournament-field span-2"><label for="description">Beschreibung</label><textarea id="description" rows="3" maxlength="4000" placeholder="Informationen für Teilnehmende …"></textarea></div>
+   </div>
+  </section>
+  <section class="tournament-filter-panel"><div class="tournament-section-head"><div><p class="eyebrow">02 · SPIELORT</p><h2>Austragungsort</h2><p class="tournament-muted">Die Adresse hilft später auch bei der Umkreissuche.</p></div><span class="tournament-section-mark">⌖</span></div>
+   <div class="create-grid">
+    <div class="tournament-field span-2"><label for="googleMapsLink">Google-Maps-Link</label><div class="venue-link-row"><input id="googleMapsLink" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/… oder Google-Maps-Link"><button id="parseGoogleMaps" class="tournament-reset" type="button">Link übernehmen</button></div><small>Koordinaten werden aus unterstützten Google-Maps-Links übernommen. Falls der Link keine Koordinaten enthält, kannst du sie manuell eintragen.</small></div>
+    <div class="tournament-field"><label for="venueName">Halle / Spielstätte *</label><input id="venueName" required maxlength="160" placeholder="Sporthalle"></div>
+    <div class="tournament-field"><label for="city">Ort *</label><input id="city" required maxlength="120" placeholder="Stadt"></div>
+    <div class="tournament-field"><label for="street">Straße und Hausnummer</label><input id="street" maxlength="180"></div>
+    <div class="tournament-field"><label for="postalCode">Postleitzahl</label><input id="postalCode" maxlength="16" autocomplete="postal-code"></div>
+    <div class="tournament-field"><label for="venueLatitude">Breitengrad</label><input id="venueLatitude" type="number" step="any" min="-90" max="90" placeholder="z. B. 51.66"></div>
+    <div class="tournament-field"><label for="venueLongitude">Längengrad</label><input id="venueLongitude" type="number" step="any" min="-180" max="180" placeholder="z. B. 6.96"></div>
+   </div>
+  </section>
+  <section class="tournament-filter-panel"><div class="tournament-section-head"><div><p class="eyebrow">03 · WETTBEWERBE</p><h2>Disziplinen</h2><p class="tournament-muted">Mindestens einen Wettbewerb hinzufügen. Weitere können später ergänzt werden.</p></div><span class="tournament-section-mark">▦</span></div>
+   <div id="competitionList" class="competition-list"></div><button id="addCompetition" class="tournament-reset" type="button">＋ Wettbewerb hinzufügen</button>
+  </section>
+  <section class="tournament-filter-panel create-details-panel">
+   <details class="create-details">
+    <summary><span><strong>05 · Teilnehmer &amp; Kapazitäten</strong><small>Maximale Starterzahl, Wettbewerbslimits und Warteliste</small></span><span class="details-chevron">⌄</span></summary>
+    <div class="create-grid">
+     <div class="tournament-field"><label for="maxEntries">Maximale Teilnehmer / Startplätze gesamt</label><input id="maxEntries" type="number" min="1" max="10000" step="1" placeholder="Leer = unbegrenzt"><small>Ein Doppel- oder Mixed-Paar zählt als ein Startplatz, eine Mannschaft ebenfalls.</small></div>
+     <div class="tournament-field capacity-note"><label>Kapazität je Wettbewerb</label><p>Kann unten bei jedem Wettbewerb separat festgelegt werden. Ohne Angabe gilt nur das Gesamtlimit.</p></div>
+     <label class="create-check span-2"><input id="waitlistEnabled" type="checkbox"><span><strong>Warteliste aktivieren</strong><small>Weitere Anmeldungen können vorgemerkt werden, wenn die Kapazität erreicht ist.</small></span></label>
+    </div>
+   </details>
+  </section>
+  <section class="tournament-filter-panel create-details-panel">
+   <details class="create-details">
+    <summary><span><strong>06 · Regeln &amp; Spielbedingungen</strong><small>Vorlage auswählen und anschließend frei anpassen</small></span><span class="details-chevron">⌄</span></summary>
+    <div class="create-grid">
+     <div class="tournament-field"><label for="rulesTemplate">Regelvorlage</label><select id="rulesTemplate"><option value="standard_21">Standard · 2 Gewinnsätze bis 21</option><option value="short_15">Kurzturnier · 2 Gewinnsätze bis 15</option><option value="custom">Eigene Regeln / ohne Vorlage</option></select></div>
+     <div class="tournament-field span-2"><label for="rulesText">Turnierregeln und organisatorische Hinweise</label><textarea id="rulesText" rows="6" maxlength="12000" placeholder="Hier kannst du die Regeln frei formulieren oder die ausgewählte Vorlage anpassen …"></textarea><small>Die Regeln werden mit dem Turnier gespeichert und können später in der Ausschreibung angezeigt werden.</small></div>
+    </div>
+   </details>
+  </section>
+  <section class="tournament-filter-panel"><div class="tournament-section-head"><div><p class="eyebrow">07 · SICHTBARKEIT</p><h2>Veröffentlichung</h2><p class="tournament-muted">Neue Turniere werden zunächst immer als Entwurf gespeichert.</p></div><span class="tournament-section-mark">◉</span></div>
+   <label class="create-check"><input id="publicResults" type="checkbox" checked><span><strong>Ergebnisse später öffentlich anzeigen</strong><small>Kann vor der Veröffentlichung geändert werden.</small></span></label>
+   <label class="create-check"><input id="publicParticipants" type="checkbox"><span><strong>Teilnehmerliste öffentlich anzeigen</strong><small>Teilnehmernamen sind dann für Besucher sichtbar.</small></span></label>
+  </section>
+  <div id="formFeedback" class="form-feedback" role="alert" aria-live="assertive" hidden></div>
+  <div class="create-actions"><a class="tournament-reset" href="turniere.html">Abbrechen</a><button class="tournament-reload" id="saveTournament" type="submit">Entwurf speichern</button></div>
+ </form>
+</main>
+<footer class="footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/auth-popup.js?v=20261102"></script><script src="assets/js/shared-nav.js?v=20261104-adminnav3"></script>
+</body></html>

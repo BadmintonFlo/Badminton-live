@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722"><title>BadminOne · Turniere</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261102">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="assets/css/turniere.css?v=20261214-3">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/js/turniere.js?v=20261226-1" defer></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+ <div class="pn-brandbar"><a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a><div class="pn-actions"><div class="pn-profile-wrap"><button class="pn-profile-btn" type="button" data-auth-open="login" aria-label="Anmelden / Profil" title="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button></div></div></div>
+ <div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+<main class="page tournaments-page">
+ <section class="welcome tournaments-hero"><div class="welcome-copy"><p class="eyebrow">BADMINTON · WETTKAMPF & BEGEGNUNG</p><h1>Turniere</h1><p>Entdecke Badmintonturniere, vergleiche Ausschreibungen und finde passende Wettbewerbe in deiner Nähe.</p></div><div class="welcome-mark" aria-hidden="true">🏆</div></section>
+ <section class="tournament-intro"><span class="tournament-intro-icon" aria-hidden="true">⌕</span><div><strong>Turniere auf einen Blick</strong><p>Hier erscheinen veröffentlichte Vereins-, Privat- und Verbandsturniere. Entwürfe und interne Organisationsdaten bleiben geschützt.</p></div></section>
+ <section class="tournament-filter-panel" aria-labelledby="tournamentFilterTitle"><div class="tournament-section-head"><div><p class="eyebrow">ENTDECKEN</p><h2 id="tournamentFilterTitle">Turniere finden</h2><p class="tournament-muted">Filtere nach Ort, Zeitraum und Turnierart.</p></div><span class="tournament-section-mark" aria-hidden="true">⚲</span></div>
+  <div class="tournament-filters">
+   <div class="tournament-field tournament-search"><label for="tournamentSearch">Suchbegriff</label><input id="tournamentSearch" type="search" placeholder="Turnier, Ort oder Veranstalter …" autocomplete="off"></div>
+   <div class="tournament-field"><label id="tournamentTypeLabel">Turnierart</label><div class="bo-select" data-select="tournamentType"><button class="bo-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tournamentTypeLabel tournamentTypeValue"><span id="tournamentTypeValue">Alle Turnierarten</span><span class="bo-select-chevron" aria-hidden="true">⌄</span></button><div class="bo-select-menu" role="listbox" aria-labelledby="tournamentTypeLabel"><button type="button" role="option" aria-selected="true" data-value="">Alle Turnierarten</button><button type="button" role="option" aria-selected="false" data-value="club">Vereinsturnier</button><button type="button" role="option" aria-selected="false" data-value="private">Privatturnier</button><button type="button" role="option" aria-selected="false" data-value="association">Verbandsturnier</button><button type="button" role="option" aria-selected="false" data-value="championship">Meisterschaft</button></div></div></div>
+   <div class="tournament-field"><label id="tournamentDisciplineLabel">Disziplin</label><div class="bo-select" data-select="tournamentDiscipline"><button class="bo-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tournamentDisciplineLabel tournamentDisciplineValue"><span id="tournamentDisciplineValue">Alle Disziplinen</span><span class="bo-select-chevron" aria-hidden="true">⌄</span></button><div class="bo-select-menu" role="listbox" aria-labelledby="tournamentDisciplineLabel"><button type="button" role="option" aria-selected="true" data-value="">Alle Disziplinen</button><button type="button" role="option" aria-selected="false" data-value="singles">Einzel</button><button type="button" role="option" aria-selected="false" data-value="doubles">Doppel</button><button type="button" role="option" aria-selected="false" data-value="mixed">Mixed</button><button type="button" role="option" aria-selected="false" data-value="team">Mannschaft</button></div></div></div>
+   <div class="tournament-field"><label id="tournamentWhenLabel">Zeitraum</label><div class="bo-select" data-select="tournamentWhen"><button class="bo-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tournamentWhenLabel tournamentWhenValue"><span id="tournamentWhenValue">Kommende Turniere</span><span class="bo-select-chevron" aria-hidden="true">⌄</span></button><div class="bo-select-menu" role="listbox" aria-labelledby="tournamentWhenLabel"><button type="button" role="option" aria-selected="true" data-value="upcoming">Kommende Turniere</button><button type="button" role="option" aria-selected="false" data-value="all">Alle Termine</button><button type="button" role="option" aria-selected="false" data-value="running">Laufend</button><button type="button" role="option" aria-selected="false" data-value="past">Vergangene</button></div></div></div>
+  </div>
+  <div class="tournament-filter-actions"><button id="clearTournamentFilters" type="button" class="tournament-reset">Filter zurücksetzen</button><span id="tournamentCount" class="tournament-count" aria-live="polite">Turniere werden geladen …</span></div>
+ </section>
+ <section class="tournament-map-panel" aria-labelledby="tournamentMapTitle">
+  <div class="tournament-section-head"><div><p class="eyebrow">STANDORTE</p><h2 id="tournamentMapTitle">Turnierkarte</h2><p class="tournament-muted">Die Karte zeigt die Turniere, die zu deinen aktuellen Filtern passen und GPS-Koordinaten besitzen.</p></div><span class="tournament-section-mark" aria-hidden="true">⌖</span></div>
+  <div id="tournamentMap" class="tournament-map" role="region" aria-label="Karte mit den Austragungsorten veröffentlichter Turniere"><p>Turnierstandorte werden geladen …</p></div>
+  <p id="tournamentMapNote" class="tournament-map-note" aria-live="polite"></p>
+ </section>
+ <section class="tournament-results" aria-labelledby="tournamentResultsTitle"><div class="tournament-results-head"><div><p class="eyebrow">ÖFFENTLICHE AUSSCHREIBUNGEN</p><h2 id="tournamentResultsTitle">Turnierübersicht</h2></div><div class="tournament-results-actions"><a class="tournament-create-link" href="turnier-erstellen.html">＋ Turnier anlegen</a><button type="button" id="reloadTournaments" class="tournament-reload">↻ Aktualisieren</button></div></div>
+  <div id="tournamentMessage" class="tournament-message" role="status" aria-live="polite">Veröffentlichte Turniere werden geladen …</div>
+  <div id="tournamentList" class="tournament-list"></div>
+ </section>
+ <p class="tournament-footnote">Die Turnierübersicht zeigt nur öffentlich freigegebene Angaben. Anmeldung, Turnierleitung, Auslosung und Spielbetrieb werden in den nächsten Ausbaustufen ergänzt.</p>
+</main>
+<footer class="footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/auth-popup.js?v=20261102"></script>
+<script src="assets/js/shared-nav.js?v=20261104-adminnav3"></script>
+</body></html>

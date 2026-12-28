@@ -1,0 +1,6 @@
+.guest-card{background:rgba(255,255,255,.035);border:1px solid #334b63;border-radius:16px;padding:18px;margin:16px 0}
+.guest-game{border:1px solid #33465b;border-radius:14px;padding:14px;margin:12px 0;background:rgba(255,255,255,.02)}
+.guest-game h3{margin:0 0 10px}.guest-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.guest-fields label{display:grid;gap:6px;font-weight:700}.guest-fields input{min-width:0;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid #40566d;border-radius:10px;background:#101d2b;color:#edf3fb;font:inherit}
+.guest-actions{display:flex;justify-content:flex-end;margin-top:16px}.guest-status{padding:12px;border-radius:10px;background:#203248;color:#dce9f7}.guest-status.error{border:1px solid #b45353;color:#ffd5d5}
+@media(max-width:560px){.guest-fields{grid-template-columns:1fr}.guest-actions button{width:100%;min-height:48px}}

@@ -1,0 +1,138 @@
+.management-select{max-width:620px;margin-top:16px}.management-select select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:11px;background:#17283b;color:var(--text);font:inherit}.management-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.management-stat{padding:13px;border:1px solid var(--border);border-radius:12px;background:#17283b}.management-stat strong{display:block;font-size:23px;color:#d9ecff}.management-stat span{display:block;margin-top:3px;color:var(--muted);font-size:11px}.management-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 12px}.management-tab{border:1px solid var(--border-strong);border-radius:10px;padding:9px 12px;background:#1a3046;color:#cfe4f8;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.management-tab[aria-pressed=true]{background:#285174;border-color:#5e9dca;color:#fff}.management-stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.management-chip{padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:#14283a;color:#c5d8e9;font-size:11px}.management-table-wrap{overflow:auto;border:1px solid var(--border);border-radius:13px}.management-table{width:100%;border-collapse:collapse;min-width:780px;font-size:12px}.management-table th,.management-table td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.management-table th{background:#17283b;color:#a9c5dc;font-size:10px;text-transform:uppercase;letter-spacing:.6px}.management-table td{color:#d5e2ef}.management-table tr:last-child td{border-bottom:0}.management-player{font-weight:800;color:#f0f6fc}.management-sub{display:block;margin-top:4px;color:var(--muted);font-size:10px}.management-status{display:inline-flex;padding:5px 7px;border-radius:7px;background:#26384a;color:#c9d8e7;font-size:10px;font-weight:800}.management-status.is-ok{background:#173f3b;color:#8ce0c7}.management-status.is-warn{background:#443925;color:#f1d29a}.management-status.is-error{background:#482c35;color:#ffb7c4}.management-actions{display:flex;flex-wrap:wrap;gap:5px}.management-action{border:1px solid var(--border-strong);border-radius:8px;padding:7px 8px;background:#20384f;color:#e0efff;font:inherit;font-size:10px;font-weight:750;cursor:pointer}.management-action:disabled{opacity:.5;cursor:wait}.management-note{width:100%;min-width:140px;margin-top:6px;padding:7px;border:1px solid var(--border);border-radius:7px;background:#101f2e;color:var(--text);font:inherit;font-size:11px}.management-privacy-note{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.management-empty{padding:18px!important;color:var(--muted)!important;text-align:center!important}@media(max-width:760px){.management-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.tournament-management-page .tournament-filter-panel{padding:14px}}
+
+/* Drei übergeordnete Phasen der Turnierverwaltung */
+.management-phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.management-phase{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:170px;padding:17px;border:1px solid var(--border);border-radius:16px;background:#17283b;color:var(--text);text-align:left;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.management-phase:hover,.management-phase.is-active{border-color:#5b9bc8;background:#1b344c}
+.management-phase-icon{font-size:25px;line-height:1.2}
+.management-phase strong{font-size:17px;color:#eaf4ff}
+.management-phase small{color:var(--muted);font-size:12px;line-height:1.45}
+.management-phase-state{margin-top:auto;padding:5px 8px;border-radius:8px;background:#263f54;color:#cfe6f8;font-size:10px;font-weight:800}
+.management-phase-panel{margin-top:14px}
+.management-publication-status{display:inline-flex;margin:0 0 16px;padding:7px 11px;border:1px solid var(--border);border-radius:9px;background:#14283a;color:#cfe4f8;font-size:12px;font-weight:800}
+.management-publish-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.management-publish-grid .tournament-field{min-width:0}
+.management-publish-grid input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:11px;background:#111f2e;color:var(--text);font:inherit}
+.management-publish-grid small{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.45}
+.management-address-row{display:grid;grid-template-columns:minmax(100px,.7fr) minmax(0,1.3fr);gap:12px}
+.management-publish-checklist{margin-top:16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#14283a;color:#d9e8f5;font-size:12px}
+.management-publish-checklist ul{margin:8px 0 0;padding-left:19px;color:var(--muted);line-height:1.7}
+.management-publish-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.management-primary-action{min-height:44px;padding:10px 16px;border:1px solid #477fa6;border-radius:11px;background:#244967;color:#f1f8ff;font:inherit;font-weight:800;cursor:pointer}
+.management-primary-action.is-publish{background:#286b61;border-color:#4cae9a}
+.management-primary-action:disabled{opacity:.55;cursor:wait}
+.management-completion-note{padding:16px;border:1px solid var(--border);border-radius:12px;background:#14283a;color:#d9e8f5}
+.management-completion-note p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.field-invalid{border-color:#e87986!important;box-shadow:0 0 0 2px rgba(232,121,134,.16)!important}
+@media(max-width:760px){
+.management-phase-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.management-phase{min-width:0;min-height:132px;padding:10px 8px;gap:6px;border-radius:12px}
+.management-phase-icon{font-size:20px}
+.management-phase strong{font-size:12px;line-height:1.2}
+.management-phase small{font-size:10px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.management-phase-state{font-size:9px;padding:4px 6px;white-space:normal}
+.management-publish-grid{grid-template-columns:1fr}
+.management-address-row{grid-template-columns:.8fr 1.2fr}
+.management-publish-actions{flex-direction:column}
+.management-primary-action{width:100%}
+}
+.management-phase-panel[hidden],#managementPhases[hidden],#managementWorkspace[hidden]{display:none!important}
+
+
+.management-edit-section{margin:12px 0;padding:14px;border:1px solid var(--border);border-radius:14px;background:#14283a}
+.management-edit-section>summary{cursor:pointer;color:#e5f1fc;font-weight:800;line-height:1.5}
+.management-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
+.management-edit-grid .span-2{grid-column:1/-1}
+.management-edit-grid input,.management-edit-grid select,.management-edit-grid textarea{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border-strong);border-radius:10px;background:#111f2e;color:var(--text);font:inherit}
+.management-edit-competition{margin:12px 0;padding:13px;border:1px solid var(--border);border-radius:12px;background:#192f43}
+.management-edit-row-actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.management-muted{font-size:11px;color:var(--muted)}
+.management-secondary-action,.management-remove-action{padding:8px 11px;border:1px solid var(--border-strong);border-radius:9px;background:#203d56;color:#e7f2fc;font:inherit;font-size:12px;font-weight:700}
+.management-remove-action{border-color:#79505b;background:#382631;color:#ffdce2}
+.ec-skill-field{display:grid;grid-template-columns:1fr 1fr 1fr .7fr auto;gap:6px;margin:8px 0}
+.ec-skill-field input,.ec-skill-field select{min-width:0;width:100%;padding:8px 6px;font-size:12px}
+@media(max-width:760px){.management-edit-grid{grid-template-columns:1fr}.management-edit-grid .span-2{grid-column:auto}.ec-skill-field{grid-template-columns:1fr 1fr;}.ec-skill-field .ec-field-name{grid-column:1/-1}.management-edit-row-actions{grid-column:auto}}
+
+.management-required-overview{margin:14px 0 18px;padding:14px 16px;border:1px solid #47708e;border-left:4px solid #69b6df;border-radius:12px;background:#17334a;color:#e5f1fc}
+.management-required-overview strong{display:block;font-size:14px}
+.management-required-overview p{margin:6px 0 8px;color:#b9c9d8;font-size:12px;line-height:1.5}
+.management-required-overview ul{margin:6px 0 8px;padding-left:19px;color:#e0ebf5;font-size:12px;line-height:1.7}
+.management-required-overview small{color:#a9c1d4;font-size:11px;line-height:1.4}
+.management-required-tag{display:inline-block;margin-left:6px;padding:3px 7px;border-radius:7px;background:#244a66;color:#c9e8fb;font-size:10px;font-weight:700;vertical-align:middle}
+.management-open-draw{display:inline-flex;margin-top:12px;padding:10px 14px;border:1px solid var(--border-strong);border-radius:10px;background:#1b3045;color:#d9e9f8;font-size:12px;font-weight:800;text-decoration:none}
+
+.ec-scoring-rule-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.ec-scoring-rule-grid label{display:grid;gap:6px;color:var(--muted,#9eacc1);font-size:.84rem}.ec-scoring-rule-grid input{width:100%;min-width:0;box-sizing:border-box}@media(max-width:760px){.ec-scoring-rule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Werkzeuge liegen gesammelt in der Phase Verwaltung */
+.management-tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+.management-tool-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:174px;padding:16px;border:1px solid var(--border);border-radius:15px;background:#17283b;color:var(--text);text-decoration:none;transition:border-color .15s,background .15s,transform .15s}
+.management-tool-card:hover,.management-tool-card:focus-visible{border-color:#5b9bc8;background:#1b344c;transform:translateY(-1px);outline:none}
+.management-tool-icon{font-size:25px;line-height:1.2}
+.management-tool-card strong{font-size:16px;color:#eaf4ff}
+.management-tool-card small{color:var(--muted);font-size:12px;line-height:1.45}
+.management-tool-action{margin-top:auto;color:#b9def8;font-size:12px;font-weight:800}
+.management-subsection-head{margin-top:24px;padding-top:18px;border-top:1px solid var(--border)}
+@media(max-width:760px){.management-tools-grid{grid-template-columns:1fr}.management-tool-card{min-height:0}.management-subsection-head{margin-top:18px}}
+
+/* Turnierrollen und freie Wettbewerbszusammenlegung */
+
+#staffPanel .management-publish-grid,#mergePanel .management-publish-grid{margin-top:12px}
+#staffPanel select,#mergePanel select,#mergePanel input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:11px;background:#111f2e;color:var(--text);font:inherit}
+#mergeSources{min-height:130px}
+#staffPermissions .management-chip{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){#staffPanel .management-publish-grid{grid-template-columns:1fr}}
+
+/* Chronologische Funktionsübersicht der Turnierverwaltung */
+.management-operations-hub{margin:18px 0 24px}
+.management-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.management-feature{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:145px;padding:18px;border:1px solid var(--line,#34495e);border-radius:18px;background:var(--card,#192b3d);color:var(--text,#e8f1fa);text-align:left;text-decoration:none;font:inherit;cursor:pointer;transition:border-color .18s,transform .18s}
+.management-feature:hover,.management-feature:focus-visible{border-color:var(--accent,#69b8dc);transform:translateY(-1px);outline:none}
+.management-feature>span{font-size:27px;line-height:1.2}
+.management-feature strong{font-size:16px;line-height:1.3}
+.management-feature small{font-size:13px;line-height:1.45;color:var(--muted,#b7c8d8)}
+@media(max-width:520px){.management-feature-grid{grid-template-columns:1fr}.management-feature{min-height:unset}}
+
+/* Verwaltungsfunktionen als Dialoge statt langer Inline-Bereiche */
+.management-operation-dialog{width:min(920px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line,#34495e);border-radius:22px;background:var(--card,#192b3d);color:var(--text,#e8f1fa);box-shadow:0 24px 80px rgba(0,0,0,.48);overflow:hidden}
+.management-operation-dialog::backdrop{background:rgba(3,10,19,.78);backdrop-filter:blur(4px)}
+.management-dialog-shell{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);min-height:220px}
+.management-dialog-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line,#34495e);background:var(--card,#192b3d)}
+.management-dialog-header h2{margin:2px 0 0;font-size:clamp(20px,3vw,26px)}
+.management-dialog-close{flex:0 0 42px;width:42px;height:42px;border:1px solid var(--line,#34495e);border-radius:12px;background:var(--surface,#20364b);color:inherit;font-size:30px;line-height:1;cursor:pointer}
+.management-dialog-body{overflow:auto;overscroll-behavior:contain;padding:20px;min-height:0}
+.management-dialog-body>.management-phase-panel{display:block!important;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.management-dialog-body>.management-phase-panel[hidden]{display:none!important}
+.management-dialog-body .management-tools-grid,.management-dialog-body .management-subsection-head{display:none!important}
+.management-dialog-body.has-frame{padding:0;overflow:hidden;height:min(78dvh,850px)}
+.management-dialog-body iframe{display:block;width:100%;height:100%;min-height:520px;border:0;background:var(--page,#142538)}
+.management-feature{font-family:inherit}
+@media(max-width:600px){
+ .management-operation-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:18px}
+ .management-dialog-shell{max-height:calc(100dvh - 16px)}
+ .management-dialog-header{padding:14px 16px}
+ .management-dialog-body{padding:14px}
+ .management-dialog-body.has-frame{height:calc(100dvh - 86px)}
+ .management-dialog-body iframe{min-height:480px}
+}
+
+/* Wertungsmodus bei der Feldzusammenlegung */
+.merge-valuation-options{border:1px solid var(--line,#34495e);border-radius:14px;padding:14px;margin:14px 0;background:rgba(8,20,34,.22)}
+.merge-valuation-options legend{padding:0 6px;font-weight:700;color:var(--text,#e8f1fa)}
+.merge-valuation-option{display:flex;align-items:flex-start;gap:11px;padding:12px 8px;border-radius:10px;cursor:pointer}
+.merge-valuation-option+ .merge-valuation-option{border-top:1px solid var(--line,#34495e)}
+.merge-valuation-option input{margin-top:4px;accent-color:var(--accent,#69b8dc);flex:0 0 auto}
+.merge-valuation-option span{display:flex;flex-direction:column;gap:4px}
+.merge-valuation-option small{color:var(--muted,#b7c8d8);line-height:1.45}
+
+/* Manuelle Gastmeldungen */
+.guest-entry-panel{margin:1.25rem 0;padding:1.1rem;border:1px solid rgba(112,160,220,.24);border-radius:18px;background:rgba(9,27,55,.52)}
+.guest-entry-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.guest-entry-heading h3{margin:.15rem 0 .35rem;font-size:1.05rem}
+.guest-entry-form{display:grid;gap:1rem}
+.guest-entry-person{padding:1rem;border:1px solid rgba(112,160,220,.18);border-radius:14px;background:rgba(5,18,40,.34)}
+.guest-entry-person>strong{display:block;margin-bottom:.75rem}
+.guest-partner-toggle{display:flex;align-items:flex-start;gap:.7rem;padding:.85rem 1rem;border:1px solid rgba(112,160,220,.2);border-radius:12px;cursor:pointer}
+.guest-partner-toggle input{margin-top:.25rem;accent-color:#58a6ff}
+.guest-partner-toggle span{display:grid;gap:.2rem}
+.guest-partner-toggle small{color:var(--muted,#9eb2cf);font-size:.82rem}
+@media(max-width:640px){.guest-entry-panel{padding:.85rem}.guest-entry-heading{gap:.5rem}.guest-entry-person{padding:.8rem}}

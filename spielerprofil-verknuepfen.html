@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101722">
+<title>Spielerprofil mit Nutzer verknüpfen – BadminOne</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261112">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=20261112">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261112">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/badminone-memory.js?v=20261115-1" defer></script>
+<style>
+.claim-page{max-width:1000px;margin:0 auto}
+.claim-card{margin:18px 0;padding:18px;border:1px solid var(--border,#34465a);border-radius:16px;background:var(--surface,#17283b)}
+.claim-card h2{margin-top:0}
+.claim-note{padding:13px 15px;border:1px solid var(--border,#34465a);border-radius:12px;background:rgba(40,85,125,.18);color:var(--text-muted,#b8c7d8);margin:12px 0}
+.claim-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--border,#34465a)}
+.claim-row:last-child{border-bottom:0}
+.claim-meta{color:var(--muted,#aebdce);font-size:.92rem;margin-top:4px}
+.claim-actions{display:flex;gap:8px;flex-wrap:wrap}
+.claim-status{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(130,150,170,.16);font-size:.82rem;font-weight:700}
+.claim-status.pending{background:rgba(214,165,68,.18);color:#f2c66d}
+.claim-status.confirmed{background:rgba(50,160,110,.18);color:#83ddb2}
+.claim-status.rejected,.claim-status.cancelled{background:rgba(190,90,90,.16);color:#f0a3a3}
+.claim-empty{padding:14px;border:1px dashed var(--border,#52677c);border-radius:10px;color:var(--muted,#aebdce)}
+.claim-page .field{margin:14px 0}
+.claim-page input,.claim-page select{width:100%;box-sizing:border-box}
+@media(max-width:600px){.claim-card{padding:15px}.claim-row{align-items:flex-start}}
+</style>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+ <div class="pn-brandbar">
+  <a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a>
+  <div class="pn-actions"><div class="pn-profile-wrap">
+   <button id="profileMenuBtn" class="pn-profile-btn" type="button" aria-label="Profil und Anmeldung" aria-expanded="false" title="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button>
+   <div id="profileMenu" class="pn-profile-menu" hidden><a id="profileLogin" href="#anmelden" data-auth-open="login">Anmelden</a><a id="profileRegister" href="#registrieren" data-auth-open="register">Konto erstellen</a><a id="profileManage" href="passwort.html" hidden>Profil / Kontoeinstellungen</a><button id="profileLogout" type="button" hidden>Abmelden</button></div>
+  </div></div>
+ </div>
+ <div class="pn-tiles" aria-label="Hauptbereiche">
+  <a href="index.html" class="pn-tile"><span class="pn-icon">⌂</span><span>Home</span></a>
+  <a href="vereine.html" class="pn-tile"><span class="pn-icon pn-vereine-icon-wrap" aria-hidden="true"></span><span>Vereine</span></a>
+  <a href="live.html" class="pn-tile"><span class="pn-icon pn-live">●</span><span>Live</span></a>
+  <a href="spielerprofil.html" class="pn-tile"><span class="pn-icon">♙</span><span>Spielerprofil</span></a>
+  <a href="community.html" class="pn-tile"><span class="pn-icon">◎</span><span>Community</span></a>
+  <a href="funktionen.html" class="pn-tile"><span class="pn-icon">▦</span><span>Funktionen</span></a>
+ </div>
+</nav>
+<main class="page functions-page claim-page">
+ <section class="welcome functions-hero">
+  <div class="welcome-copy"><p class="eyebrow">BADMINTON · VEREINSVERWALTUNG</p><h1>Spielerprofil mit Nutzer verknüpfen</h1>
+   <p>Ordne einen vorhandenen Spielerdatensatz einem registrierten BadminOne-Nutzer zu. Der Nutzer bestätigt die Zuordnung und tritt damit gleichzeitig dem Verein bei.</p></div>
+  <div class="welcome-mark" aria-hidden="true">♙</div>
+ </section>
+ <div id="claimAccess" class="claim-note" role="status">Vereinszugriff wird geprüft …</div>
+ <section class="claim-card">
+  <h2>Neue Verknüpfungsanfrage</h2>
+  <p class="small">Wähle den bereits angelegten Spieler aus und gib den persönlichen BadminOne-Code des Nutzers ein. Der Spieler selbst benötigt keinen eigenen Code.</p>
+  <form id="claimForm">
+   <div class="field"><label for="claimPlayer">Spielerprofil *</label><select id="claimPlayer" required><option value="">Spieler werden geladen …</option></select></div>
+   <div class="field"><label for="claimCode">Persönlicher BadminOne-Code des Nutzers *</label><input id="claimCode" type="text" required minlength="8" maxlength="32" autocomplete="off" placeholder="BO-XXXX-XXXX-XXXX-XXXX"></div>
+   <div class="claim-note">Der Nutzer erhält die Anfrage in seinem persönlichen Spielerprofil. Erst nach seiner Bestätigung werden Spielerprofil und Vereinsmitgliedschaft gemeinsam aktiviert.</div>
+   <div class="form-actions"><button class="primary" id="claimSubmit" type="submit">Verknüpfungsanfrage senden</button></div>
+  </form>
+  <div id="claimFormStatus" class="status" role="status" hidden></div>
+ </section>
+ <section class="claim-card">
+  <h2>Verknüpfungsanfragen</h2>
+  <p class="small">Hier siehst du die Anfragen für den ausgewählten Verein. Ausstehende Anfragen kannst du zurückziehen.</p>
+  <div id="claimRequests" aria-live="polite"><p class="claim-empty">Anfragen werden geladen …</p></div>
+ </section>
+</main>
+<footer class="player-footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/shared-nav.js?v=20261108-functions"></script>
+<script>
+(() => {
+"use strict";
+const SUPABASE_URL="https://apsarswjmsrmffoyxsgr.supabase.co";
+const SUPABASE_KEY="sb_publishable_yN9CDCZEHrCkCVMb87SkRg_hQjPjNmj";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const params=new URLSearchParams(location.search);
+let user=null,clubId=params.get("club_id")||"",clubName="",managerClubIds=[],isAdmin=false,players=[];
+try{clubId=clubId||sessionStorage.getItem("badminone_active_club_id")||"";}catch(_){/* session storage may be unavailable */}
+const statusLabel={pending:"Ausstehend",confirmed:"Bestätigt",rejected:"Abgelehnt",cancelled:"Abgebrochen"};
+function msg(el,text,type=""){el.className="status"+(type?" "+type:"");el.textContent=text;el.hidden=false;}
+function refreshMenu(){const signed=!!user;$("profileLogin").hidden=signed;$("profileRegister").hidden=signed;$("profileManage").hidden=!signed;$("profileLogout").hidden=!signed;}
+$("profileMenuBtn").addEventListener("click",()=>{const m=$("profileMenu"),open=m.hidden;m.hidden=!open;$("profileMenuBtn").setAttribute("aria-expanded",String(open));});
+document.addEventListener("click",e=>{if(!e.target.closest(".pn-profile-wrap")){$("profileMenu").hidden=true;$("profileMenuBtn").setAttribute("aria-expanded","false");}});
+$("profileLogout").addEventListener("click",async()=>{const {error}=await sb.auth.signOut();if(error)alert("Abmelden fehlgeschlagen: "+error.message);else location.href="funktionen.html";});
+function dateText(v){return v?new Date(v).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"—";}
+async function loadPlayers(){
+ const {data,error}=await sb.from("players").select("id,name,team").eq("club_id",clubId).eq("active",true).order("name");
+ if(error)throw error;players=data||[];
+ const select=$("claimPlayer");
+ select.innerHTML='<option value="">Spieler auswählen …</option>'+players.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.team?' · '+esc(p.team):"")+'</option>').join("");
+ if(!players.length)select.innerHTML='<option value="">Keine aktiven Spieler vorhanden</option>';
+}
+async function loadRequests(){
+ const box=$("claimRequests");
+ const {data,error}=await sb.from("player_claim_requests").select("id,player_id,status,created_at,reviewed_at").eq("club_id",clubId).order("created_at",{ascending:false}).limit(100);
+ if(error)throw error;
+ const rows=data||[];
+ if(!rows.length){box.innerHTML='<p class="claim-empty">Für diesen Verein liegen noch keine Verknüpfungsanfragen vor.</p>';return;}
+ const ids=[...new Set(rows.map(r=>r.player_id))];
+ const {data:playerRows,error:playerError}=await sb.from("players").select("id,name,team").in("id",ids);
+ if(playerError)throw playerError;
+ const map=new Map((playerRows||[]).map(p=>[String(p.id),p]));
+ box.innerHTML=rows.map(r=>{
+  const p=map.get(String(r.player_id));const state=statusLabel[r.status]||r.status;
+  return '<article class="claim-row"><div><strong>'+esc(p?.name||"Spielerprofil")+'</strong>'+(p?.team?'<div class="claim-meta">'+esc(p.team)+'</div>':"")+'<div class="claim-meta">Eingegangen: '+esc(dateText(r.created_at))+'</div></div><div class="claim-actions"><span class="claim-status '+esc(r.status)+'">'+esc(state)+'</span>'+(r.status==="pending"?'<button type="button" class="secondary cancel-claim" data-id="'+esc(r.id)+'">Zurückziehen</button>':"")+'</div></article>';
+ }).join("");
+}
+async function initialize(){
+ const {data:{session},error:sessionError}=await sb.auth.getSession();if(sessionError)throw sessionError;user=session?.user||null;refreshMenu();
+ if(!user){msg($("claimAccess"),"Bitte melde dich an, um Spielerprofile zu verknüpfen.","error");$("claimForm").hidden=true;$("claimRequests").innerHTML='<p class="claim-empty">Bitte anmelden.</p>';return;}
+ const [{data:profile,error:profileError},{data:managerRows,error:managerError}]=await Promise.all([
+  sb.from("profiles").select("role").eq("id",user.id).maybeSingle(),
+  sb.from("club_managers").select("club_id").eq("user_id",user.id)
+ ]);
+ if(profileError||managerError)throw profileError||managerError;
+ isAdmin=profile?.role==="admin";managerClubIds=(managerRows||[]).map(x=>x.club_id).filter(Boolean);
+ if(!clubId&&!isAdmin){if(managerClubIds.length===1)clubId=managerClubIds[0];}
+ if(!clubId){
+  if(isAdmin){
+   const {data:clubs,error}=await sb.from("clubs").select("id,name,city").is("archived_at",null).order("name");
+   if(error)throw error;
+   if(!clubs?.length){msg($("claimAccess"),"Es sind keine aktiven Vereine vorhanden.","error");$("claimForm").hidden=true;return;}
+   const chosen=clubs.length===1?clubs[0]:null;
+   if(!chosen){$("claimAccess").innerHTML="Bitte öffne diese Funktion mit einer Vereinsauswahl aus der Funktionsübersicht. <a href='funktionen.html'>Zur Funktionsübersicht</a>";$("claimForm").hidden=true;return;}
+   clubId=chosen.id;
+  }else{msg($("claimAccess"),"Bitte wähle zuerst einen Verein in der Funktionsübersicht aus.","error");$("claimForm").hidden=true;return;}
+ }
+ if(!isAdmin&&!managerClubIds.includes(clubId)){msg($("claimAccess"),"Du hast keine Verwaltungsrechte für diesen Verein.","error");$("claimForm").hidden=true;return;}
+ const {data:club,error:clubError}=await sb.from("clubs").select("id,name,city").eq("id",clubId).is("archived_at",null).maybeSingle();
+ if(clubError)throw clubError;if(!club){msg($("claimAccess"),"Der Verein wurde nicht gefunden oder ist archiviert.","error");$("claimForm").hidden=true;return;}
+ clubName=club.name;try{sessionStorage.setItem("badminone_active_club_id",clubId);}catch(_){}
+ msg($("claimAccess"),"Ausgewählter Verein: "+clubName+(club.city?" – "+club.city:""),"success");
+ await loadPlayers();await loadRequests();
+}
+$("claimForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("claimSubmit"),playerId=Number($("claimPlayer").value),code=$("claimCode").value.trim().toUpperCase();
+ if(!playerId){msg($("claimFormStatus"),"Bitte ein Spielerprofil auswählen.","error");return;}
+ if(!code){msg($("claimFormStatus"),"Bitte den persönlichen BadminOne-Code eingeben.","error");return;}
+ if(!confirm("Verknüpfungsanfrage für dieses Spielerprofil an den Nutzer senden? Die Vereinsmitgliedschaft wird erst nach dessen Bestätigung aktiviert."))return;
+ button.disabled=true;button.textContent="Wird gesendet …";
+ try{
+  const {data,error}=await sb.rpc("create_player_claim_request",{p_player_id:playerId,p_badminone_code:code});
+  if(error)throw error;
+  $("claimCode").value="";msg($("claimFormStatus"),"Die Verknüpfungsanfrage wurde gesendet. Der Nutzer muss sie noch bestätigen.","success");
+  await loadRequests();
+ }catch(err){msg($("claimFormStatus"),"Anfrage konnte nicht erstellt werden: "+(err?.message||String(err)),"error");}
+ finally{button.disabled=false;button.textContent="Verknüpfungsanfrage senden";}
+});
+$("claimRequests").addEventListener("click",async e=>{
+ const button=e.target.closest(".cancel-claim");if(!button)return;
+ if(!confirm("Möchtest du diese ausstehende Verknüpfungsanfrage wirklich zurückziehen?"))return;
+ button.disabled=true;
+ try{const {error}=await sb.rpc("cancel_player_claim_request",{p_request_id:button.dataset.id});if(error)throw error;await loadRequests();}
+ catch(err){alert("Anfrage konnte nicht zurückgezogen werden: "+(err?.message||String(err)));button.disabled=false;}
+});
+sb.auth.onAuthStateChange(()=>{initialize().catch(err=>msg($("claimAccess"),"Zugriff konnte nicht geprüft werden: "+(err?.message||String(err)),"error"));});
+initialize().catch(err=>msg($("claimAccess"),"Zugriff konnte nicht geprüft werden: "+(err?.message||String(err)),"error"));
+})();
+</script>
+</body>
+</html>

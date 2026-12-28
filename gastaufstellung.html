@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722"><title>BadminOne · Gast-Aufstellung</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/badminton-header.css">
+<link rel="stylesheet" href="assets/css/guest-lineup.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<main class="functions-page" style="max-width:900px;margin:0 auto;padding:24px 16px">
+<header style="margin-bottom:22px">
+<div style="color:#8fbce5;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase">BadminOne · Begegnung</div>
+<h1 style="margin:8px 0">Gast-Aufstellung einreichen</h1>
+<p style="color:#b8c6d6;margin:0">Trage die Spielerinnen und Spieler deiner Mannschaft für die Begegnung ein.</p>
+</header>
+<div id="guestStatus" class="guest-status" role="status">Einladungslink wird geprüft …</div>
+<section id="guestPanel" class="guest-card" hidden>
+<h2 id="guestTitle" style="margin-top:0"></h2>
+<p id="guestDescription" style="color:#b8c6d6"></p>
+<form id="guestForm"><div id="guestGames"></div>
+<div class="guest-actions"><button type="submit">Aufstellung verbindlich einreichen</button></div>
+</form>
+</section>
+</main>
+<script src="assets/js/guest-lineup.js"></script>
+</body></html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722"><title>BadminOne · Turnierverwaltung</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261102">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
+<link rel="stylesheet" href="assets/css/turniere.css?v=20261214-3">
+<link rel="stylesheet" href="assets/css/turnierverwaltung.css?v=20261226-management-tools1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/turnierverwaltung.js?v=20261226-management-tools1" defer></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+ <div class="pn-brandbar"><a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a><div class="pn-actions"><div class="pn-profile-wrap"><button class="pn-profile-btn" type="button" data-auth-open="login" aria-label="Anmelden / Profil" title="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button></div></div></div>
+ <div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+<main class="page tournaments-page tournament-management-page">
+ <section class="welcome tournaments-hero"><div class="welcome-copy"><p class="eyebrow">TURNIERE · ORGANISATION &amp; SPIELBETRIEB</p><h1>Turnierverwaltung</h1><p>Verwalte Anmeldungen und prüfe die gemeldeten Spieler. Zugriff haben ausschließlich Turnierveranstalter, eingetragene Turnierleitungen und Administratoren.</p></div><div class="welcome-mark" aria-hidden="true">⚙</div></section>
+
+ <div id="managementMessage" class="tournament-message" role="status" aria-live="polite">Zugriffsrechte werden geprüft …</div>
+ <section id="managementWorkspace" class="tournament-filter-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">DEINE TURNIERE</p><h2>Turnier auswählen</h2><p class="tournament-muted">Es werden nur Turniere angezeigt, für die du Verwaltungsrechte besitzt.</p></div><span class="tournament-section-mark">🏆</span></div>
+  <div class="tournament-field management-select"><label for="managedTournament">Turnier</label><select id="managedTournament"><option value="">Turnier auswählen …</option></select></div>
+  <div id="managementSummary" class="management-summary" hidden></div>
+ </section>
+
+ <nav id="managementPhases" class="management-phase-grid" aria-label="Turnierphasen" hidden>
+  <button class="management-phase is-active" type="button" data-phase="preparation" aria-pressed="true">
+   <span class="management-phase-icon">📋</span><strong>Vororganisation</strong><small>Turnierdaten, Halle, Gebühren und Veröffentlichung</small><span class="management-phase-state" id="preparationState">Vorbereitung</span>
+  </button>
+  <button class="management-phase" type="button" data-phase="operations" aria-pressed="false">
+   <span class="management-phase-icon">🏸</span><strong>Verwaltung</strong><small>Anmeldungen, Teilnehmer, Auslosung und Spielbetrieb</small><span class="management-phase-state" id="operationsState">Noch nicht gestartet</span>
+  </button>
+  <button class="management-phase" type="button" data-phase="completion" aria-pressed="false">
+   <span class="management-phase-icon">🏁</span><strong>Abschluss</strong><small>Endergebnisse, Platzierungen und Turnierbericht</small><span class="management-phase-state" id="completionState">Nach dem Turnier</span>
+  </button>
+ </nav>
+
+ 
+ <section id="preparationPanel" class="tournament-filter-panel management-phase-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">01 · VORORGANISATION</p><h2>Turnier vorbereiten</h2><p class="tournament-muted">Alle Angaben aus der Turniererstellung können hier erneut bearbeitet werden.</p></div><span class="tournament-section-mark">📋</span></div>
+  <div class="management-publication-status" id="publicationStatus">Status: Entwurf</div>
+  <div class="management-required-overview">
+   <strong>Pflichtangaben für die Veröffentlichung</strong>
+   <p>Diese Angaben müssen vor der Veröffentlichung vollständig sein. Zum Bearbeiten den jeweiligen Bereich öffnen.</p>
+   <ul>
+    <li>Turniername und Zeitraum</li>
+    <li>Halle / Spielstätte und vollständige Hallenadresse</li>
+    <li>Mindestens ein Wettbewerb</li>
+    <li>Startgebühr (auch 0,00 € ist möglich)</li>
+   </ul>
+   <small>* Pflichtangabe · Die Hallenadresse und Startgebühr werden spätestens bei der Veröffentlichung benötigt.</small>
+  </div>
+  <details class="management-edit-section" open><summary>01 · Turnierinformationen <span class="management-required-tag">Name und Zeitraum erforderlich</span></summary>
+   <div class="management-edit-grid">
+    <div class="tournament-field span-2"><label for="editName">Turniername *</label><input id="editName" maxlength="160" required></div>
+    <div class="tournament-field"><label for="editStartsOn">Beginn *</label><input id="editStartsOn" type="date" required></div>
+    <div class="tournament-field"><label for="editEndsOn">Ende *</label><input id="editEndsOn" type="date" required></div>
+    <div class="tournament-field"><label for="editDeadline">Anmeldeschluss</label><input id="editDeadline" type="datetime-local"></div>
+    <div class="tournament-field"><label for="editEntryFee">Startgeld (€) *</label><input id="editEntryFee" type="number" min="0" max="9999" step="0.01" placeholder="0,00"></div>
+    <div class="tournament-field span-2"><label for="editDescription">Beschreibung</label><textarea id="editDescription" rows="4" maxlength="4000" placeholder="Informationen für Teilnehmende …"></textarea></div>
+   </div>
+  </details>
+  <details class="management-edit-section"><summary>02 · Austragungsort <span class="management-required-tag">Pflicht für Veröffentlichung</span></summary>
+   <div class="management-edit-grid">
+    <div class="tournament-field span-2"><label for="editMapsLink">Google-Maps-Link</label><input id="editMapsLink" type="url" placeholder="https://maps.app.goo.gl/…"></div>
+    <div class="tournament-field span-2"><label for="editVenueName">Halle / Spielstätte *</label><input id="editVenueName" maxlength="160" required></div>
+    <div class="tournament-field span-2"><label for="editStreet">Straße und Hausnummer *</label><input id="editStreet" maxlength="180"></div>
+    <div class="tournament-field"><label for="editPostalCode">Postleitzahl *</label><input id="editPostalCode" maxlength="16"></div>
+    <div class="tournament-field"><label for="editCity">Ort *</label><input id="editCity" maxlength="120" required></div>
+    <div class="tournament-field"><label for="editLatitude">Breitengrad</label><input id="editLatitude" type="number" step="any" min="-90" max="90"></div>
+    <div class="tournament-field"><label for="editLongitude">Längengrad</label><input id="editLongitude" type="number" step="any" min="-180" max="180"></div>
+   </div>
+  </details>
+  <details class="management-edit-section"><summary>03 · Wettbewerbe und Spielstärkefelder <span class="management-required-tag">Mindestens ein Wettbewerb</span></summary>
+   <p class="tournament-muted">Wettbewerbe bearbeiten, ergänzen oder entfernen. Bereits vorhandene Anmeldungen werden beim Entfernen geschützt.</p>
+   <div id="editCompetitionList" class="management-edit-competitions"></div>
+   <button id="addEditCompetition" class="management-primary-action" type="button">＋ Wettbewerb hinzufügen</button>
+  </details>
+  <details class="management-edit-section"><summary>04 · Teilnehmer und Kapazitäten</summary>
+   <div class="management-edit-grid">
+    <div class="tournament-field"><label for="editMaxEntries">Maximale Startplätze gesamt</label><input id="editMaxEntries" type="number" min="1" max="10000" step="1" placeholder="Leer = unbegrenzt"></div>
+    <label class="create-check"><input id="editWaitlistEnabled" type="checkbox"><span><strong>Warteliste aktivieren</strong><small>Weitere Anmeldungen können bei voller Kapazität vorgemerkt werden.</small></span></label>
+   </div>
+  </details>
+  <details class="management-edit-section"><summary>05 · Regeln und Spielbedingungen</summary>
+   <div class="management-edit-grid">
+    <div class="tournament-field"><label for="editRulesTemplate">Regelvorlage</label><select id="editRulesTemplate"><option value="standard_21">Standard · 2 Gewinnsätze bis 21</option><option value="short_15">Kurzturnier · 2 Gewinnsätze bis 15</option><option value="custom">Eigene Regeln / ohne Vorlage</option></select></div>
+    <div class="tournament-field span-2"><label for="editRulesText">Turnierregeln und organisatorische Hinweise</label><textarea id="editRulesText" rows="6" maxlength="12000"></textarea></div>
+   </div>
+  </details>
+  <details class="management-edit-section"><summary>06 · Sichtbarkeit</summary>
+   <label class="create-check"><input id="editPublicResults" type="checkbox"><span><strong>Ergebnisse später öffentlich anzeigen</strong></span></label>
+   <label class="create-check"><input id="editPublicParticipants" type="checkbox"><span><strong>Teilnehmerliste öffentlich anzeigen</strong><small>Teilnehmernamen sind dann öffentlich sichtbar.</small></span></label>
+  </details>
+  <div class="management-publish-actions">
+   <button id="savePreparation" class="management-primary-action" type="button">Alle Änderungen speichern</button>
+   <button id="publishTournament" class="management-primary-action is-publish" type="button">Turnier veröffentlichen</button>
+  </div>
+  <p class="management-privacy-note">Die Veröffentlichung wird erst freigeschaltet, wenn die Pflichtangaben vollständig sind. Die Anmeldung wird nicht automatisch geöffnet.</p>
+ </section>
+<section id="operationsHub" class="management-operations-hub" hidden>
+ <div class="tournament-section-head"><div><p class="eyebrow">02 · TURNIERDURCHFÜHRUNG</p><h2>Turnier organisieren</h2><p class="tournament-muted">Arbeite die organisatorischen Schritte in der Reihenfolge ihrer Vorbereitung ab.</p></div><span class="tournament-section-mark">🏸</span></div>
+ <div class="management-feature-grid">
+  <button type="button" class="management-feature" data-operation="staff"><span>🔐</span><strong>Turnierteam & Berechtigungen</strong><small>Mitglieder und Aufgaben festlegen – vor der Auslosung.</small></button>
+  <button type="button" class="management-feature" data-operation="merge"><span>⇄</span><strong>Wettbewerbe zusammenlegen</strong><small>Felder prüfen und bei Bedarf kombinieren.</small></button>
+  <button type="button" class="management-feature" data-operation="participants"><span>👥</span><strong>Gemeldete Teilnehmer</strong><small>Meldungen prüfen und verwalten.</small></button>
+  <button type="button" class="management-feature" data-operation="draw"><span>⚖️</span><strong>Auslosung & Gruppen</strong><small>Gruppen bilden und K.-o.-Runden erstellen.</small></button>
+  <button type="button" class="management-feature" data-operation="results"><span>🏸</span><strong>Ergebnisse & Spielbetrieb</strong><small>Begegnungen und Ergebnisse verwalten.</small></button>
+  <button type="button" class="management-feature" data-operation="live"><span>📺</span><strong>Öffentlicher Spielplan</strong><small>Spielplan und Ergebnisse kontrollieren.</small></button>
+ </div>
+</section>
+<dialog id="operationDialog" class="management-operation-dialog" aria-labelledby="operationDialogTitle">
+ <div class="management-dialog-shell">
+  <header class="management-dialog-header">
+   <div><p class="eyebrow">TURNIERVERWALTUNG</p><h2 id="operationDialogTitle">Verwaltungsbereich</h2></div>
+   <button type="button" id="closeOperationDialog" class="management-dialog-close" aria-label="Fenster schließen">×</button>
+  </header>
+  <div id="operationDialogBody" class="management-dialog-body">
+<section id="registrationPanel" class="tournament-filter-panel management-phase-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">02 · TURNIERVERWALTUNG</p><h2>Verwaltung &amp; Spielbetrieb</h2><p class="tournament-muted">Teilnehmer prüfen, Wettbewerbe auslosen und den laufenden Spielbetrieb organisieren.</p></div><span class="tournament-section-mark">🏸</span></div>
+  <div class="management-tools-grid" aria-label="Werkzeuge für Verwaltung und Spielbetrieb">
+   <a id="managementDrawLink" class="management-tool-card" href="turnier-auslosung.html"><span class="management-tool-icon">⚖️</span><strong>Auslosung &amp; Gruppen</strong><small>Teilnehmer einteilen, Gruppen bilden und K.-o.-Runden erstellen.</small><span class="management-tool-action">Auslosung öffnen →</span></a>
+   <a id="managementResultsLink" class="management-tool-card" href="turnier-ergebniserfassung.html"><span class="management-tool-icon">🏸</span><strong>Ergebnisse &amp; Spielbetrieb</strong><small>Begegnungen aufrufen, Satzergebnisse erfassen und Tabellen verfolgen.</small><span class="management-tool-action">Spielbetrieb öffnen →</span></a>
+   <a id="managementLiveLink" class="management-tool-card" href="turnier-live.html"><span class="management-tool-icon">📺</span><strong>Öffentlicher Spielplan</strong><small>Kontrollieren, wie Spielplan und Ergebnisse öffentlich angezeigt werden.</small><span class="management-tool-action">Ansicht öffnen →</span></a>
+  </div>
+  <div class="tournament-section-head management-subsection-head"><div><p class="eyebrow">TEILNEHMER</p><h2>Gemeldete Teilnehmer</h2><p class="tournament-muted">Es erscheinen ausschließlich Personen, die für dieses Turnier angemeldet wurden. Paarungen werden als ein Startplatz gezählt, die Spielerstufen aber einzeln geprüft.</p></div><span class="tournament-section-mark">♟</span></div>
+  <section class="guest-entry-panel" aria-labelledby="guestEntryTitle">
+   <div class="guest-entry-heading"><div><p class="eyebrow">MANUELLE MELDUNG</p><h3 id="guestEntryTitle">Gastteilnehmer hinzufügen</h3><p class="tournament-muted">Nur Personen ohne BadminOne-Konto. Die Meldung wird direkt als bestätigt angelegt.</p></div><span class="tournament-section-mark">＋</span></div>
+   <form id="guestEntryForm" class="guest-entry-form">
+    <div class="tournament-field"><label for="guestCompetition">Wettbewerb</label><select id="guestCompetition" required><option value="">Wettbewerb auswählen …</option></select></div>
+    <div class="guest-entry-person">
+     <strong>Teilnehmer/in</strong>
+     <div class="management-publish-grid">
+      <div class="tournament-field"><label for="guestFirstName">Vorname</label><input id="guestFirstName" maxlength="60" autocomplete="given-name" required></div>
+      <div class="tournament-field"><label for="guestLastName">Nachname</label><input id="guestLastName" maxlength="60" autocomplete="family-name" required></div>
+      <div class="tournament-field"><label for="guestClub">Verein (optional)</label><input id="guestClub" maxlength="120" placeholder="Vereinsname"></div>
+      <div class="tournament-field"><label for="guestEmail">E-Mail (optional)</label><input id="guestEmail" type="email" maxlength="254" autocomplete="email" placeholder="kontakt@beispiel.de"></div>
+     </div>
+    </div>
+    <label class="guest-partner-toggle"><input id="guestHasPartner" type="checkbox"><span><strong>Partner/in hinzufügen</strong><small>Für Doppel oder Mixed. Die zweite Person wird demselben Startplatz zugeordnet.</small></span></label>
+    <div id="guestPartnerFields" class="guest-entry-person" hidden>
+     <strong>Partner/in</strong>
+     <div class="management-publish-grid">
+      <div class="tournament-field"><label for="guestPartnerFirstName">Vorname</label><input id="guestPartnerFirstName" maxlength="60" autocomplete="off"></div>
+      <div class="tournament-field"><label for="guestPartnerLastName">Nachname</label><input id="guestPartnerLastName" maxlength="60" autocomplete="off"></div>
+      <div class="tournament-field"><label for="guestPartnerClub">Verein (optional)</label><input id="guestPartnerClub" maxlength="120" placeholder="Vereinsname"></div>
+      <div class="tournament-field"><label for="guestPartnerEmail">E-Mail (optional)</label><input id="guestPartnerEmail" type="email" maxlength="254" autocomplete="off" placeholder="kontakt@beispiel.de"></div>
+     </div>
+    </div>
+    <div class="management-publish-actions"><button id="saveGuestEntry" class="management-primary-action" type="submit">Gastteilnehmer hinzufügen</button></div>
+    <p id="guestEntryMessage" class="tournament-message" role="status" hidden></p>
+   </form>
+  </section>
+  <div id="competitionTabs" class="management-tabs" aria-label="Wettbewerbe"></div>
+  <div id="registrationStats" class="management-stats"></div>
+  <div class="management-table-wrap"><table class="management-table"><thead><tr><th>Teilnehmer</th><th>Mannschaft / Liga</th><th>BAX-Status</th><th>Spielstärkeprüfung</th><th>Aktion</th></tr></thead><tbody id="registrationRows"><tr><td colspan="5">Bitte wähle ein Turnier.</td></tr></tbody></table></div>
+  <p class="management-privacy-note">Interne Prüfh Hinweise, Kontaktdaten und persönliche Angaben werden nicht öffentlich angezeigt.</p>
+ </section>
+
+ <section id="staffPanel" class="tournament-filter-panel management-phase-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">TURNIERTEAM</p><h2>Berechtigungen vergeben</h2><p class="tournament-muted">Weise Mitgliedern für dieses Turnier gezielte Aufgaben zu. Die Eingabe erfolgt über die Benutzer-ID des BadminOne-Kontos.</p></div><span class="tournament-section-mark">🔐</span></div>
+  <div class="management-publish-grid">
+   <div class="tournament-field"><label for="staffUserId">Benutzer-ID (UUID)</label><select id="staffUserId"><option value="">Mitglied auswählen …</option></select></div>
+   <div class="tournament-field"><label for="staffRole">Rolle</label><select id="staffRole"><option value="draw">Auslosungsleitung</option><option value="results">Schiedsrichter / Ergebniserfassung</option><option value="manage">Turnierverwaltung (Vollzugriff)</option></select></div>
+  </div>
+  <div class="management-publish-actions"><button id="grantStaffRole" class="management-primary-action" type="button">Berechtigung vergeben</button></div>
+  <div id="staffPermissions" class="management-stats"></div>
+  <p class="management-privacy-note">Berechtigungen gelten nur für das ausgewählte Turnier. Vollzugriff kann alle Turnierbereiche verändern.</p>
+ </section>
+ <section id="mergePanel" class="tournament-filter-panel management-phase-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">FELDER ZUSAMMENLEGEN</p><h2>Wettbewerbe zusammenführen</h2><p class="tournament-muted">Fasse Turnierfelder zusammen, wenn einzelne Disziplinen oder Altersklassen zu wenige Meldungen haben. Die ursprüngliche Zuordnung jedes Teilnehmers bleibt erhalten.</p></div><span class="tournament-section-mark">⇄</span></div>
+  <div class="tournament-field"><label for="mergeTarget">Zielwettbewerb</label><select id="mergeTarget"></select></div>
+  <div class="tournament-field"><label for="mergeSources">Weitere Wettbewerbe auswählen (Mehrfachauswahl)</label><select id="mergeSources" multiple size="5"></select></div>
+  <div class="tournament-field"><label for="mergeName">Name des gemeinsamen Wettbewerbs (optional)</label><input id="mergeName" type="text" maxlength="120" placeholder="Name des Zielwettbewerbs beibehalten"></div>
+  <fieldset class="merge-valuation-options">
+   <legend>Wertung der zusammengelegten Felder</legend>
+   <label class="merge-valuation-option"><input type="radio" name="mergeValuationMode" value="combined" checked><span><strong>Gemeinsame Wertung</strong><small>Eine gemeinsame Rangliste und Platzierung für alle Teilnehmer.</small></span></label>
+   <label class="merge-valuation-option"><input type="radio" name="mergeValuationMode" value="separate"><span><strong>Getrennte Wertung</strong><small>Gemeinsame Auslosung und Spiele, aber getrennte Ranglisten nach den ursprünglichen Turnierfeldern.</small></span></label>
+  </fieldset>
+  <p class="management-privacy-note">Die Meldungen werden für eine gemeinsame Auslosung gebündelt. Die ursprüngliche Disziplin und Altersklasse bleiben je Meldung gespeichert. Die gewählte Wertungsart gilt für diese Zusammenlegung.</p>
+  <div class="management-publish-actions"><button id="mergeCompetitions" class="management-primary-action" type="button">Ausgewählte Felder zusammenlegen</button></div>
+  <div id="mergeMessage" class="tournament-message" hidden></div>
+ </section>
+   <iframe id="operationFrame" title="Turnierbereich" loading="lazy" hidden></iframe>
+  </div>
+ </div>
+</dialog>
+ <section id="completionPanel" class="tournament-filter-panel management-phase-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">03 · TURNIERABSCHLUSS</p><h2>Turnier abschließen</h2><p class="tournament-muted">Nach Abschluss des Spielbetriebs werden hier die Endergebnisse und Platzierungen gesichert.</p></div><span class="tournament-section-mark">🏁</span></div>
+  <div class="management-completion-note"><strong>Abschlussbereich</strong><p>Hier folgen die Prüfung der vollständigen Ergebnisse, die Veröffentlichung der Platzierungen, der Turnierbericht und das endgültige Abschließen des Turniers. Ein Entwurf kann noch nicht abgeschlossen werden.</p></div>
+ </section>
+</main>
+<footer class="footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/auth-popup.js?v=20261102"></script>
+<script src="assets/js/shared-nav.js?v=20261104-adminnav3"></script>
+</body></html>

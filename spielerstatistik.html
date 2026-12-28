@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>BadminOne · Spielerstatistik</title>
+<link rel="stylesheet" href="assets/css/style.css?v=spielerstatistik-20261214-suggestions-flow-v1">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=spielerstatistik-20261214-suggestions-flow-v1">
+<link rel="stylesheet" href="assets/css/spielerstatistik.css?v=spielerstatistik-20261214-suggestions-flow-v1">
+<link rel="stylesheet" href="assets/css/badminone-selects.css?v=spielerstatistik-20261214-suggestions-flow-v1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/external-player-profiles.js?v=external-profiles-20261219-3" defer></script>
+<script src="assets/js/spielerstatistik.js?v=spielerstatistik-20261219-live-search-team-compare" defer></script>
+<script src="assets/js/badminone-selects.js?v=spielerstatistik-20261214-suggestions-flow-v1" defer></script>
+  <script src="assets/js/badminone-memory.js?v=20261115-1" defer></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+  <div class="pn-brandbar">
+    <a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a>
+    <div class="pn-actions">
+      <div class="pn-profile-wrap">
+        <button class="pn-profile-btn" id="profileBtn" type="button" aria-label="Profil und Anmeldung" aria-expanded="false" aria-haspopup="true" title="Profil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+        </button>
+        <div class="pn-profile-menu" id="profileMenu" hidden>
+          <button type="button" id="profileLogin" data-auth-open="login">Anmelden</button>
+          <button type="button" id="profileRegister" data-auth-open="register">Konto erstellen</button>
+          <a href="profil.html" id="profileManage" hidden>Profil / Kontoeinstellungen</a>
+          <button type="button" id="logoutBtn" hidden>Abmelden</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+<main class="stats-page">
+  <section class="stats-hero">
+    <div><p class="stats-eyebrow">BADMINONE · ZAHLEN & ENTWICKLUNG</p><h1>📊 Statistiken</h1><p>Wähle einen Auswertungsbereich: individuelle Spielerleistungen, Mannschaftsergebnisse oder den vereinsübergreifenden Spielervergleich.</p></div>
+    <div class="stats-hero-icon" aria-hidden="true">🏸</div>
+  </section>
+  <section id="loginCard" class="stats-card stats-login">
+    <h2>Bitte anmelden</h2><p class="stats-muted">Melde dich an, um die Mannschafts- und Spielerstatistik deiner Zuordnungen aufzurufen.</p>
+    <label for="email">E-Mail-Adresse</label><input id="email" type="email" autocomplete="username" placeholder="E-Mail-Adresse">
+    <label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" placeholder="Passwort">
+    <button id="loginBtn" type="button">Anmelden</button><div id="loginMsg" class="stats-message hidden" role="status"></div>
+  </section>
+  <section id="app" class="hidden" aria-live="polite">
+    <div class="stats-mode-heading"><p class="stats-eyebrow">AUSWERTUNGSBEREICHE</p><p class="stats-muted">Drei getrennte Funktionen – wähle den gewünschten Bereich.</p></div>
+    <nav class="stats-mode-tabs" aria-label="Statistikbereich">
+      <button type="button" class="stats-mode-tab is-active" id="showPlayerStatsTab" aria-controls="playerStatsPanel" aria-selected="true"><span class="stats-mode-icon" aria-hidden="true">📊</span><span><strong>Spielerstatistik</strong><small>Individuelle Leistungen und BAX-Verlauf</small></span></button>
+      <button type="button" class="stats-mode-tab" id="showTeamStatsTab" aria-controls="teamStatsPanel" aria-selected="false"><span class="stats-mode-icon" aria-hidden="true">🏸</span><span><strong>Mannschaftsstatistik</strong><small>Ergebnisse und Mannschaftsentwicklung</small></span></button>
+      <button type="button" class="stats-mode-tab" id="showCompareTab" aria-controls="comparePanel" aria-selected="false"><span class="stats-mode-icon" aria-hidden="true">👥</span><span><strong>Spielervergleich</strong><small>BAX-Werte vereinsübergreifend</small></span></button>
+      <button type="button" class="stats-mode-tab" id="showTeamCompareTab" aria-controls="teamComparePanel" aria-selected="false"><span class="stats-mode-icon" aria-hidden="true">🏆</span><span><strong>Mannschaftsvergleich</strong><small>Teams vereins- und ligaübergreifend</small></span></button>
+    </nav>
+    <div id="playerStatsPanel">
+    <section class="stats-card stats-toolbar">
+      <div class="stats-section-head"><div><p class="stats-eyebrow">INDIVIDUELLE AUSWERTUNG</p><h2>Spieler auswählen</h2><div id="who" class="stats-muted"></div></div></div>
+      <div class="stats-compare-controls"><div class="compare-search-field"><label for="statsPlayerSearch">Spielerprofil suchen</label><input id="statsPlayerSearch" type="search" autocomplete="off" placeholder="Spielername, Verein oder Mannschaft"><div class="compare-suggestions" id="statsPlayerSuggestions" role="listbox"></div><div class="compare-selected" id="statsPlayerSelected"></div></div><div><label for="seasonFilter">Saison</label><select id="seasonFilter"><option value="">Alle Saisons</option></select></div></div>
+      <div id="msg" class="stats-message hidden" role="status"></div>
+    </section>
+    <section id="playerView">
+      <section class="stats-card"><p class="stats-eyebrow">INDIVIDUELLE LEISTUNG</p><h2 id="headline">Spielerstatistik</h2><div id="kpis" class="stats-kpis"></div></section>
+      <section class="stats-card" id="baxHistoryCard"><div class="stats-section-head"><div><p class="stats-eyebrow">BAX-ENTWICKLUNG</p><h2>Leistungsentwicklung</h2><p class="stats-muted">BAX-Diagramm und Saisonübersicht für Einzel, Doppel und Mixed.</p></div></div><div id="baxHistory" class="bax-history"><div class="compare-empty">BAX-Verlauf wird geladen …</div></div></section>
+      <div class="stats-grid-two">
+        <section class="stats-card"><h2>Zu- und Absagen</h2><div id="availabilityStats"></div></section>
+        <section class="stats-card"><h2>Tatsächliche Teilnahme</h2><div id="participationStats"></div></section>
+      </div>
+      <section class="stats-card"><div class="stats-section-head"><div><p class="stats-eyebrow">DETAILS</p><h2>Übersicht je Begegnung</h2></div></div><div class="stats-table-wrap"><table class="stats-table"><thead><tr><th>Datum</th><th>Begegnung</th><th>Zu-/Absage</th><th>Teilnahme</th><th>Saison</th></tr></thead><tbody id="detailRows"></tbody></table></div></section>
+    </section>
+    </div>
+    <div id="teamStatsPanel" class="hidden">
+      <section class="stats-card stats-toolbar"><div class="stats-section-head"><div><p class="stats-eyebrow">MANNSCHAFTSAUSWERTUNG</p><h2>Mannschaft auswählen</h2><p class="stats-muted">Ergebnisse, Satz- und Punktbilanzen sowie Rückmeldungen.</p></div></div><div class="stats-controls"><div><label for="teamFilter">Mannschaft</label><select id="teamFilter"></select></div><div><label for="teamSeasonFilter">Saison</label><select id="teamSeasonFilter"><option value="">Alle Saisons</option></select></div></div></section>
+      <section class="stats-card"><div class="stats-section-head"><div><p class="stats-eyebrow">MANNSCHAFT</p><h2>Gesamtübersicht Mannschaft</h2></div></div><div id="teamKpis" class="stats-kpis"></div><div class="stats-table-wrap"><table class="stats-table stats-discipline-table"><thead><tr><th>Disziplin</th><th>Siege</th><th>Niederlagen</th><th>Siegquote</th><th>Sätze</th><th>Punkte</th><th>Punktquote</th></tr></thead><tbody id="disciplineRows"></tbody></table></div><div id="teamParticipation" class="stats-small stats-team-note"></div></section>
+    </div>
+    <div id="comparePanel" class="hidden">
+    <section class="stats-card" id="playerCompareCard">
+    <div class="stats-section-head"><div><p class="stats-eyebrow">VEREINSÜBERGREIFEND</p><h2>Spielervergleich</h2><p class="stats-muted">Vergleiche die aktuellen BAX-Werte von zwei bis vier Spielern aus allen Vereinen.</p></div></div>
+    <div class="stats-compare-controls">
+      <div class="compare-search-field"><label for="compareSearch1">Spieler 1</label><input id="compareSearch1" type="search" autocomplete="off" placeholder="Name oder Verein suchen"><div class="compare-suggestions" id="compareSuggestions1" role="listbox"></div><div class="compare-selected" id="compareSelected1"></div></div>
+      <div class="compare-search-field"><label for="compareSearch2">Spieler 2</label><input id="compareSearch2" type="search" autocomplete="off" placeholder="Name oder Verein suchen"><div class="compare-suggestions" id="compareSuggestions2" role="listbox"></div><div class="compare-selected" id="compareSelected2"></div></div>
+      <div class="compare-search-field"><label for="compareSearch3">Spieler 3 (optional)</label><input id="compareSearch3" type="search" autocomplete="off" placeholder="Name oder Verein suchen"><div class="compare-suggestions" id="compareSuggestions3" role="listbox"></div><div class="compare-selected" id="compareSelected3"></div></div>
+      <div class="compare-search-field"><label for="compareSearch4">Spieler 4 (optional)</label><input id="compareSearch4" type="search" autocomplete="off" placeholder="Name oder Verein suchen"><div class="compare-suggestions" id="compareSuggestions4" role="listbox"></div><div class="compare-selected" id="compareSelected4"></div></div>
+    </div>
+    <div id="compareMsg" class="stats-message hidden" role="status"></div>
+    <div id="compareResults" class="compare-results"><div class="compare-empty">Suche zwei oder mehr Spieler, um ihre BAX-Werte zu vergleichen.</div></div>
+  </section>
+    </div>
+    <div id="teamComparePanel" class="hidden">
+      <section class="stats-card" id="teamCompareCard">
+        <div class="stats-section-head"><div><p class="stats-eyebrow">VEREINSÜBERGREIFEND</p><h2>Mannschaftsvergleich</h2><p class="stats-muted">Vergleiche zwei bis vier Mannschaften anhand von Ergebnissen und BAX-Durchschnittswerten ihrer Kader.</p></div></div>
+        <div class="stats-compare-controls">
+          <div class="team-compare-search-field"><label for="teamCompareSearch1">Mannschaft 1</label><input id="teamCompareSearch1" type="search" autocomplete="off" placeholder="Mannschaft oder Verein suchen"><div class="compare-suggestions" id="teamCompareSuggestions1" role="listbox"></div><div class="compare-selected" id="teamCompareSelected1"></div></div>
+          <div class="team-compare-search-field"><label for="teamCompareSearch2">Mannschaft 2</label><input id="teamCompareSearch2" type="search" autocomplete="off" placeholder="Mannschaft oder Verein suchen"><div class="compare-suggestions" id="teamCompareSuggestions2" role="listbox"></div><div class="compare-selected" id="teamCompareSelected2"></div></div>
+          <div class="team-compare-search-field"><label for="teamCompareSearch3">Mannschaft 3 (optional)</label><input id="teamCompareSearch3" type="search" autocomplete="off" placeholder="Mannschaft oder Verein suchen"><div class="compare-suggestions" id="teamCompareSuggestions3" role="listbox"></div><div class="compare-selected" id="teamCompareSelected3"></div></div>
+          <div class="team-compare-search-field"><label for="teamCompareSearch4">Mannschaft 4 (optional)</label><input id="teamCompareSearch4" type="search" autocomplete="off" placeholder="Mannschaft oder Verein suchen"><div class="compare-suggestions" id="teamCompareSuggestions4" role="listbox"></div><div class="compare-selected" id="teamCompareSelected4"></div></div>
+          <div><label for="teamCompareSeason">Saison</label><select id="teamCompareSeason"><option value="">Alle Saisons</option></select></div>
+        </div>
+        <div id="teamCompareMsg" class="stats-message hidden" role="status"></div>
+        <div id="teamCompareResults" class="compare-results"><div class="compare-empty">Wähle mindestens zwei Mannschaften aus.</div></div>
+      </section>
+    </div>
+  </section>
+  <footer class="stats-footer">BadminOne · All Your Game in One</footer>
+</main>
+<script src="assets/js/auth-popup.js?v=20261102"></script>
+<script src="assets/js/shared-nav.js?v=20261214-tournament-nav"></script>
+<style>
+/* Profilmenü exakt im Stil der Vereinsseite */
+#platformNav .pn-profile-wrap{position:relative;flex:0 0 auto}
+#platformNav .pn-profile-menu{
+  position:absolute;right:0;top:calc(100% + 12px);z-index:1200;
+  min-width:220px;padding:10px;border:1px solid #38536d;border-radius:20px;
+  background:#17283b;box-shadow:0 18px 42px rgba(0,0,0,.38);
+  display:flex;flex-direction:column;gap:4px
+}
+#platformNav .pn-profile-menu[hidden]{display:none!important}
+#platformNav .pn-profile-menu a,
+#platformNav .pn-profile-menu button{
+  display:block;width:100%;padding:15px 16px;border:0;border-radius:12px;
+  background:transparent;color:#eaf2ff;text-align:left;text-decoration:none;
+  font:inherit;font-weight:700;cursor:pointer;box-sizing:border-box
+}
+#platformNav .pn-profile-menu a:hover,
+#platformNav .pn-profile-menu button:hover{background:#223b55}
+#platformNav .pn-profile-btn{cursor:pointer}
+</style>
+<script>
+(() => {
+  const wrap=document.querySelector('#platformNav .pn-profile-wrap');
+  const button=document.getElementById('profileBtn');
+  const menu=document.getElementById('profileMenu');
+  if(!wrap || !button || !menu) return;
+  const close=()=>{menu.hidden=true;button.setAttribute('aria-expanded','false');};
+  button.addEventListener('click',event=>{
+    event.preventDefault();event.stopPropagation();
+    const open=button.getAttribute('aria-expanded')==='true';
+    menu.hidden=open;button.setAttribute('aria-expanded',String(!open));
+  });
+  menu.addEventListener('click',event=>event.stopPropagation());
+  document.addEventListener('click',event=>{if(!wrap.contains(event.target))close();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){close();button.focus();}});
+})();
+</script>
+</body>
+</html>

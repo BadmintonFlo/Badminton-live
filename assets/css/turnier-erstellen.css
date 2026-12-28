@@ -1,0 +1,87 @@
+.tournament-create-page{max-width:980px}.tournament-form{display:grid;gap:15px;margin-top:16px}.tournament-form[hidden]{display:none}.create-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}.create-grid .span-2{grid-column:1/-1}.create-grid textarea{resize:vertical;min-height:88px}.create-grid select,.create-grid textarea,.create-grid input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:11px;background:#17283b;color:var(--text);font:inherit;font-size:13px;outline:none}.create-grid input:focus,.create-grid select:focus,.create-grid textarea:focus{border-color:#6caee0;box-shadow:0 0 0 3px #398ac522}.competition-list{display:grid;gap:10px;margin:15px 0}.competition-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;gap:9px;align-items:end;padding:12px;border:1px solid var(--border);border-radius:13px;background:#17283b}.competition-row .tournament-field input,.competition-row .tournament-field select{width:100%;min-height:42px;padding:9px;border:1px solid var(--border-strong);border-radius:9px;background:#101f30;color:var(--text);font:inherit;font-size:12px}.competition-remove{width:40px;height:42px;border:1px solid #70434a;border-radius:9px;background:#3a252c;color:#ffc2c8;font-size:18px;cursor:pointer}.create-check{display:flex;align-items:flex-start;gap:11px;margin-top:13px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#17283b}.create-check input{width:18px;height:18px;margin:2px 0 0;accent-color:#42bda8}.create-check span{display:grid;gap:3px}.create-check strong{font-size:13px}.create-check small{font-size:11px;color:var(--muted)}.create-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px}.create-actions a{text-decoration:none}.tournament-create-page .tournament-message{margin-top:15px}.tournament-create-page .tournament-message.is-error{border-color:#70434a;background:#34232b;color:#ffc2c8}.tournament-create-page .tournament-message.is-success{border-color:#286457;background:#183b38;color:#9be2ce}
+@media(max-width:760px){.competition-row{grid-template-columns:repeat(2,minmax(0,1fr))}.competition-row .competition-name{grid-column:1/-1}.competition-remove{grid-column:2;justify-self:end}}
+@media(max-width:520px){.create-grid{grid-template-columns:1fr}.create-grid .span-2{grid-column:auto}.create-actions{justify-content:stretch}.create-actions>*{flex:1;text-align:center}}
+
+.create-details{border:0}.create-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:2px 0}.create-details>summary::-webkit-details-marker{display:none}.create-details>summary>span:first-child{display:grid;gap:5px}.create-details>summary strong{font-size:14px;color:var(--text)}.create-details>summary small{font-size:11px;color:var(--muted);font-weight:400}.details-chevron{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--border);border-radius:9px;color:var(--muted);transition:transform .18s}.create-details[open] .details-chevron{transform:rotate(180deg)}.create-details .create-grid{padding-top:2px}.create-grid .tournament-field>small{display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.45}.capacity-note p{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.5}.create-details .create-check{margin-top:0}.competition-row{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr auto}.competition-row .tournament-field small{display:block;margin-top:5px;color:var(--muted);font-size:10px}.competition-row .comp-rules{grid-column:1/-2}.competition-row .comp-rules textarea{width:100%;min-height:64px;padding:9px;border:1px solid var(--border-strong);border-radius:9px;background:#101f30;color:var(--text);font:inherit;font-size:12px;resize:vertical}
+@media(max-width:760px){.competition-row{grid-template-columns:repeat(2,minmax(0,1fr))}.competition-row .competition-name,.competition-row .comp-rules{grid-column:1/-1}.competition-row .competition-remove{grid-column:2;justify-self:end}}
+
+/* BadminOne selection controls and tournament venue map */
+.tournament-create-page .bo-select{position:relative;width:100%;min-width:0}
+.tournament-create-page .bo-select-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.tournament-create-page .bo-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:11px;background:#17283b;color:var(--text);text-align:left;font:inherit;font-size:13px;line-height:1.35;cursor:pointer}
+.tournament-create-page .bo-select-trigger:hover,.tournament-create-page .bo-select.is-open .bo-select-trigger{border-color:#6caee0;background:#1b3047;box-shadow:0 0 0 3px #398ac522}
+.tournament-create-page .bo-select-trigger:focus-visible{outline:2px solid #76bce9;outline-offset:2px}
+.tournament-create-page .bo-select-value{min-width:0;overflow-wrap:anywhere}
+.tournament-create-page .bo-select-arrow{flex:0 0 auto;color:#a9c5dc;font-size:22px;line-height:1;transform:translateY(-3px)}
+.tournament-create-page .bo-select-menu{position:absolute;z-index:1600;top:calc(100% + 7px);left:0;right:0;max-height:min(56vh,360px);overflow-y:auto;padding:6px;border:1px solid #405a74;border-radius:13px;background:#17283b;box-shadow:0 18px 42px rgba(0,0,0,.48)}
+.tournament-create-page .bo-select-menu[hidden]{display:none!important}
+.tournament-create-page .bo-select-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;padding:10px 12px;border:0;border-bottom:1px solid rgba(119,148,177,.16);border-radius:8px;background:transparent;color:#e8eef7;text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.tournament-create-page .bo-select-option:hover,.tournament-create-page .bo-select-option:focus-visible{outline:none;background:#223d58}
+.tournament-create-page .bo-select-option.is-selected{background:#21496b;color:#fff;font-weight:700}
+.tournament-create-page .bo-select-check{flex:0 0 20px;color:#8fd0ff;text-align:center;font-weight:900}
+.venue-link-row{display:flex;gap:9px;align-items:stretch}.venue-link-row input{min-width:0;flex:1}
+@media(max-width:520px){.venue-link-row{flex-direction:column}.venue-link-row button{min-height:42px}}
+
+/* Turnierart-Erklärung und konfigurierbare Spielstärkefelder */
+.tournament-create-page #eventTypeHelp{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.5}
+.competition-row .comp-skill-fields-wrap{grid-column:1/-2}
+.comp-skill-fields{display:grid;gap:7px;margin:7px 0}
+.skill-field-row{display:grid;grid-template-columns:minmax(65px,.65fr) minmax(140px,2fr) minmax(80px,.8fr) 34px;gap:6px;align-items:start}
+.skill-field-row input,.skill-field-row textarea{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid var(--border-strong);border-radius:8px;background:#101f30;color:var(--text);font:inherit;font-size:12px}
+.skill-field-row textarea{resize:vertical;min-height:44px}
+.skill-field-remove,.skill-field-add{min-height:36px;border:1px solid var(--border-strong);border-radius:8px;background:#17283b;color:var(--text);cursor:pointer;padding:7px 10px}
+.skill-field-remove{color:#ffc2c8;border-color:#70434a}
+@media(max-width:520px){.skill-field-row{grid-template-columns:1fr 1fr}.skill-field-row textarea{grid-column:1/-1}.skill-field-remove{justify-self:end}}
+
+.competition-row .comp-skill-fields-wrap{grid-column:1/-2}
+.skill-field-row{display:grid;grid-template-columns:minmax(65px,.7fr) minmax(120px,1.3fr) minmax(120px,1.3fr) minmax(75px,.7fr) 34px;gap:7px;align-items:end}
+.skill-field-row input,.skill-field-row select{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:8px;border:1px solid var(--border-strong);border-radius:8px;background:#101f30;color:var(--text);font:inherit;font-size:12px}
+.skill-field-bound{display:grid;gap:4px;color:var(--muted);font-size:10px}
+.skill-field-remove,.skill-field-add{min-height:38px;border:1px solid var(--border-strong);border-radius:8px;background:#17283b;color:var(--text);cursor:pointer;padding:7px 10px}
+.skill-field-remove{color:#ffc2c8;border-color:#70434a}
+@media(max-width:620px){.skill-field-row{grid-template-columns:1fr 1fr}.skill-field-bound{min-width:0}.skill-field-remove{justify-self:end}}
+
+/* Mobile-optimierte Spielstärkefelder: klare, breite Von/Bis-Auswahl */
+.competition-row .comp-skill-fields-wrap{grid-column:1/-1;min-width:0}
+.comp-skill-fields{display:grid;gap:12px;margin:10px 0}
+.skill-field-row{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:9px;
+ align-items:end;
+ padding:12px;
+ border:1px solid var(--border-strong);
+ border-radius:12px;
+ background:rgba(8,20,33,.28);
+}
+.skill-field-row .skill-field-name{grid-column:1/-1}
+.skill-field-row .skill-field-bound{display:grid;grid-template-columns:1fr;gap:5px;min-width:0}
+.skill-field-row .skill-field-bound span{font-size:12px;font-weight:650;color:var(--muted)}
+.skill-field-row input,.skill-field-row select{
+ width:100%;min-width:0;min-height:48px;box-sizing:border-box;
+ padding:10px 11px;border:1px solid var(--border-strong);
+ border-radius:10px;background:#101f30;color:var(--text);
+ font:inherit;font-size:14px;line-height:1.25;
+}
+.skill-field-row .skill-field-max{grid-column:1}
+.skill-field-row .skill-field-remove{
+ grid-column:2;justify-self:end;align-self:end;width:44px;min-height:44px;
+ font-size:20px;
+}
+.skill-field-add{min-height:44px;padding:10px 14px}
+@media(max-width:620px){
+ .skill-field-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px}
+ .skill-field-row .skill-field-bound select{font-size:13px}
+}
+
+/* Validierungsfeedback ohne automatisches Scrollen */
+.tournament-create-page .field-invalid,
+.tournament-create-page .skill-field-invalid input,
+.tournament-create-page .skill-field-invalid select{
+ border-color:#ef8792!important;
+ box-shadow:0 0 0 2px rgba(239,135,146,.16)!important;
+}
+
+.form-feedback{margin:18px 0 12px;padding:16px 18px;border:2px solid #e87986;border-radius:14px;background:#3a202b;color:#ffe8eb;font-size:15px;font-weight:700;line-height:1.55;box-shadow:0 6px 22px rgba(0,0,0,.2)}
+.form-feedback.is-success{border-color:#54b99a;background:#17382f;color:#e3fff4}
+.form-feedback[hidden]{display:none}

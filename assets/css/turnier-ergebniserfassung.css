@@ -1,0 +1,16 @@
+.result-select-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.result-sides{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin:18px 0;padding:18px;border:1px solid rgba(148,173,210,.2);border-radius:16px;background:rgba(12,26,45,.58)}.result-side{display:grid;gap:6px;min-width:0}.result-side:last-child{text-align:right}.result-side strong{font-size:1.05rem;overflow-wrap:anywhere}.result-side-label,.result-hint{font-size:.82rem;color:var(--muted,#9eacc1)}.result-vs{font-size:.78rem;font-weight:800;letter-spacing:.12em;color:#91a9c8}.result-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.result-set{padding:14px;border:1px solid rgba(148,173,210,.2);border-radius:14px;background:rgba(12,26,45,.42)}.result-set h3{margin:0 0 12px;font-size:.95rem}.result-score-fields{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.result-score-fields input{width:100%;min-width:0;text-align:center;font-size:1.15rem;font-weight:700}.result-score-fields span{text-align:center;color:#91a9c8}.result-set.is-unused{opacity:.5}.result-hint{margin:14px 0}.result-set input{box-sizing:border-box;min-height:44px;border:1px solid rgba(148,173,210,.3);border-radius:10px;background:#101d30;color:#f2f6ff;padding:8px}.result-set input:focus{outline:2px solid #5b91d4;outline-offset:1px}@media(max-width:760px){.result-select-grid{grid-template-columns:1fr}.result-sets{grid-template-columns:1fr}.result-sides{gap:9px;padding:14px}.result-side strong{font-size:.94rem}}
+
+.result-sets{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+
+.result-standing-group{margin-top:1.1rem;padding:1rem;border:1px solid rgba(148,163,184,.2);border-radius:14px;background:rgba(15,23,42,.35)}
+.result-standing-group h3{margin:0 0 .75rem;font-size:1.05rem}
+.result-standing-scroll{overflow-x:auto}
+.result-standing-table{width:100%;border-collapse:collapse;min-width:620px;font-size:.9rem}
+.result-standing-table th,.result-standing-table td{padding:.65rem .55rem;text-align:right;border-bottom:1px solid rgba(148,163,184,.14);white-space:nowrap}
+.result-standing-table th:nth-child(2),.result-standing-table td:nth-child(2){text-align:left}
+.result-standing-table thead th{color:#aab8ca;font-weight:650}
+.result-standing-table tr.is-tied td{background:rgba(245,158,11,.08)}
+.result-standing-warning{margin:.75rem 0 0;color:#fbbf24;font-size:.88rem}
+
+/* K.-o.-Baum */
+.ko-bracket-scroll{overflow-x:auto;padding:4px 2px 12px}.ko-bracket{display:flex;align-items:stretch;gap:18px;min-width:max-content}.ko-round{width:230px;display:flex;flex-direction:column;gap:14px}.ko-round h3{margin:0 0 2px;color:var(--text-secondary,#aab8ca);font-size:.92rem}.ko-match{padding:10px;border:1px solid var(--border-color,rgba(148,163,184,.2));border-radius:12px;background:rgba(255,255,255,.025);display:grid;gap:5px}.ko-side{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px;font-size:.88rem}.ko-side.is-winner{color:var(--accent,#8bd5ff);font-weight:700}.ko-match small{color:var(--text-secondary,#91a0b4);font-size:.76rem}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>BadminOne · Community</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261102">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=community-20261203-1">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
+<link rel="stylesheet" href="assets/css/community.css?v=community-phase3-20261203-1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/badminone-memory.js?v=20261115-1" defer></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+  <div class="pn-brandbar">
+    <a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite">
+      <span class="pn-logo">🏸</span>
+      <span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span>
+    </a>
+    <div class="pn-actions">
+      <div class="pn-profile-wrap">
+        <button class="pn-profile-btn" type="button" aria-label="Anmelden / Profil" title="Profil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+
+<main class="page community-page">
+  <section class="welcome community-hero">
+    <div class="welcome-copy">
+      <p class="eyebrow">BADMINONE · GEMEINSAM AM NETZ</p>
+      <h1>Community</h1>
+      <p>Vernetze dich mit Badminton-Spielerinnen und -Spielern, entdecke Gruppen und bleib über das Geschehen in deiner Community auf dem Laufenden.</p>
+    </div>
+    <div class="welcome-mark" aria-hidden="true">◎</div>
+  </section>
+
+  <section class="community-intro" aria-label="Information zur Community">
+    <span class="community-intro-icon" aria-hidden="true">✦</span>
+    <div>
+      <strong>Die BadminOne-Community entsteht</strong>
+      <p>Der Community-Feed, Kontakte und Interessengruppen stehen bereit. Entdecke Beiträge, vernetze dich mit anderen Mitgliedern und finde Gruppen zu gemeinsamen Interessen.</p>
+    </div>
+  </section>
+
+  <section class="community-section" aria-labelledby="communityAreasTitle">
+    <div class="community-section-head">
+      <div>
+        <p class="eyebrow">ENTDECKEN & AUSTAUSCHEN</p>
+        <h2 id="communityAreasTitle">Deine Community-Bereiche</h2>
+        <p>Hier findest du künftig alles für Austausch, Kontakte und gemeinsame Interessen.</p>
+      </div>
+      <span class="community-section-mark" aria-hidden="true">♧</span>
+    </div>
+
+    <div class="community-grid">
+      <a class="community-card community-card-link" href="community-feed.html" id="community-feed">
+        <span class="community-card-icon">▤</span>
+        <div class="community-card-copy"><h3>Community-Feed</h3><p>Beiträge entdecken, Neuigkeiten teilen und Diskussionen verfolgen.</p></div>
+        <span class="community-status">Jetzt öffnen</span>
+      </a>
+
+      <a class="community-card community-card-link" href="community-netzwerk.html" id="community-members">
+        <span class="community-card-icon">♙</span><div class="community-card-copy"><h3>Mitglieder & Kontakte</h3><p>Andere Badminton-Begeisterte finden und ihnen folgen.</p></div><span class="community-status">Jetzt öffnen</span>
+      </a>
+
+      <a class="community-card community-card-link" href="community-netzwerk.html" id="community-groups">
+        <span class="community-card-icon">♧</span><div class="community-card-copy"><h3>Interessengruppen</h3><p>Gruppen zu Trainingsinteressen und gemeinsamen Themen entdecken oder gründen.</p></div><span class="community-status">Jetzt öffnen</span>
+      </a>
+
+      <article class="community-card" id="community-activity">
+        <span class="community-card-icon">↗</span>
+        <div class="community-card-copy">
+          <h3>Meine Aktivitäten</h3>
+          <p>Deine Beiträge, Kommentare, Reaktionen und Kontakte im Blick behalten.</p>
+        </div>
+        <span class="community-status">In Vorbereitung</span>
+      </article>
+
+      <article class="community-card" id="community-notifications">
+        <span class="community-card-icon">♢</span>
+        <div class="community-card-copy">
+          <h3>Benachrichtigungen</h3>
+          <p>Hinweise zu neuen Aktivitäten und Interaktionen an einem Ort erhalten.</p>
+        </div>
+        <span class="community-status">In Vorbereitung</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="community-guidance" aria-labelledby="communityStartTitle"><div class="community-guidance-icon" aria-hidden="true">ⓘ</div><div><h2 id="communityStartTitle">Deine Privatsphäre</h2><p>Du entscheidest in den Community-Einstellungen, ob dein Profil auffindbar ist und andere dir folgen dürfen. Für Kontakte und Gruppen ist ein verknüpftes BadminOne-Spielerprofil erforderlich.</p></div></section>
+
+  <p class="page-note">Die Community ergänzt BadminOne. Vereinsverwaltung, Spielbetrieb und bestehende Profile bleiben eigenständige Bereiche.</p>
+</main>
+
+<footer class="footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/auth-popup.js?v=20261102"></script>
+<script src="assets/js/shared-nav.js?v=community-20261203-1"></script>
+</body>
+</html>

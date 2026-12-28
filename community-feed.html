@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>BadminOne · Community-Feed</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261102">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=community-20261203-1">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
+<link rel="stylesheet" href="assets/css/community.css?v=community-phase3-20261203-1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/badminone-memory.js?v=20261115-1" defer></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+  <div class="pn-brandbar">
+    <a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a>
+    <div class="pn-actions"><div class="pn-profile-wrap"><button class="pn-profile-btn" type="button" data-auth-open="login" aria-label="Anmelden / Profil" title="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button></div></div>
+  </div>
+  <div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+<main class="page community-page community-feed-page">
+  <section class="welcome community-hero">
+    <div class="welcome-copy"><p class="eyebrow">BADMINONE · GEMEINSAM AM NETZ</p><h1>Community-Feed</h1><p>Neuigkeiten und Austausch aus der BadminOne-Community, deinem Verein und deiner Mannschaft.</p><a class="community-back-link" href="community.html">← Zur Community-Übersicht</a><a class="community-back-link" href="community-netzwerk.html">♧ Netzwerk & Gruppen entdecken</a></div>
+    <div class="welcome-mark" aria-hidden="true">▤</div>
+  </section>
+
+  <section class="community-management-tools" id="communityManagementTools" hidden>
+    <button type="button" class="community-management-toggle" id="communityManagementToggle" aria-expanded="false" aria-controls="communityManagementPanel">
+      <span class="community-management-icon" aria-hidden="true">⚙</span>
+      <span class="community-management-copy"><strong>Verwaltung</strong><small>Community verwalten und moderieren</small></span>
+      <span class="community-management-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="community-management-panel" id="communityManagementPanel" hidden>
+  <section class="community-admin-tools" id="communityAdminTools" hidden>
+    <button type="button" class="community-admin-toggle" id="communityAdminToggle" aria-expanded="false">⚙ Community-Verwalter verwalten</button>
+    <div class="community-admin-panel" id="communityAdminPanel" hidden>
+      <p>Community-Verwalter dürfen Community-weite Beiträge veröffentlichen. Die Vergabe und Entziehung dieser Rolle ist Administratoren vorbehalten. Auch Konten ohne verknüpftes Spielerprofil können diese Rolle erhalten.</p>
+      <label class="community-field-label" for="communityManagerSearch">Über eindeutige BadminOne-ID suchen</label>
+      <div class="community-manager-lookup"><input id="communityManagerSearch" class="community-comment-input" type="text" placeholder="Deine vollständige BadminOne-ID" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="community-secondary-btn" id="communityManagerLookup">Nutzer suchen</button></div>
+      <p class="community-form-hint">Die BadminOne-ID findet das Konto unabhängig davon, ob ein Spielerprofil verknüpft ist.</p>
+      <div id="communityManagerResults" class="community-manager-results"></div>
+      <h3>Aktive Community-Verwalter</h3>
+      <div id="communityManagerList" class="community-manager-list"></div>
+    </div>
+  </section>
+
+
+  <section class="community-moderation-tools" id="communityModerationTools" hidden>
+    <button type="button" class="community-admin-toggle" id="communityModerationToggle" aria-expanded="false">⚑ Gemeldete Inhalte moderieren</button>
+    <div class="community-admin-panel" id="communityModerationPanel" hidden>
+      <p>Hier erscheinen Meldungen zu Beiträgen und Kommentaren aus den Bereichen, für die du Moderationsrechte besitzt.</p>
+      <div id="communityModerationList" class="community-moderation-list"></div>
+    </div>
+  </section>
+    </div>
+  </section>
+
+  <section class="community-feed-controls" aria-label="Feed-Bereiche">
+    <div class="community-feed-tabs" role="group" aria-label="Beiträge filtern">
+      <button type="button" class="community-feed-tab is-active" data-feed-scope="public">🌐 Community</button>
+      <button type="button" class="community-feed-tab" data-feed-scope="club">♟ Verein</button>
+      <button type="button" class="community-feed-tab" data-feed-scope="team">🏸 Mannschaft</button>
+    </div>
+    <div id="communityFeedContext" class="community-feed-context" hidden></div>
+    <div class="community-feed-toolbar"><div><p class="eyebrow">NEUES AUS DEINER COMMUNITY</p><h2 id="communityFeedTitle">Community-Beiträge</h2></div><button class="community-secondary-btn" type="button" id="communityRefresh">↻ Aktualisieren</button></div>
+  </section>
+
+  <section class="community-compose-launcher" id="communityComposeLauncher" hidden>
+    <div><h2>Du hast etwas zu teilen?</h2><p>Veröffentliche Neuigkeiten im passenden Bereich.</p></div>
+    <button class="community-primary-btn" type="button" id="communityOpenComposer">＋ Beitrag erstellen</button>
+  </section>
+  <div id="communityAuthNotice" class="community-notice" role="status" hidden></div>
+
+
+  <div id="communityFeedMessage" class="community-feed-message" role="status">Beiträge werden geladen …</div>
+  <section id="communityFeedList" class="community-feed-list" aria-live="polite"></section>
+</main>
+
+<div class="community-modal-backdrop" id="communityComposerModal" hidden>
+  <section class="community-composer-modal" role="dialog" aria-modal="true" aria-labelledby="communityComposerTitle">
+    <div class="community-modal-head"><div><p class="eyebrow">BADMINONE · NEUER BEITRAG</p><h2 id="communityComposerTitle">Beitrag erstellen</h2></div><button type="button" class="community-modal-close" id="communityCloseComposer" aria-label="Schließen">×</button></div>
+    <form id="communityPostForm">
+      <label class="community-field-label" for="communityPostBody">Dein Beitrag</label>
+      <textarea id="communityPostBody" maxlength="5000" rows="5" placeholder="Was möchtest du teilen?" required></textarea>
+      <fieldset class="community-scope-fieldset"><legend class="community-field-label">Wo soll der Beitrag erscheinen?</legend>
+        <div class="community-scope-options" id="communityScopeOptions"></div>
+      </fieldset>
+      <div id="communityScopeTarget" class="community-scope-target" hidden></div>
+      <p id="communityComposerHint" class="community-form-hint"></p>
+      <div class="community-modal-actions"><button class="community-secondary-btn" type="button" id="communityCancelComposer">Abbrechen</button><button class="community-primary-btn" type="submit" id="communityPostSubmit">Beitrag veröffentlichen</button></div>
+    </form>
+  </section>
+</div>
+
+<div class="community-modal-backdrop" id="communityReportModal" hidden>
+  <section class="community-composer-modal community-report-modal" role="dialog" aria-modal="true" aria-labelledby="communityReportTitle">
+    <div class="community-modal-head"><div><p class="eyebrow">BADMINONE · MODERATION</p><h2 id="communityReportTitle">Inhalt melden</h2></div><button type="button" class="community-modal-close" id="communityReportClose" aria-label="Schließen">×</button></div>
+    <form id="communityReportForm">
+      <input type="hidden" id="communityReportTargetType"><input type="hidden" id="communityReportTargetId">
+      <label class="community-field-label" for="communityReportReason">Warum möchtest du diesen Inhalt melden?</label>
+      <textarea id="communityReportReason" maxlength="1000" rows="4" placeholder="Bitte beschreibe kurz den Grund …" required></textarea>
+      <p class="community-form-hint">Die Meldung wird nur an die zuständige Moderation weitergegeben.</p>
+      <div class="community-modal-actions"><button class="community-secondary-btn" type="button" id="communityReportCancel">Abbrechen</button><button class="community-primary-btn" type="submit" id="communityReportSubmit">Meldung senden</button></div>
+    </form>
+  </section>
+</div>
+
+<footer class="footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/auth-popup.js?v=20261102"></script>
+<script src="assets/js/shared-nav.js?v=community-20261203-1"></script>
+<script src="assets/js/community-feed.js?v=community-phase3-20261203-1"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722"><title>BadminOne · Turnierauslosung</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261225">
+<link rel="stylesheet" href="assets/css/badminton-header.css?v=20261225">
+<link rel="stylesheet" href="assets/css/auth-popup.css?v=20261225">
+<link rel="stylesheet" href="assets/css/turniere.css?v=20261225">
+<link rel="stylesheet" href="assets/css/turnier-auslosung.css?v=20261225-2">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/turnier-auslosung.js?v=20261226-merge1" defer></script>
+</head>
+<body>
+<nav id="platformNav" aria-label="Hauptnavigation">
+ <div class="pn-brandbar"><a class="pn-brand" href="index.html" aria-label="BadminOne – Startseite"><span class="pn-logo">🏸</span><span class="pn-brandtext"><strong>BadminOne</strong><small>ALL YOUR GAME IN ONE</small></span></a><div class="pn-actions"><div class="pn-profile-wrap"><button class="pn-profile-btn" type="button" data-auth-open="login" aria-label="Anmelden / Profil" title="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button></div></div></div>
+ <div class="pn-tiles" id="navInner" aria-label="Hauptbereiche"></div>
+</nav>
+<main class="page tournaments-page draw-page">
+ <section class="welcome tournaments-hero"><div class="welcome-copy"><p class="eyebrow">TURNIERE · ORGANISATION &amp; SPIELBETRIEB</p><h1>Auslosung</h1><p>Erstelle Turnierfelder automatisch oder teile Startplätze vollständig manuell zu. Entwürfe bleiben intern, bis die Turnierleitung sie freigibt.</p></div><div class="welcome-mark" aria-hidden="true">♧</div></section>
+ <div id="drawMessage" class="tournament-message" role="status" aria-live="polite">Zugriffsrechte werden geprüft …</div>
+ <section id="drawWorkspace" class="tournament-filter-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">WETTBEWERB</p><h2>Turnier und Disziplin auswählen</h2><p class="tournament-muted">Es werden nur Turniere und bestätigte Startplätze angezeigt, auf die du zugreifen darfst.</p></div><span class="tournament-section-mark">🏆</span></div>
+  <div class="draw-select-grid"><div class="tournament-field"><label for="drawTournament">Turnier</label><select id="drawTournament"><option value="">Turnier auswählen …</option></select></div><div class="tournament-field"><label for="drawCompetition">Wettbewerb</label><select id="drawCompetition" disabled><option value="">Erst Turnier auswählen …</option></select></div></div>
+  <div id="drawCompetitionInfo" class="draw-info" hidden></div>
+ </section>
+ <section id="drawSetup" class="tournament-filter-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">AUSLOSUNGSREGELN</p><h2>Verfahren und Kriterien</h2><p class="tournament-muted">Die Kriterien gelten für diesen Auslosungsentwurf. Sie ersetzen keine verbindliche Turnier- oder Verbandsordnung.</p></div><span class="tournament-section-mark">⚙</span></div>
+  <div class="draw-mode-grid"><label class="draw-mode"><input type="radio" name="drawMode" value="automatic" checked><span><strong>Automatisch</strong><small>Setzplätze und Regeln anwenden, übrige Startplätze zufällig verteilen.</small></span></label><label class="draw-mode"><input type="radio" name="drawMode" value="manual"><span><strong>Manuell</strong><small>Alle Startplätze selbst den Feldern zuordnen.</small></span></label></div>
+  <div id="drawSeedList" class="draw-seed-list"></div>
+  <div id="groupSettings" class="draw-group-settings" hidden>
+   <div class="tournament-field"><label for="groupCount">Anzahl Gruppen</label><input id="groupCount" type="number" min="1" max="32" value="4"></div>
+   <label class="draw-check"><input id="groupSeparateClub" type="checkbox" checked><span>Gleiche Vereine möglichst auf verschiedene Gruppen verteilen</span></label>
+   <div class="tournament-field"><label for="qualifierCount">Qualifizierte je Gruppe</label><input id="qualifierCount" type="number" min="1" max="4" value="2"></div>
+   <p class="tournament-muted">Die Gruppengrößen werden möglichst gleichmäßig gehalten. Setzplätze werden gruppenübergreifend verteilt. Für Gruppen mit Endrunde ist als Standard die Qualifikation der ersten zwei Plätze je Gruppe vorgesehen. Wertung: Spielgewinne, Satzdifferenz, Punktdifferenz, direkter Vergleich; unauflösbare Gleichstände prüft die Turnierleitung.</p>
+  </div>
+  <div class="draw-rules-grid" id="knockoutRules">
+   <label class="draw-check"><input id="separateTop2" type="checkbox" checked><span>Top 2 in getrennte Hälften setzen</span></label>
+   <label class="draw-check"><input id="separateTop4" type="checkbox"><span>Top 4 in getrennte Viertel setzen</span></label>
+   <label class="draw-check"><input id="separateClub" type="checkbox"><span>Gleichen Verein in Runde 1 möglichst vermeiden</span></label>
+   <label class="draw-check"><input id="separateClubBye" type="checkbox"><span>Bei Freilosen auch erstes tatsächliches Spiel beachten</span></label>
+   <label class="draw-check"><input id="randomizeRest" type="checkbox" checked><span>Übrige Startplätze zufällig verteilen</span></label>
+  </div>
+  <div class="draw-toolbar"><button id="generateDraw" class="tournament-primary-btn" type="button">Auslosungsentwurf erstellen</button><button id="clearDraw" class="tournament-secondary-btn" type="button">Feld zurücksetzen</button><span id="drawVersionLabel" class="draw-muted"></span></div>
+ </section>
+ <section id="drawEditor" class="tournament-filter-panel" hidden>
+  <div class="tournament-section-head"><div><p class="eyebrow">ENTWURF &amp; KONTROLLE</p><h2>Auslosungsfeld</h2><p class="tournament-muted">Startplätze können vor der Freigabe geändert werden. Konflikte werden als Hinweise angezeigt.</p></div><span class="tournament-section-mark">♟</span></div>
+  <div id="drawValidation" class="draw-validation" aria-live="polite"></div><div id="qualificationActions" class="draw-toolbar" hidden><button id="createKnockout" class="tournament-primary-btn" type="button">K.-o.-Endrunde aus Gruppentabelle erzeugen</button></div>
+  <div id="drawBracket" class="draw-bracket"></div><div id="groupEditor" class="draw-group-editor" hidden></div>
+  <div class="draw-toolbar draw-bottom-actions"><button id="saveDraft" class="tournament-primary-btn" type="button">Entwurf speichern</button><button id="publishDraw" class="tournament-secondary-btn" type="button">Auslosung freigeben</button></div>
+ </section>
+</main>
+<footer class="footer">BadminOne · All Your Game in One</footer>
+<script src="assets/js/auth-popup.js?v=20261225"></script>
+<script src="assets/js/shared-nav.js?v=20261225"></script>
+</body></html>
