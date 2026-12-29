@@ -13,19 +13,26 @@ function setVenuePoint(lat,lng){
  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||latitude < -90||latitude > 90||longitude < -180||longitude > 180)return;
  $('venueLatitude').value=latitude.toFixed(7);$('venueLongitude').value=longitude.toFixed(7);
 }
-function parseGoogleMapsLink(){
- const raw=$('googleMapsLink').value.trim();if(!raw){message('Bitte füge zuerst einen Google-Maps-Link ein.','is-error');return;}
- let url;try{url=new URL(raw);}catch{message('Der Link ist ungültig. Bitte füge eine vollständige Google-Maps-URL ein.','is-error');return;}
- if(!/(^|\.)google\.[a-z.]+$/.test(url.hostname)&&!['maps.app.goo.gl','goo.gl'].includes(url.hostname)){message('Bitte verwende einen Google-Maps-Link.','is-error');return;}
- const text=decodeURIComponent(raw.replace(/\+/g,' '));
- let match=text.match(/@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/)||text.match(/[?&](?:q|query|destination)=(-?\d{1,2}\.\d+)%2C\s*(-?\d{1,3}\.\d+)/i)||text.match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/)||text.match(/(?:ll|center)=(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/i);
- if(match){setVenuePoint(match[1],match[2]);message('GPS-Koordinaten wurden aus dem Google-Maps-Link übernommen.','is-success');}
- else{
-  const place=url.pathname.match(/\/place\/([^/]+)/);if(place&&!$('venueName').value)$('venueName').value=decodeURIComponent(place[1]).replace(/\+/g,' ').replace(/-/g,' ');
-  const q=url.searchParams.get('q')||url.searchParams.get('query');
-  if(q&&!$('venueName').value)$('venueName').value=q;
-  message('Der Link wurde übernommen. GPS-Koordinaten waren darin nicht direkt erkennbar. Bitte Breitengrad und Längengrad manuell ergänzen.','is-error');
- }
+async function parseGoogleMapsLink(){
+ const raw=$('googleMapsLink').value.trim(),button=$('parseGoogleMaps');
+ if(!raw){message('Bitte füge zuerst einen Google-Maps-Link ein.','is-error');return;}
+ if(!state.sb){message('Die Supabase-Verbindung ist noch nicht bereit. Bitte lade die Seite erneut.','is-error');return;}
+ button.disabled=true;const original=button.textContent;button.textContent='Standort wird ermittelt …';
+ try{
+  const {data,error}=await state.sb.functions.invoke('resolve-google-maps-location',{body:{url:raw}});
+  if(error)throw error;
+  if(!data||data.error)throw new Error(data?.error||'Die Standortsuche hat keine gültige Antwort geliefert.');
+  const lat=Number(data.latitude),lng=Number(data.longitude);
+  if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)throw new Error('Die Antwort enthält keine gültigen GPS-Koordinaten.');
+  if($('venueLatitude').value.trim()==='')$('venueLatitude').value=lat.toFixed(7);
+  if($('venueLongitude').value.trim()==='')$('venueLongitude').value=lng.toFixed(7);
+  if($('venueName').value.trim()===''&&data.name)$('venueName').value=String(data.name).slice(0,160);
+  if($('street').value.trim()===''&&data.address)$('street').value=String(data.address).slice(0,180);
+  if($('postalCode').value.trim()===''&&data.postal_code)$('postalCode').value=String(data.postal_code).slice(0,16);
+  if($('city').value.trim()===''&&data.city)$('city').value=String(data.city).slice(0,120);
+  message('Standort ermittelt. Leere Adressfelder und Koordinaten wurden ergänzt; vorhandene Eingaben blieben erhalten.','is-success');
+ }catch(error){console.warn('[Google-Maps-Standortauflösung]',error);message('Der Google-Maps-Link konnte nicht aufgelöst werden: '+(error?.message||'Unbekannter Fehler'),'is-error');}
+ finally{button.disabled=false;button.textContent=original;}
 }
 
 const LEAGUE_LEVELS=['Bundesliga','Regionalliga','Oberliga','Verbandsliga','Landesliga','Bezirksliga','Bezirksklasse','Kreisliga','Kreisklasse','Hobby'];

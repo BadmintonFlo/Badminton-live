@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/css/turniere.css?v=20261214-3">
 <link rel="stylesheet" href="assets/css/turnierverwaltung.css?v=20261226-management-tools1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/turnierverwaltung.js?v=20261226-management-tools1" defer></script>
+<script src="assets/js/turnierverwaltung.js?v=20261229-mapsresolve2" defer></script>
 </head>
 <body>
 <nav id="platformNav" aria-label="Hauptnavigation">
@@ -65,7 +65,7 @@
   </details>
   <details class="management-edit-section"><summary>02 · Austragungsort <span class="management-required-tag">Pflicht für Veröffentlichung</span></summary>
    <div class="management-edit-grid">
-    <div class="tournament-field span-2"><label for="editMapsLink">Google-Maps-Link</label><input id="editMapsLink" type="url" placeholder="https://maps.app.goo.gl/…"></div>
+    <div class="tournament-field span-2"><label for="editMapsLink">Google-Maps-Link</label><input id="editMapsLink" type="url" placeholder="https://maps.app.goo.gl/…"><button id="resolveEditMapsLink" class="management-secondary-action" type="button">Link auflösen &amp; Standort übernehmen</button><small>Koordinaten und verfügbare Adressdaten werden ergänzt. Bereits ausgefüllte Felder bleiben erhalten.</small></div>
     <div class="tournament-field span-2"><label for="editVenueName">Halle / Spielstätte *</label><input id="editVenueName" maxlength="160" required></div>
     <div class="tournament-field span-2"><label for="editStreet">Straße und Hausnummer *</label><input id="editStreet" maxlength="180"></div>
     <div class="tournament-field"><label for="editPostalCode">Postleitzahl *</label><input id="editPostalCode" maxlength="16"></div>
