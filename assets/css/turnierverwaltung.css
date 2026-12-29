@@ -126,6 +126,12 @@
 
 /* Manuelle Gastmeldungen */
 .guest-entry-panel{margin:1.25rem 0;padding:1.1rem;border:1px solid rgba(112,160,220,.24);border-radius:18px;background:rgba(9,27,55,.52)}
+.guest-entry-collapsible>.guest-entry-heading{list-style:none;cursor:pointer;align-items:center;margin:0}
+.guest-entry-collapsible>.guest-entry-heading::-webkit-details-marker{display:none}
+.guest-entry-collapsible>.guest-entry-heading::marker{content:""}
+.guest-entry-collapsible[open]>.guest-entry-heading{margin-bottom:1rem}
+.guest-entry-collapsible>.guest-entry-heading .tournament-section-mark{transition:transform .18s ease}
+.guest-entry-collapsible[open]>.guest-entry-heading .tournament-section-mark{transform:rotate(45deg)}
 .guest-entry-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
 .guest-entry-heading h3{margin:.15rem 0 .35rem;font-size:1.05rem}
 .guest-entry-form{display:grid;gap:1rem}

@@ -127,8 +127,8 @@
    <a id="managementLiveLink" class="management-tool-card" href="turnier-live.html"><span class="management-tool-icon">📺</span><strong>Öffentlicher Spielplan</strong><small>Kontrollieren, wie Spielplan und Ergebnisse öffentlich angezeigt werden.</small><span class="management-tool-action">Ansicht öffnen →</span></a>
   </div>
   <div class="tournament-section-head management-subsection-head"><div><p class="eyebrow">TEILNEHMER</p><h2>Gemeldete Teilnehmer</h2><p class="tournament-muted">Es erscheinen ausschließlich Personen, die für dieses Turnier angemeldet wurden. Paarungen werden als ein Startplatz gezählt, die Spielerstufen aber einzeln geprüft.</p></div><span class="tournament-section-mark">♟</span></div>
-  <section class="guest-entry-panel" aria-labelledby="guestEntryTitle">
-   <div class="guest-entry-heading"><div><p class="eyebrow">MANUELLE MELDUNG</p><h3 id="guestEntryTitle">Gastteilnehmer hinzufügen</h3><p class="tournament-muted">Nur Personen ohne BadminOne-Konto. Die Meldung wird direkt als bestätigt angelegt.</p></div><span class="tournament-section-mark">＋</span></div>
+  <details class="guest-entry-panel guest-entry-collapsible" aria-labelledby="guestEntryTitle">
+   <summary class="guest-entry-heading"><div><p class="eyebrow">MANUELLE MELDUNG</p><h3 id="guestEntryTitle">Gastteilnehmer hinzufügen</h3><p class="tournament-muted">Nur Personen ohne BadminOne-Konto. Die Meldung wird direkt als bestätigt angelegt.</p></div><span class="tournament-section-mark">＋</span></summary>
    <form id="guestEntryForm" class="guest-entry-form">
     <div class="tournament-field"><label for="guestCompetition">Wettbewerb</label><select id="guestCompetition" required><option value="">Wettbewerb auswählen …</option></select></div>
     <div class="guest-entry-person">
@@ -153,7 +153,7 @@
     <div class="management-publish-actions"><button id="saveGuestEntry" class="management-primary-action" type="submit">Gastteilnehmer hinzufügen</button></div>
     <p id="guestEntryMessage" class="tournament-message" role="status" hidden></p>
    </form>
-  </section>
+  </details>
   <div id="competitionTabs" class="management-tabs" aria-label="Wettbewerbe"></div>
   <div id="registrationStats" class="management-stats"></div>
   <div class="management-table-wrap"><table class="management-table"><thead><tr><th>Teilnehmer</th><th>Mannschaft / Liga</th><th>BAX-Status</th><th>Spielstärkeprüfung</th><th>Aktion</th></tr></thead><tbody id="registrationRows"><tr><td colspan="5">Bitte wähle ein Turnier.</td></tr></tbody></table></div>
