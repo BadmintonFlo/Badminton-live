@@ -190,9 +190,14 @@
       link.setAttribute("aria-hidden",String(!allowed));
     });
   }
+  let authListenerRegistered=false;
+  let refreshInProgress=false;
   async function start(){
+    if(refreshInProgress)return;
+    refreshInProgress=true;
+    membershipRoles.clear();
     renderNavigation();
-    let session=null,role="",client=null,hasTeamMembership=false;
+    let session=null,role="",client=window.__badminoneSharedNavClient||null,hasTeamMembership=false;
 
     if(!window.supabase?.createClient){
       applyVisibility(null,"",false);
@@ -200,14 +205,17 @@
     }
 
     try{
-      client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-      window.__badminoneSharedNavClient=client;
+      if(!client){
+        client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+        window.__badminoneSharedNavClient=client;
+      }
       const {data,error}=await client.auth.getSession();
       if(error) throw error;
       session=data?.session||null;
     }catch(error){
       console.warn("[BadminOne Navigation] Sitzung konnte nicht gelesen werden:",error);
       applyVisibility(null,"",false);
+      refreshInProgress=false;
       return;
     }
 
@@ -263,13 +271,21 @@
     }
 
     applyVisibility(session,role,hasTeamMembership);
+    refreshInProgress=false;
 
-    try{
-      client.auth.onAuthStateChange(event=>{
-        if(event==="SIGNED_IN"||event==="SIGNED_OUT") window.location.reload();
-      });
-    }catch(error){
-      console.warn("[BadminOne Navigation] Auth-Listener konnte nicht registriert werden:",error);
+    if(!authListenerRegistered){
+      authListenerRegistered=true;
+      try{
+        client.auth.onAuthStateChange(event=>{
+          if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="TOKEN_REFRESHED"){
+            // Supabase-Aufrufe nicht direkt im Auth-Callback ausführen.
+            setTimeout(()=>start(),0);
+          }
+        });
+      }catch(error){
+        console.warn("[BadminOne Navigation] Auth-Listener konnte nicht registriert werden:",error);
+      }
+      window.addEventListener("badminone:auth-updated",()=>setTimeout(()=>start(),0));
     }
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();

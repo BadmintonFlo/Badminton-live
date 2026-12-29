@@ -34,7 +34,11 @@
   });
   window.addEventListener("message", event => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-    if (event.data?.type === "badminone-auth-success") { closeAuth(); location.reload(); }
+    if (event.data?.type === "badminone-auth-success") {
+      closeAuth();
+      // Navigation und Rollen aktualisieren, ohne die aktuelle Seite neu zu laden.
+      window.dispatchEvent(new CustomEvent("badminone:auth-updated"));
+    }
   });
   window.openBadminAuth = openAuth;
 })();
