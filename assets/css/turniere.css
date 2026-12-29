@@ -24,3 +24,27 @@
 @media(max-width:520px){.tournament-map-panel{padding:14px}.tournament-map{height:290px;min-height:240px}}
 
 .tournament-capacity{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:11px;padding:9px 10px;border:1px solid #304a63;border-radius:10px;background:#14283a;color:#c5d8e9;font-size:11px}.tournament-capacity strong{color:#f0f7ff;font-size:14px}.tournament-capacity-comps span{background:#1b344a;color:#b9d1e5}
+
+/* Layoutkorrektur Turnierkarten und Filterebene */
+.tournament-filter-panel{position:relative;z-index:5}
+.tournament-map-panel,.tournament-results{position:relative;z-index:1}
+.tournament-card{grid-template-columns:104px minmax(0,1fr) auto;column-gap:16px;row-gap:12px;align-items:start}
+.tournament-card-main{grid-column:2;grid-row:1}
+.tournament-card-status{grid-column:3;grid-row:1;justify-self:end}
+.tournament-card>.tournament-create-link{grid-column:2;grid-row:2;justify-self:start;align-self:end;margin-top:2px}
+.tournament-capacity{align-items:center;gap:8px 14px}
+.tournament-card-comps{line-height:1.45}
+.bo-select.is-open{z-index:50}
+.bo-select-menu{z-index:60;max-height:min(240px,45vh)}
+@media(max-width:760px){
+ .tournament-card{grid-template-columns:76px minmax(0,1fr);column-gap:11px;row-gap:10px}
+ .tournament-card-main{grid-column:2;grid-row:1}
+ .tournament-card-status{grid-column:2;grid-row:2;justify-self:start}
+ .tournament-card>.tournament-create-link{grid-column:2;grid-row:3;justify-self:start}
+}
+@media(max-width:480px){
+ .tournament-card{grid-template-columns:64px minmax(0,1fr);column-gap:9px;row-gap:9px}
+ .tournament-card-main{grid-column:2;grid-row:1}
+ .tournament-card-status{grid-column:2;grid-row:2;margin-left:0}
+ .tournament-card>.tournament-create-link{grid-column:2;grid-row:3}
+}
