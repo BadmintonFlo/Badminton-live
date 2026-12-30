@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
 <link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="assets/css/turniere.css?v=20261230-team2">
+<link rel="stylesheet" href="assets/css/turniere.css?v=20261230-team1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/turniere.js?v=20261230-dbv-team3" defer></script>
+<script src="assets/js/turniere.js?v=20261230-dbvid2" defer></script>
 </head>
 <body>
 <nav id="platformNav" aria-label="Hauptnavigation">
@@ -40,7 +40,7 @@
  </section>
  <section id="teamRegistrationDialog" class="team-registration-dialog" hidden aria-labelledby="teamRegistrationTitle" role="dialog" aria-modal="true">
   <div class="team-registration-backdrop" data-team-close></div><div class="team-registration-panel"><div class="team-registration-head"><div><p class="eyebrow">MANNSCHAFTSMELDUNG</p><h2 id="teamRegistrationTitle">Team anmelden</h2><p id="teamRegistrationTournament" class="tournament-muted"></p></div><button type="button" class="team-registration-close" data-team-close aria-label="Schließen">×</button></div>
-   <form id="teamRegistrationForm"><label for="teamCompetition">Team-Wettbewerb</label><select id="teamCompetition" required></select><label for="teamName">Mannschaftsname</label><input id="teamName" maxlength="120" required placeholder="Name deiner Mannschaft"><div id="teamPlayers" class="team-registration-players"></div><button type="button" id="addTeamPlayer" class="tournament-reset">＋ Spieler hinzufügen</button><p id="teamRegistrationMessage" class="tournament-message" role="status" aria-live="polite" hidden></p><div class="team-registration-actions"><button type="button" class="tournament-reset" data-team-close>Abbrechen</button><button type="submit" id="submitTeamRegistration" class="tournament-create-link">Team verbindlich anmelden</button></div></form>
+   <form id="teamRegistrationForm"><label for="teamCompetition">Team-Wettbewerb</label><select id="teamCompetition" required></select><label for="teamName">Mannschaftsname</label><input id="teamName" maxlength="120" required placeholder="Name deiner Mannschaft"><p id="teamCompositionStatus" class="tournament-muted" aria-live="polite"></p><div id="teamPlayers" class="team-registration-players"></div><button type="button" id="addTeamPlayer" class="tournament-reset">＋ Spieler hinzufügen</button><p id="teamRegistrationMessage" class="tournament-message" role="status" aria-live="polite" hidden></p><div class="team-registration-actions"><button type="button" class="tournament-reset" data-team-close>Abbrechen</button><button type="submit" id="submitTeamRegistration" class="tournament-create-link">Team verbindlich anmelden</button></div></form>
   </div>
  </section>
  <p class="tournament-footnote">Die Turnierübersicht zeigt nur öffentlich freigegebene Angaben. Anmeldung, Turnierleitung, Auslosung und Spielbetrieb werden in den nächsten Ausbaustufen ergänzt.</p>
