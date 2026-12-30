@@ -67,3 +67,63 @@
 
 /* Team-Anmeldung */
 .team-registration-dialog[hidden]{display:none}.team-registration-dialog{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px}.team-registration-backdrop{position:absolute;inset:0;background:rgba(3,10,22,.78);backdrop-filter:blur(4px)}.team-registration-panel{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;background:#111e31;border:1px solid rgba(148,177,214,.24);border-radius:20px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.45);color:#eef4ff}.team-registration-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}.team-registration-head h2{margin:4px 0}.team-registration-close{border:1px solid rgba(148,177,214,.3);background:#1b2b43;color:#fff;border-radius:12px;width:40px;height:40px;font-size:26px;cursor:pointer}.team-registration-panel form>label,.team-player-fields label{display:grid;gap:7px;color:#c9d8ed;font-size:.9rem;font-weight:650;margin:12px 0}.team-registration-panel input,.team-registration-panel select{width:100%;min-height:44px;border:1px solid rgba(148,177,214,.28);border-radius:10px;background:#0b1626;color:#f4f7fc;padding:10px 12px;font:inherit}.team-registration-players{display:grid;gap:12px;margin:18px 0}.team-player-row{position:relative;padding:14px;border:1px solid rgba(148,177,214,.2);border-radius:14px;background:rgba(7,17,31,.45)}.team-player-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr);gap:12px;padding-right:42px}.team-player-row label{margin-top:0}.team-player-results{display:grid;gap:5px;margin:0 42px 10px 0}.team-player-result{padding:10px 12px;text-align:left;border:1px solid rgba(148,177,214,.22);border-radius:9px;background:#1a2c45;color:#edf4ff;cursor:pointer}.team-player-picked{font-size:.82rem;color:#91d6b1;margin:4px 42px 0 0}.team-player-remove{position:absolute;right:12px;top:17px}.team-registration-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}.team-registration-actions button{cursor:pointer}.team-registration-open{overflow:hidden}.tournament-card-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tournament-card-actions button{cursor:pointer}@media(max-width:600px){.team-registration-dialog{padding:8px;align-items:end}.team-registration-panel{max-height:94vh;padding:18px;border-radius:18px 18px 12px 12px}.team-player-fields{grid-template-columns:1fr;padding-right:0}.team-player-row{padding:12px}.team-player-remove{top:10px;right:10px}.team-registration-actions{display:grid;grid-template-columns:1fr}.team-registration-actions button{width:100%}}
+
+
+/* Mobile-Feinschliff: Turnierkarten, Status und Team-Anmeldung */
+.tournament-card{min-width:0;box-sizing:border-box}
+.tournament-card-main,.tournament-card-meta,.tournament-card-meta>span,.tournament-venue-copy{min-width:0}
+.tournament-card-meta{row-gap:8px;overflow-wrap:anywhere}
+.tournament-card-status{max-width:100%;text-align:center}
+.tournament-card-actions{grid-column:2 / -1;grid-row:2;display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;min-width:0}
+.tournament-card-actions>*{min-width:0}
+.tournament-card-actions .tournament-create-link{white-space:normal;text-align:center}
+.tournament-capacity{min-width:0}
+@media(max-width:760px){
+ .tournament-card{grid-template-columns:68px minmax(0,1fr);column-gap:10px;row-gap:10px;padding:12px}
+ .tournament-date{min-height:74px}
+ .tournament-card-main{grid-column:2;grid-row:1}
+ .tournament-card-status{grid-column:2;grid-row:2;justify-self:start;margin:0}
+ .tournament-card-actions{grid-column:2;grid-row:3;display:grid;grid-template-columns:1fr;gap:8px;width:100%}
+ .tournament-card-actions>*{width:100%;box-sizing:border-box}
+ .tournament-card-meta{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ .tournament-card-meta>span{align-items:flex-start}
+ .tournament-capacity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tournament-skill-field-list{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .tournaments-page{width:100%;max-width:100%;padding-left:10px;padding-right:10px;box-sizing:border-box}
+ .tournament-results{padding:10px}
+ .tournament-list{gap:10px}
+ .tournament-card{grid-template-columns:58px minmax(0,1fr);gap:9px;padding:10px;border-radius:14px}
+ .tournament-date{min-height:68px;padding:5px}
+ .tournament-date strong{font-size:19px}
+ .tournament-date span{font-size:10px}
+ .tournament-card-title{font-size:16px;overflow-wrap:anywhere}
+ .tournament-card-meta{font-size:11px;line-height:1.4}
+ .tournament-card-status{grid-column:2;grid-row:2}
+ .tournament-card-actions{grid-column:1 / -1;grid-row:3}
+ .tournament-card-actions .tournament-create-link{min-height:44px;padding:11px 12px}
+ .tournament-skill-fields{padding:10px}
+ .tournament-skill-field{padding:10px}
+ .tournament-skill-field strong{font-size:13px}
+ .tournament-skill-field span{font-size:12px}
+ .tournament-capacity{grid-template-columns:1fr 1fr;font-size:11px}
+ .tournament-results-actions{display:grid;grid-template-columns:1fr 1fr}
+ .tournament-results-actions>*{min-width:0;white-space:normal}
+}
+@media(max-width:600px){
+ .team-registration-dialog{padding:0;align-items:stretch;overflow:hidden}
+ .team-registration-backdrop{background:rgba(3,10,22,.84)}
+ .team-registration-panel{width:100%;height:100%;max-height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:0;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+ .team-registration-head{gap:10px;margin-bottom:16px}
+ .team-registration-head h2{font-size:22px}
+ .team-registration-panel form>label{margin:12px 0 7px}
+ .team-registration-panel input,.team-registration-panel select{min-height:48px;font-size:16px}
+ .team-player-fields{grid-template-columns:minmax(0,1fr);gap:8px;padding-right:0}
+ .team-player-row{padding:12px 46px 12px 12px}
+ .team-player-remove{top:12px;right:10px;min-width:36px;min-height:36px}
+ .team-player-results,.team-player-picked{margin-right:0}
+ .team-registration-actions{display:grid;grid-template-columns:1fr;gap:8px;padding-bottom:4px}
+ .team-registration-actions button{width:100%;min-height:46px}
+ #addTeamPlayer{width:100%;min-height:44px}
+}
