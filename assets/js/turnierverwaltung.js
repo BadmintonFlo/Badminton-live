@@ -183,6 +183,7 @@ function renderRows(){
   const reg=regById.get(m.registration_id),firstForRegistration=members.findIndex(x=>x.registration_id===m.registration_id)===index,team=m.teamInfo?.club_teams;
   const league=m.external_club_name||m.league_snapshot||team?.league||team?.league_level||'Keine Ligaangabe';
   const bax=m.baxRows||[],baxSummary=bax.length?bax.map(x=>`${esc(x.discipline)}: ${esc(x.bax_value_raw||x.bax_value_numeric||'–')}`).join('<br>'):'Keine gespeicherten BAX-Werte';
+  const baxBadge=bax.length&&m.bax_status==='not_applicable'?'<span class="management-status is-warn">Werte vorhanden · Prüfung offen</span>':statusBadge(m.bax_status,'bax');
   const reviewStatus=m.skillStale?'pending':m.skill_review_status,isTeam=reg?.registration_type==='team';
   const entryMembers=members.filter(x=>x.registration_id===m.registration_id);
   const strongestMember=entryMembers.slice().sort((a,b)=>tournamentLeagues.indexOf(b.league_snapshot)-tournamentLeagues.indexOf(a.league_snapshot))[0]||m;
