@@ -147,3 +147,10 @@
 .management-field-assignment strong{color:#9ed2ff;font-size:12px}
 .management-field-assignment .management-note{box-sizing:border-box}
 .management-field-assignment .management-action{justify-self:start}
+
+
+/* Sichtbare Gruppierung von Mannschaftsanmeldungen */
+.management-team-heading td{padding:13px 12px!important;background:#203b54;border-top:1px solid #52718d;border-bottom:1px solid #52718d!important}
+.management-team-heading strong{display:inline-block;margin-right:10px;color:#f0f7ff;font-size:13px}
+.management-team-kicker{display:block;margin-bottom:4px;color:#9fc8e8;font-size:9px;font-weight:850;letter-spacing:.8px;text-transform:uppercase}
+.management-team-count{color:#b9cde0;font-size:11px}
