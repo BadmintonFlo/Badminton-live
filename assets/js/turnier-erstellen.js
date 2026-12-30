@@ -67,8 +67,7 @@ function validateSkillRanges(show=true){
    const from=field.querySelector('.skill-field-from').value;
    const to=field.querySelector('.skill-field-to').value;
    field.classList.remove('skill-field-invalid');
-   if(!name&&!from&&!to)continue;
-   if(!name||from===''||to===''){valid=false;problem='UNVOLLSTÄNDIGES SPIELSTÄRKEFELD: Bitte trage Feldname, Von-Liga und Bis-Liga ein oder entferne das leere Feld.';field.classList.add('skill-field-invalid');break;}
+   if(!name||from===''||to===''){valid=false;problem='UNVOLLSTÄNDIGES SPIELSTÄRKEFELD: Jedes angelegte Feld benötigt Feldname, Von-Liga und Bis-Liga. Bitte ergänze die Angaben oder entferne das Feld.';field.classList.add('skill-field-invalid');break;}
    if(Number(from)>Number(to)){valid=false;problem=`Feld ${name}: „Von Liga“ muss mindestens so stark wie „Bis Liga“ sein.`;field.classList.add('skill-field-invalid');break;}
    const key=name.toLocaleLowerCase('de');
    if(names.has(key)){valid=false;problem=`Der Feldname „${name}“ ist doppelt vergeben.`;field.classList.add('skill-field-invalid');break;}
