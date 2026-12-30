@@ -154,3 +154,53 @@
 .management-team-heading strong{display:inline-block;margin-right:10px;color:#f0f7ff;font-size:13px}
 .management-team-kicker{display:block;margin-bottom:4px;color:#9fc8e8;font-size:9px;font-weight:850;letter-spacing:.8px;text-transform:uppercase}
 .management-team-count{color:#b9cde0;font-size:11px}
+
+
+/* Mannschaftsanmeldungen als kompakte, aufklappbare Karten */
+.management-registration-list{display:grid;gap:12px}
+.management-registration-card{border:1px solid #344d66;border-radius:16px;background:#14263a;overflow:hidden}
+.management-registration-card>summary{display:flex;align-items:center;gap:14px;list-style:none;padding:14px 16px;cursor:pointer}
+.management-registration-card>summary::-webkit-details-marker{display:none}
+.management-registration-card>summary:after{content:"＋";margin-left:auto;color:#a9c5dc;font-weight:800}
+.management-registration-card[open]>summary:after{content:"−"}
+.management-registration-title{display:grid;gap:3px;min-width:0}
+.management-registration-title strong{color:#f0f6ff;font-size:14px}
+.management-registration-title small,.management-registration-meta{color:#afc2d5;font-size:11px}
+.management-registration-status{margin-left:auto}
+.management-registration-body{padding:0 14px 14px;display:grid;gap:10px}
+.management-member-card{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(140px,.8fr) minmax(210px,1fr) auto;gap:12px;align-items:center;padding:11px 12px;border:1px solid #30475f;border-radius:12px;background:#102033}
+.management-member-main{display:grid;gap:4px;min-width:0}
+.management-member-main strong{font-size:12px;color:#eff6ff}
+.management-member-main span,.management-member-main small{font-size:11px;color:#b9cadd}
+.management-member-main em{font-style:normal;color:#e4bd7b}
+.management-member-state{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.management-member-edit{display:grid;grid-template-columns:1fr;gap:6px}
+.management-member-edit label{display:grid;gap:4px;font-size:10px;color:#a9c1d8}
+.management-member-edit select,.management-member-edit input,.management-team-field select,.management-team-field input{width:100%;min-width:0}
+.management-member-actions{display:flex;flex-wrap:wrap;gap:5px}
+.management-team-field{display:grid;grid-template-columns:minmax(170px,1fr) minmax(130px,.7fr) minmax(180px,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid #42627e;border-radius:12px;background:#1a3148}
+.management-team-field>div{display:grid;gap:4px}
+.management-team-field strong{font-size:12px;color:#f0f6ff}
+.management-team-field span{font-size:11px;color:#b9cde0}
+.management-registration-actions{display:flex;justify-content:flex-end}
+.management-field-distribution{border:1px solid #344d66;border-radius:14px;background:#14263a;padding:12px 14px}
+.management-field-distribution>summary{cursor:pointer;color:#d9e8f7;font-size:12px;font-weight:800}
+.management-distribution-group{padding-top:12px}
+.management-distribution-group h4{margin:0 0 8px;color:#dbe9f7;font-size:12px}
+.management-distribution-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.management-distribution-grid>div{display:grid;gap:4px;padding:10px;border:1px solid #30475f;border-radius:10px;background:#102033}
+.management-distribution-grid strong{font-size:12px;color:#f0f6ff}
+.management-distribution-grid span{font-size:10px;color:#a9c1d8}
+@media(max-width:850px){
+ .management-member-card{grid-template-columns:1fr 1fr}
+ .management-member-main{grid-column:1/-1}
+ .management-team-field{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .management-registration-card>summary{flex-wrap:wrap;gap:8px}
+ .management-registration-status{margin-left:0}
+ .management-registration-meta{width:100%}
+ .management-member-card,.management-team-field{grid-template-columns:1fr}
+ .management-member-main{grid-column:auto}
+ .management-distribution-grid{grid-template-columns:1fr}
+}
