@@ -142,3 +142,8 @@
 .guest-partner-toggle span{display:grid;gap:.2rem}
 .guest-partner-toggle small{color:var(--muted,#9eb2cf);font-size:.82rem}
 @media(max-width:640px){.guest-entry-panel{padding:.85rem}.guest-entry-heading{gap:.5rem}.guest-entry-person{padding:.8rem}}
+
+.management-field-assignment{display:grid;gap:5px;margin-top:9px;padding:9px;border:1px solid #36536e;border-radius:9px;background:#14283a;min-width:170px}
+.management-field-assignment strong{color:#9ed2ff;font-size:12px}
+.management-field-assignment .management-note{box-sizing:border-box}
+.management-field-assignment .management-action{justify-self:start}
