@@ -310,6 +310,10 @@ async function saveStaffPreferences(userId,button){
  message('Persönliche E-Mail-Einstellungen gespeichert.','is-success');
 }
 let staffSearchTimer=null,staffSearchSequence=0;
+function scheduleTournamentUserSearch(){
+ clearTimeout(staffSearchTimer);
+ staffSearchTimer=setTimeout(()=>{searchTournamentUsers();},250);
+}
 async function searchTournamentUsers(){
  const input=$('staffUserSearch'),results=$('staffUserResults'),hint=$('staffUserSearchHint');
  const term=input.value.trim(),sequence=++staffSearchSequence;
