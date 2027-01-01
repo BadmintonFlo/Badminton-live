@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
 <link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
 <link rel="stylesheet" href="assets/css/turniere.css?v=20261214-3">
-<link rel="stylesheet" href="assets/css/turnierverwaltung.css?v=20261230-fieldoverride1">
+<link rel="stylesheet" href="assets/css/turnierverwaltung.css?v=20270101-staffprefs1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/turnierverwaltung.js?v=20261230-fieldoverride1" defer></script>
+<script src="assets/js/turnierverwaltung.js?v=20270101-staffprefs1" defer></script>
 </head>
 <body>
 <nav id="platformNav" aria-label="Hauptnavigation">
@@ -38,7 +38,7 @@
   </button>
  </nav>
 
- 
+
  <section id="preparationPanel" class="tournament-filter-panel management-phase-panel" hidden>
   <div class="tournament-section-head"><div><p class="eyebrow">01 · VORORGANISATION</p><h2>Turnier vorbereiten</h2><p class="tournament-muted">Alle Angaben aus der Turniererstellung können hier erneut bearbeitet werden.</p></div><span class="tournament-section-mark">📋</span></div>
   <div class="management-publication-status" id="publicationStatus">Status: Entwurf</div>
@@ -161,14 +161,14 @@
  </section>
 
  <section id="staffPanel" class="tournament-filter-panel management-phase-panel" hidden>
-  <div class="tournament-section-head"><div><p class="eyebrow">TURNIERTEAM</p><h2>Berechtigungen vergeben</h2><p class="tournament-muted">Weise Mitgliedern für dieses Turnier gezielte Aufgaben zu. Die Eingabe erfolgt über die Benutzer-ID des BadminOne-Kontos.</p></div><span class="tournament-section-mark">🔐</span></div>
+  <div class="tournament-section-head"><div><p class="eyebrow">TURNIERTEAM</p><h2>Verwaltungsmitglieder</h2><p class="tournament-muted">Der Turnierersteller hat automatisch alle Rechte. Weitere Mitglieder erhalten gezielte Aufgaben und können nur ihre eigenen E-Mail-Einstellungen ändern.</p></div><span class="tournament-section-mark">🔐</span></div>
   <div class="management-publish-grid">
-   <div class="tournament-field"><label for="staffUserId">Benutzer-ID (UUID)</label><select id="staffUserId"><option value="">Mitglied auswählen …</option></select></div>
-   <div class="tournament-field"><label for="staffRole">Rolle</label><select id="staffRole"><option value="draw">Auslosungsleitung</option><option value="results">Schiedsrichter / Ergebniserfassung</option><option value="manage">Turnierverwaltung (Vollzugriff)</option></select></div>
+   <div class="tournament-field"><label for="staffUserId">Mitglied suchen und auswählen</label><select id="staffUserId"><option value="">Mitglied auswählen …</option></select></div>
+   <div class="tournament-field"><label for="staffRole">Aufgabe / Berechtigung</label><select id="staffRole"><option value="draw">Auslosungsleitung</option><option value="results">Ergebniserfassung</option><option value="manage">Turnierverwaltung · Vollzugriff</option></select></div>
   </div>
-  <div class="management-publish-actions"><button id="grantStaffRole" class="management-primary-action" type="button">Berechtigung vergeben</button></div>
+  <div class="management-publish-actions"><button id="grantStaffRole" class="management-primary-action" type="button">＋ Verwaltungsmitglied hinzufügen</button></div>
   <div id="staffPermissions" class="management-stats"></div>
-  <p class="management-privacy-note">Berechtigungen gelten nur für das ausgewählte Turnier. Vollzugriff kann alle Turnierbereiche verändern.</p>
+  <p class="management-privacy-note">E-Mail-Benachrichtigungen sind standardmäßig ausgeschaltet. Die Benachrichtigungen innerhalb von BadminOne bleiben davon unberührt.</p>
  </section>
  <section id="mergePanel" class="tournament-filter-panel management-phase-panel" hidden>
   <div class="tournament-section-head"><div><p class="eyebrow">FELDER ZUSAMMENLEGEN</p><h2>Wettbewerbe zusammenführen</h2><p class="tournament-muted">Fasse Turnierfelder zusammen, wenn einzelne Disziplinen oder Altersklassen zu wenige Meldungen haben. Die ursprüngliche Zuordnung jedes Teilnehmers bleibt erhalten.</p></div><span class="tournament-section-mark">⇄</span></div>

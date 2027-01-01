@@ -204,3 +204,16 @@
  .management-member-main{grid-column:auto}
  .management-distribution-grid{grid-template-columns:1fr}
 }
+
+/* Turnierteam: Verwaltungsmitglieder und persönliche E-Mail-Einstellungen */
+.management-staff-card{display:grid;gap:10px;padding:14px;margin:10px 0;border:1px solid #30475f;border-radius:13px;background:#102033}
+.management-staff-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.management-staff-card-head>span:first-child{display:grid;gap:4px;min-width:0}
+.management-staff-card-head strong{color:#f0f6ff;font-size:14px}
+.management-staff-card-head small{color:#a9c1d8;font-size:11px;overflow-wrap:anywhere}
+.management-staff-notifications{margin:0;padding:0;border:1px solid #30475f;border-radius:10px;background:#0d1b2b}
+.management-staff-notifications>summary{padding:11px 13px;cursor:pointer;color:#d9e8f7;font-size:12px;font-weight:800}
+.management-staff-pref-list{display:grid;gap:8px;padding:12px;border-top:1px solid #30475f}
+.management-staff-pref-list .create-check{margin:0}
+.management-staff-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.management-staff-card-head{display:grid}.management-staff-card-head .management-chip{justify-self:start}}
