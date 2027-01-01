@@ -186,6 +186,11 @@ function renderRows(){
  const host=$('registrationRows');
  const openRegistrationIds=new Set([...host.querySelectorAll('details.management-registration-card[open]')].map(card=>card.dataset.registrationId).filter(Boolean));
  const distributionWasOpen=Boolean(host.querySelector('details.management-field-distribution[open]'));
+ const restoreOpenState=()=>{
+  host.querySelectorAll('details.management-registration-card').forEach(card=>{card.open=openRegistrationIds.has(card.dataset.registrationId);});
+  const distribution=host.querySelector('details.management-field-distribution');
+  if(distribution)distribution.open=distributionWasOpen;
+ };
  if(!comp){host.innerHTML='<p class="management-empty">Noch keine Wettbewerbe vorhanden.</p>';return;}
  const regs=state.registrations.filter(r=>r.competition_id===comp.id);
  const regIds=new Set(regs.map(r=>r.id));
@@ -199,7 +204,7 @@ function renderRows(){
  const statusGroups=[['Bestätigte Meldungen',activeRegs.filter(r=>r.status==='confirmed')],['Offene Meldungen',activeRegs.filter(r=>r.status==='pending')],['Warteliste',activeRegs.filter(r=>r.status==='waitlisted')]];
  const configuredFields=(Array.isArray(comp.skill_fields)?comp.skill_fields:[]).map(f=>String(f?.name||'').trim()).filter(Boolean);const fieldDistribution=group=>configuredFields.map(field=>({field,count:group.filter(r=>(r.team_skill_field_override||r.team_skill_field_snapshot)===field).length}));
  const distribution=`<details class="management-field-distribution"><summary>Feldverteilung anzeigen</summary>${statusGroups.map(([label,group])=>`<section class="management-distribution-group"><h4>${esc(label)} · ${group.length}</h4><div class="management-distribution-grid">${fieldDistribution(group).map(item=>`<div><strong>${item.count} × ${item.field}-Feld</strong><span>${esc(fieldRangeLabel(comp,item.field))}</span></div>`).join('')}</div></section>`).join('')}</details>`;
- if(!activeRegs.length){host.innerHTML='<p class="management-empty">Für diesen Wettbewerb liegen noch keine aktiven Meldungen vor.</p>'+distribution;return;}
+ if(!activeRegs.length){host.innerHTML='<p class="management-empty">Für diesen Wettbewerb liegen noch keine aktiven Meldungen vor.</p>'+distribution;restoreOpenState();return;}
  const cards=activeRegs.map(reg=>{
   const teamMembers=members.filter(m=>m.registration_id===reg.id&&m.member_status!=='replaced');
   const isTeam=reg.registration_type==='team';
@@ -219,6 +224,7 @@ function renderRows(){
   return `<details class="management-registration-card" data-registration-id="${esc(reg.id)}"><summary><span class="management-registration-title"><strong>${esc(reg.team_name||reg.display_name||'Meldung ohne Namen')}</strong><small>${teamMembers.length} ${isTeam?'Spieler':'Teilnehmer'} · ${esc(comp.name)}</small></span><span class="management-registration-status">${registrationStatusBadge(reg.status)}</span><span class="management-registration-meta">${isTeam?`Höchste Spielstärke: ${esc(strongest)}`:''}</span></summary><div class="management-registration-body">${memberCards}${teamFieldEditor}${isTeam?`<div class="management-registration-actions"><button class="management-action is-danger" data-cancel-team="${esc(reg.id)}">Team zurückziehen</button></div>`:''}</div></details>`;
  }).join('');
  host.innerHTML=cards+distribution;
+ restoreOpenState();
 }
 async function saveMemberLeagueOverride(memberId,button){
  const select=document.querySelector(`[data-league-override="${CSS.escape(memberId)}"]`);

@@ -135,8 +135,14 @@
       logout.dataset.logoutBound="true";
       logout.addEventListener("click",async()=>{
         try{
-          const client=window.__badminoneSharedNavClient;
-          if(client) await client.auth.signOut();
+          let client=window.__badminoneSharedNavClient;
+          if(!client && window.supabase?.createClient){
+            client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+            window.__badminoneSharedNavClient=client;
+          }
+          if(!client) throw new Error("Supabase ist für die Abmeldung nicht verfügbar.");
+          const {error}=await client.auth.signOut();
+          if(error) throw error;
           location.href="index.html";
         }catch(error){
           console.warn("[BadminOne] Abmeldung fehlgeschlagen:",error);
