@@ -49,6 +49,11 @@
 <section id="publicTeamPlayersDialog" class="public-team-players-dialog" hidden aria-labelledby="publicTeamPlayersTitle" role="dialog" aria-modal="true">
  <div class="team-registration-backdrop" data-public-players-close></div><div class="public-team-players-panel"><div class="team-registration-head"><div><p class="eyebrow">TEAMKADER</p><h2 id="publicTeamPlayersTitle">Spieler</h2></div><button type="button" class="team-registration-close" data-public-players-close aria-label="Schließen">×</button></div><ol id="publicTeamPlayersList" class="public-team-players-list"></ol><div class="team-registration-actions"><button type="button" class="tournament-reset" data-public-players-close>Schließen</button></div></div>
 </section>
+<section id="withdrawTeamDialog" class="team-registration-dialog" hidden aria-labelledby="withdrawTeamTitle" role="dialog" aria-modal="true">
+ <div class="team-registration-backdrop" data-withdraw-team-close></div><div class="team-registration-panel"><div class="team-registration-head"><div><p class="eyebrow">TEAM-ANMELDUNG</p><h2 id="withdrawTeamTitle">Team zurückziehen?</h2><p class="tournament-muted">Möchtest du <strong id="withdrawTeamName">dieses Team</strong> wirklich vom Turnier abmelden?</p></div><button type="button" class="team-registration-close" data-withdraw-team-close aria-label="Schließen">×</button></div>
+  <p>Die Anmeldung wird zurückgezogen. Ein freier Startplatz kann anschließend an ein Team auf der Warteliste vergeben werden. Diese Aktion kann nicht rückgängig gemacht werden.</p><p id="withdrawTeamMessage" class="tournament-message" role="status" aria-live="polite" hidden></p><div class="team-registration-actions"><button type="button" class="tournament-reset" data-withdraw-team-close>Abbrechen</button><button type="button" id="confirmWithdrawTeam" class="tournament-create-link">Ja, Team zurückziehen</button></div>
+ </div>
+</section>
 <p class="tournament-footnote">Die Turnierübersicht zeigt nur öffentlich freigegebene Angaben. Anmeldung, Turnierleitung, Auslosung und Spielbetrieb werden in den nächsten Ausbaustufen ergänzt.</p>
 </main>
 <footer class="footer">BadminOne · All Your Game in One</footer>
