@@ -163,7 +163,7 @@
  <section id="staffPanel" class="tournament-filter-panel management-phase-panel" hidden>
   <div class="tournament-section-head"><div><p class="eyebrow">TURNIERTEAM</p><h2>Verwaltungsmitglieder</h2><p class="tournament-muted">Der Turnierersteller hat automatisch alle Rechte. Weitere Mitglieder erhalten gezielte Aufgaben und können nur ihre eigenen E-Mail-Einstellungen ändern.</p></div><span class="tournament-section-mark">🔐</span></div>
   <div class="management-publish-grid">
-   <div class="tournament-field"><label for="staffUserId">Mitglied suchen und auswählen</label><select id="staffUserId"><option value="">Mitglied auswählen …</option></select></div>
+   <div class="tournament-field"><label for="staffUserSearch">BadminOne-Mitglied suchen</label><input id="staffUserSearch" type="search" autocomplete="off" placeholder="Name eingeben …"><select id="staffUserId" aria-label="Suchergebnis auswählen"><option value="">Mitglied auswählen …</option></select><small id="staffUserSearchHint" class="tournament-muted">Mindestens 2 Zeichen eingeben. Es werden passende BadminOne-Konten angezeigt.</small></div>
    <div class="tournament-field"><label for="staffRole">Aufgabe / Berechtigung</label><select id="staffRole"><option value="draw">Auslosungsleitung</option><option value="results">Ergebniserfassung</option><option value="manage">Turnierverwaltung · Vollzugriff</option></select></div>
   </div>
   <div class="management-publish-actions"><button id="grantStaffRole" class="management-primary-action" type="button">＋ Verwaltungsmitglied hinzufügen</button></div>

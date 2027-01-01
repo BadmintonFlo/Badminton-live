@@ -265,14 +265,8 @@ async function decideRegistration(registrationId,status,button){
 const tournamentRoleLabels={manage:'Turnierverwaltung · Vollzugriff',draw:'Auslosungsleitung',results:'Schiedsrichter / Ergebniserfassung'};
 async function loadTournamentTools(){
  const id=state.selected?.id;if(!id)return;
- const userSelect=$('staffUserId');userSelect.innerHTML='<option value="">Mitglied auswählen …</option>';
- if(state.selected.organizer_club_id){
-  const {data:members}=await state.db.from('club_memberships').select('user_id,player_id').eq('club_id',state.selected.organizer_club_id).eq('status','active').not('user_id','is',null);
-  const playerIds=(members||[]).map(m=>m.player_id).filter(Boolean);
-  const {data:players}=playerIds.length?await state.db.from('players').select('id,name').in('id',playerIds):{data:[]};
-  const names=new Map((players||[]).map(p=>[String(p.id),p.name]));
-  (members||[]).filter(m=>m.user_id).forEach(m=>{const option=document.createElement('option');option.value=m.user_id;option.textContent=`${names.get(String(m.player_id))||'Vereinsmitglied'} · ${m.user_id.slice(0,8)}`;userSelect.appendChild(option);});
- }
+ const userSelect=$('staffUserId');
+ if(userSelect.options.length===0)userSelect.innerHTML='<option value="">Mitglied auswählen …</option>';
  const [{data:permissions,error:permissionError},{data:preferences,error:preferenceError},{data:profiles}]=await Promise.all([
   state.db.from('tournament_permissions').select('id,user_id,permission,created_at').eq('tournament_id',id).order('created_at'),
   state.db.from('tournament_staff_notification_preferences').select('user_id,guest_contact,team_changed,team_recheck,new_team_registration,team_withdrawal,registration_status').eq('tournament_id',id),
@@ -315,6 +309,21 @@ async function saveStaffPreferences(userId,button){
  if(error){message('E-Mail-Einstellungen konnten nicht gespeichert werden. Bitte SQL-Migration einspielen und Berechtigungen prüfen.','is-error');console.error(error);return;}
  message('Persönliche E-Mail-Einstellungen gespeichert.','is-success');
 }
+let staffSearchTimer=null,staffSearchSequence=0;
+async function searchTournamentUsers(){
+ const input=$('staffUserSearch'),select=$('staffUserId'),hint=$('staffUserSearchHint');
+ const term=input.value.trim(),sequence=++staffSearchSequence;
+ select.innerHTML='<option value="">Mitglied auswählen …</option>';
+ if(term.length<2){hint.textContent='Mindestens 2 Zeichen eingeben. Es werden passende BadminOne-Konten angezeigt.';return;}
+ hint.textContent='Suche läuft …';
+ const {data,error}=await state.db.from('profiles').select('id,display_name').ilike('display_name',`%${term.replace(/[%,()]/g,' ').trim()}%`).order('display_name').limit(25);
+ if(sequence!==staffSearchSequence)return;
+ if(error){console.warn('[Turnierteam] Nutzersuche fehlgeschlagen:',error);hint.textContent='Nutzersuche derzeit nicht möglich. Bitte Berechtigungen prüfen.';return;}
+ const rows=(data||[]).filter(p=>p.id&&p.id!==state.selected?.organizer_user_id);
+ rows.forEach(profile=>{const option=document.createElement('option');option.value=profile.id;option.textContent=profile.display_name||'BadminOne-Mitglied';select.appendChild(option);});
+ hint.textContent=rows.length?`${rows.length} passende Konten${rows.length===25?' (maximal 25 angezeigt)':''}. Bitte ein Mitglied auswählen.`:'Keine passenden BadminOne-Konten gefunden.';
+}
+function scheduleTournamentUserSearch(){clearTimeout(staffSearchTimer);staffSearchTimer=setTimeout(searchTournamentUsers,250);}
 async function grantTournamentRole(){
  const userId=$('staffUserId').value.trim(),permission=$('staffRole').value,btn=$('grantStaffRole');
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(userId)){message('Bitte eine gültige Benutzer-UUID eingeben.','is-error');return;}
@@ -324,7 +333,7 @@ async function grantTournamentRole(){
   if(delError)throw delError;
   const {error}=await state.db.from('tournament_permissions').insert({tournament_id:state.selected.id,user_id:userId,permission,granted_by:(await state.db.auth.getUser()).data.user.id});
   if(error)throw error;
-  $('staffUserId').value='';await loadTournamentTools();message('Turnierberechtigung wurde vergeben.','is-success');
+  $('staffUserId').value='';$('staffUserSearch').value='';$('staffUserSearchHint').textContent='Mindestens 2 Zeichen eingeben. Es werden passende BadminOne-Konten angezeigt.';await loadTournamentTools();message('Turnierberechtigung wurde vergeben.','is-success');
  }catch(error){console.error(error);message(`Berechtigung konnte nicht vergeben werden: ${error.message||'Fehler'}`,'is-error');}
  finally{btn.disabled=false;}
 }
@@ -368,6 +377,6 @@ function closeOperation(){const dialog=$('operationDialog');if(typeof dialog.clo
 $('operationsHub').addEventListener('click',e=>{const b=e.target.closest('[data-operation]');if(!b)return;openOperation(b.dataset.operation);});
 $('closeOperationDialog').addEventListener('click',closeOperation);
 $('operationDialog').addEventListener('click',e=>{if(e.target===$('operationDialog'))closeOperation();});
-$('operationDialog').addEventListener('close',()=>{ $('operationFrame').removeAttribute('src');$('operationFrame').hidden=true;['staffPanel','mergePanel','registrationPanel'].forEach(id=>$(id).hidden=true); });$('grantStaffRole').addEventListener('click',grantTournamentRole);$('mergeCompetitions').addEventListener('click',mergeCompetitions);$('staffPermissions').addEventListener('click',e=>{const b=e.target.closest('[data-revoke-permission]');if(b)revokeTournamentRole(b.dataset.revokePermission,b);});$('staffPermissions').addEventListener('click',e=>{const b=e.target.closest('[data-save-staff-prefs]');if(b)saveStaffPreferences(b.dataset.saveStaffPrefs,b);});$('managedTournament').addEventListener('change',e=>loadTournament(e.target.value));$('competitionTabs').addEventListener('click',e=>{const b=e.target.closest('[data-competition]');if(!b)return;state.activeCompetition=b.dataset.competition;renderGuestCompetitionOptions();renderTournament();});$('registrationRows').addEventListener('change',e=>{const select=e.target.closest('[data-league-override]');if(!select)return;const card=select.closest('.management-member-card');const label=card?.querySelector('[data-member-league]');if(!label)return;const league=select.value||label.dataset.originalLeague||'Keine Liga';label.textContent=league;if(select.value){const marker=document.createElement('em');marker.textContent=' (manuell angepasst)';label.appendChild(marker);}});$('registrationRows').addEventListener('click',e=>{const saveLeague=e.target.closest('[data-save-league]');if(saveLeague){saveMemberLeagueOverride(saveLeague.dataset.saveLeague,saveLeague);return;}const saveField=e.target.closest('[data-save-field]');if(saveField){saveRegistrationField(saveField.dataset.saveField,saveField);return;}const decision=e.target.closest('[data-registration-decision]');if(decision){decideRegistration(decision.dataset.registrationId,decision.dataset.registrationDecision,decision);return;}const b=e.target.closest('[data-review]');if(b)saveReview(b.dataset.member,b.dataset.review,b);});$('guestEntryForm').addEventListener('submit',saveGuestEntry);$('guestHasPartner').addEventListener('change',e=>{$('guestPartnerFields').hidden=!e.target.checked;});$('guestCompetition').addEventListener('change',()=>renderGuestCompetitionOptions());
+$('operationDialog').addEventListener('close',()=>{ $('operationFrame').removeAttribute('src');$('operationFrame').hidden=true;['staffPanel','mergePanel','registrationPanel'].forEach(id=>$(id).hidden=true); });$('grantStaffRole').addEventListener('click',grantTournamentRole);$('staffUserSearch').addEventListener('input',scheduleTournamentUserSearch);$('mergeCompetitions').addEventListener('click',mergeCompetitions);$('staffPermissions').addEventListener('click',e=>{const b=e.target.closest('[data-revoke-permission]');if(b)revokeTournamentRole(b.dataset.revokePermission,b);});$('staffPermissions').addEventListener('click',e=>{const b=e.target.closest('[data-save-staff-prefs]');if(b)saveStaffPreferences(b.dataset.saveStaffPrefs,b);});$('managedTournament').addEventListener('change',e=>loadTournament(e.target.value));$('competitionTabs').addEventListener('click',e=>{const b=e.target.closest('[data-competition]');if(!b)return;state.activeCompetition=b.dataset.competition;renderGuestCompetitionOptions();renderTournament();});$('registrationRows').addEventListener('change',e=>{const select=e.target.closest('[data-league-override]');if(!select)return;const card=select.closest('.management-member-card');const label=card?.querySelector('[data-member-league]');if(!label)return;const league=select.value||label.dataset.originalLeague||'Keine Liga';label.textContent=league;if(select.value){const marker=document.createElement('em');marker.textContent=' (manuell angepasst)';label.appendChild(marker);}});$('registrationRows').addEventListener('click',e=>{const saveLeague=e.target.closest('[data-save-league]');if(saveLeague){saveMemberLeagueOverride(saveLeague.dataset.saveLeague,saveLeague);return;}const saveField=e.target.closest('[data-save-field]');if(saveField){saveRegistrationField(saveField.dataset.saveField,saveField);return;}const decision=e.target.closest('[data-registration-decision]');if(decision){decideRegistration(decision.dataset.registrationId,decision.dataset.registrationDecision,decision);return;}const b=e.target.closest('[data-review]');if(b)saveReview(b.dataset.member,b.dataset.review,b);});$('guestEntryForm').addEventListener('submit',saveGuestEntry);$('guestHasPartner').addEventListener('change',e=>{$('guestPartnerFields').hidden=!e.target.checked;});$('guestCompetition').addEventListener('change',()=>renderGuestCompetitionOptions());
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
