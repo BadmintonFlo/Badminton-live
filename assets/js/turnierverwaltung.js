@@ -184,6 +184,8 @@ function fieldRangeLabel(comp,fieldName){
 function renderRows(){
  const comp=state.competitions.find(c=>c.id===state.activeCompetition);
  const host=$('registrationRows');
+ const openRegistrationIds=new Set([...host.querySelectorAll('details.management-registration-card[open]')].map(card=>card.dataset.registrationId).filter(Boolean));
+ const distributionWasOpen=Boolean(host.querySelector('details.management-field-distribution[open]'));
  if(!comp){host.innerHTML='<p class="management-empty">Noch keine Wettbewerbe vorhanden.</p>';return;}
  const regs=state.registrations.filter(r=>r.competition_id===comp.id);
  const regIds=new Set(regs.map(r=>r.id));
@@ -214,7 +216,7 @@ function renderRows(){
   const leagues=teamMembers.map(m=>m.league_override_snapshot||m.league_snapshot).filter(Boolean);
   const strongest=leagues.sort((a,b)=>tournamentLeagues.indexOf(b)-tournamentLeagues.indexOf(a))[0]||'Nicht ermittelt';
   const teamFieldEditor=isTeam?`<div class="management-team-field"><div><strong>Höchste Spielstärke: ${esc(strongest)}</strong><span>Turnierfeld: ${esc(field)} · ${esc(fieldRangeLabel(comp,field))}</span></div><select class="management-note" data-field-select="${esc(reg.id)}">${fieldOptions(comp,reg.team_skill_field_override||'')}</select><input class="management-note" data-field-note="${esc(reg.id)}" maxlength="2000" placeholder="Interne Mannschaftsnotiz für Admins" value="${esc(reg.team_skill_field_note||'')}"><button class="management-action" data-save-field="${esc(reg.id)}">Feld und Notiz speichern</button></div>`:'';
-  return `<details class="management-registration-card"><summary><span class="management-registration-title"><strong>${esc(reg.team_name||reg.display_name||'Meldung ohne Namen')}</strong><small>${teamMembers.length} ${isTeam?'Spieler':'Teilnehmer'} · ${esc(comp.name)}</small></span><span class="management-registration-status">${registrationStatusBadge(reg.status)}</span><span class="management-registration-meta">${isTeam?`Höchste Spielstärke: ${esc(strongest)}`:''}</span></summary><div class="management-registration-body">${memberCards}${teamFieldEditor}${isTeam?`<div class="management-registration-actions"><button class="management-action is-danger" data-cancel-team="${esc(reg.id)}">Team zurückziehen</button></div>`:''}</div></details>`;
+  return `<details class="management-registration-card" data-registration-id="${esc(reg.id)}"><summary><span class="management-registration-title"><strong>${esc(reg.team_name||reg.display_name||'Meldung ohne Namen')}</strong><small>${teamMembers.length} ${isTeam?'Spieler':'Teilnehmer'} · ${esc(comp.name)}</small></span><span class="management-registration-status">${registrationStatusBadge(reg.status)}</span><span class="management-registration-meta">${isTeam?`Höchste Spielstärke: ${esc(strongest)}`:''}</span></summary><div class="management-registration-body">${memberCards}${teamFieldEditor}${isTeam?`<div class="management-registration-actions"><button class="management-action is-danger" data-cancel-team="${esc(reg.id)}">Team zurückziehen</button></div>`:''}</div></details>`;
  }).join('');
  host.innerHTML=cards+distribution;
 }
