@@ -43,7 +43,13 @@
    <form id="teamRegistrationForm"><label for="teamCompetition">Team-Wettbewerb</label><select id="teamCompetition" required></select><label for="teamName">Mannschaftsname</label><input id="teamName" maxlength="120" required placeholder="Name deiner Mannschaft"><p id="teamCompositionStatus" class="tournament-muted" aria-live="polite"></p><div id="teamPlayers" class="team-registration-players"></div><button type="button" id="addTeamPlayer" class="tournament-reset">＋ Spieler hinzufügen</button><p id="teamRegistrationMessage" class="tournament-message" role="status" aria-live="polite" hidden></p><div class="team-registration-actions"><button type="button" class="tournament-reset" data-team-close>Abbrechen</button><button type="submit" id="submitTeamRegistration" class="tournament-create-link">Team verbindlich anmelden</button></div></form>
   </div>
  </section>
- <p class="tournament-footnote">Die Turnierübersicht zeigt nur öffentlich freigegebene Angaben. Anmeldung, Turnierleitung, Auslosung und Spielbetrieb werden in den nächsten Ausbaustufen ergänzt.</p>
+ <section id="publicEntriesDialog" class="public-entries-dialog" hidden aria-labelledby="publicEntriesTitle" role="dialog" aria-modal="true">
+ <div class="team-registration-backdrop" data-public-entries-close></div><div class="public-entries-panel"><div class="team-registration-head"><div><p class="eyebrow">BESTÄTIGTE MANNSCHAFTEN</p><h2 id="publicEntriesTitle">Meldungen</h2><p id="publicEntriesTournament" class="tournament-muted"></p></div><button type="button" class="team-registration-close" data-public-entries-close aria-label="Schließen">×</button></div><div id="publicEntriesContent" class="public-entries-content"></div></div>
+</section>
+<section id="publicTeamPlayersDialog" class="public-team-players-dialog" hidden aria-labelledby="publicTeamPlayersTitle" role="dialog" aria-modal="true">
+ <div class="team-registration-backdrop" data-public-players-close></div><div class="public-team-players-panel"><div class="team-registration-head"><div><p class="eyebrow">TEAMKADER</p><h2 id="publicTeamPlayersTitle">Spieler</h2></div><button type="button" class="team-registration-close" data-public-players-close aria-label="Schließen">×</button></div><ol id="publicTeamPlayersList" class="public-team-players-list"></ol><div class="team-registration-actions"><button type="button" class="tournament-reset" data-public-players-close>Schließen</button></div></div>
+</section>
+<p class="tournament-footnote">Die Turnierübersicht zeigt nur öffentlich freigegebene Angaben. Anmeldung, Turnierleitung, Auslosung und Spielbetrieb werden in den nächsten Ausbaustufen ergänzt.</p>
 </main>
 <footer class="footer">BadminOne · All Your Game in One</footer>
 <script src="assets/js/auth-popup.js?v=20261102"></script>
