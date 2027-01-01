@@ -275,8 +275,14 @@ async function loadTournamentTools(){
  const host=$('staffPermissions');
  const grouped=new Map();(permissions||[]).forEach(p=>{if(!grouped.has(p.user_id))grouped.set(p.user_id,[]);grouped.get(p.user_id).push(p);});
  const profileNames=new Map((profiles||[]).map(p=>[p.id,p.display_name||'BadminOne-Mitglied']));
- const ownerId=state.selected.organizer_user_id;
  const currentUser=(await state.db.auth.getUser()).data.user?.id;
+ // Ältere Turniere können organizer_user_id leer haben. Wenn der angemeldete
+ // Benutzer das Turnier selbst verwaltet und die Spalte leer ist, wird er als
+ // Ersteller angezeigt, statt die Erstellerkarte vollständig auszublenden.
+ const ownerId=state.selected.organizer_user_id||currentUser||null;
+ if(!state.selected.organizer_user_id&&currentUser){
+  console.warn('[Turnierteam] organizer_user_id ist leer; angemeldeter Benutzer wird für diese Ansicht als Ersteller verwendet.');
+ }
  // Das Erstellerprofil separat laden: Die allgemeine Profilliste kann durch RLS
  // oder ihr Limit unvollständig sein. Die Erstellerkarte darf davon nicht abhängen.
  if(ownerId){
@@ -332,7 +338,9 @@ async function searchTournamentUsers(){
  if(sequence!==staffSearchSequence)return;
  if(error){console.warn('[Turnierteam] Nutzersuche fehlgeschlagen:',error);hint.textContent='Nutzersuche derzeit nicht möglich. Bitte Berechtigungen prüfen.';return;}
  const alreadyAdded=new Set([...document.querySelectorAll('[data-staff-member]')].map(el=>el.dataset.staffMember));
- const rows=(data||[]).filter(p=>p.id&&p.id!==state.selected?.organizer_user_id&&!alreadyAdded.has(p.id));
+ const currentUser=(await state.db.auth.getUser()).data.user?.id;
+ const ownerId=state.selected?.organizer_user_id||currentUser;
+ const rows=(data||[]).filter(p=>p.id&&p.id!==ownerId&&!alreadyAdded.has(p.id));
  if(!rows.length){hint.textContent='Keine passenden oder noch nicht eingetragenen BadminOne-Konten gefunden.';return;}
  results.innerHTML=rows.map(profile=>`<button type="button" class="management-staff-search-result" role="option" data-select-staff-user="${esc(profile.id)}" data-staff-name="${esc(profile.display_name||'BadminOne-Mitglied')}"><span class="management-staff-search-avatar" aria-hidden="true">♙</span><span>${esc(profile.display_name||'BadminOne-Mitglied')}</span><span class="management-staff-search-add">Auswählen</span></button>`).join('');
  hint.textContent=`${rows.length} passende Konten${rows.length===25?' (maximal 25 angezeigt)':''}. Bitte ein Mitglied auswählen.`;
