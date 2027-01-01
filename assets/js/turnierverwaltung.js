@@ -273,23 +273,30 @@ async function loadTournamentTools(){
   state.db.from('profiles').select('id,display_name').limit(1000)
  ]);
  const host=$('staffPermissions');
- if(permissionError){host.innerHTML='<span class="management-chip">Berechtigungen konnten nicht geladen werden.</span>';console.warn(permissionError);}
- else {
-  const grouped=new Map();(permissions||[]).forEach(p=>{if(!grouped.has(p.user_id))grouped.set(p.user_id,[]);grouped.get(p.user_id).push(p);});
-  const profileNames=new Map((profiles||[]).map(p=>[p.id,p.display_name||'BadminOne-Mitglied']));
-  const ownerId=state.selected.organizer_user_id;
-  if(ownerId&&!grouped.has(ownerId))grouped.set(ownerId,[]);
-  const prefs=new Map((preferences||[]).map(p=>[p.user_id,p]));
-  const currentUser=(await state.db.auth.getUser()).data.user?.id;
-  const isOwner=currentUser===ownerId;
-  const prefFields=[['guest_contact','Neue Anfrage über das Kontaktformular'],['team_changed','Änderung an einem angemeldeten Team'],['team_recheck','Erneute Prüfung eines geänderten Teams'],['new_team_registration','Neue Teamanmeldung'],['team_withdrawal','Abmeldung eines Teams'],['registration_status','Statusänderung einer Anmeldung']];
-  host.innerHTML=[...grouped.entries()].map(([uid,rows])=>{
-   const owner=uid===ownerId, roleNames=owner?['Alle Rechte']:rows.map(r=>tournamentRoleLabels[r.permission]||r.permission),pref=prefs.get(uid)||{};
-   const canEdit=isOwner||uid===currentUser;
-   const toggles=prefFields.map(([key,label])=>`<label class="create-check"><input type="checkbox" data-staff-pref="${key}" data-staff-user="${esc(uid)}" ${pref[key]===true?'checked':''} ${canEdit?'':'disabled'}><span><strong>${label}</strong></span></label>`).join('');
-   return `<article class="management-staff-card" data-staff-member="${esc(uid)}"><div class="management-staff-card-head"><span><strong>${esc(profileNames.get(uid)||'Verwaltungsmitglied')}</strong><small>${owner?'Turnierersteller':esc(uid)}</small></span><span class="management-chip">${esc(roleNames.join(' · ')||'Keine Rolle')}</span></div><details class="management-edit-section management-staff-notifications"><summary>E-Mail-Benachrichtigungen konfigurieren</summary><div class="management-staff-pref-list">${toggles}<button type="button" class="management-secondary-action" data-save-staff-prefs="${esc(uid)}" ${canEdit?'':'disabled'}>Einstellungen speichern</button></div></details>${isOwner&&!owner?`<div class="management-staff-actions">${rows.map(r=>`<button type="button" class="management-action" data-revoke-permission="${esc(r.id)}">${esc(tournamentRoleLabels[r.permission]||r.permission)} entziehen</button>`).join('')}</div>`:''}</article>`;
-  }).join('')||'<span class="management-chip">Noch keine Verwaltungsmitglieder vorhanden.</span>';
+ const grouped=new Map();(permissions||[]).forEach(p=>{if(!grouped.has(p.user_id))grouped.set(p.user_id,[]);grouped.get(p.user_id).push(p);});
+ const profileNames=new Map((profiles||[]).map(p=>[p.id,p.display_name||'BadminOne-Mitglied']));
+ const ownerId=state.selected.organizer_user_id;
+ const currentUser=(await state.db.auth.getUser()).data.user?.id;
+ // Das Erstellerprofil separat laden: Die allgemeine Profilliste kann durch RLS
+ // oder ihr Limit unvollständig sein. Die Erstellerkarte darf davon nicht abhängen.
+ if(ownerId){
+  grouped.set(ownerId,grouped.get(ownerId)||[]);
+  const {data:ownerProfile,error:ownerProfileError}=await state.db.from('profiles').select('id,display_name').eq('id',ownerId).maybeSingle();
+  if(ownerProfile?.display_name)profileNames.set(ownerId,ownerProfile.display_name);
+  else if(ownerProfileError)console.warn('[Turnierteam] Erstellerprofil konnte nicht separat geladen werden:',ownerProfileError);
  }
+ const isOwner=currentUser===ownerId;
+ const prefs=new Map((preferences||[]).map(p=>[p.user_id,p]));
+ const prefFields=[['guest_contact','Neue Anfrage über das Kontaktformular'],['team_changed','Änderung an einem angemeldeten Team'],['team_recheck','Erneute Prüfung eines geänderten Teams'],['new_team_registration','Neue Teamanmeldung'],['team_withdrawal','Abmeldung eines Teams'],['registration_status','Statusänderung einer Anmeldung']];
+ const cards=[...grouped.entries()].map(([uid,rows])=>{
+  const owner=uid===ownerId,roleNames=owner?['Alle Rechte']:rows.map(r=>tournamentRoleLabels[r.permission]||r.permission),pref=prefs.get(uid)||{};
+  const canEdit=isOwner||uid===currentUser;
+  const displayName=profileNames.get(uid)||(owner?'Turnierersteller':'BadminOne-Mitglied');
+  const toggles=prefFields.map(([key,label])=>`<label class="create-check"><input type="checkbox" data-staff-pref="${key}" data-staff-user="${esc(uid)}" ${pref[key]===true?'checked':''} ${canEdit?'':'disabled'}><span><strong>${label}</strong></span></label>`).join('');
+  return `<article class="management-staff-card" data-staff-member="${esc(uid)}"><div class="management-staff-card-head"><span><strong>${esc(displayName)}</strong><small>${owner?'Turnierersteller':esc(uid)}</small></span><span class="management-chip">${esc(roleNames.join(' · ')||'Keine Rolle')}</span></div><details class="management-edit-section management-staff-notifications"><summary>E-Mail-Benachrichtigungen konfigurieren</summary><div class="management-staff-pref-list">${toggles}<button type="button" class="management-secondary-action" data-save-staff-prefs="${esc(uid)}" ${canEdit?'':'disabled'}>Einstellungen speichern</button></div></details>${isOwner&&!owner?`<div class="management-staff-actions">${rows.map(r=>`<button type="button" class="management-action" data-revoke-permission="${esc(r.id)}">${esc(tournamentRoleLabels[r.permission]||r.permission)} entziehen</button>`).join('')}</div>`:''}</article>`;
+ }).join('');
+ const warning=permissionError?'<span class="management-chip">Weitere Berechtigungen konnten nicht geladen werden. Die Erstellerrechte werden trotzdem angezeigt.</span>':'';
+ host.innerHTML=warning+(cards||'<span class="management-chip">Noch keine Verwaltungsmitglieder vorhanden.</span>');
  if(preferenceError)console.warn('[Turnierteam] E-Mail-Einstellungen konnten nicht geladen werden. Ist die SQL-Migration bereits eingespielt?',preferenceError);
  const active=state.competitions.filter(c=>c.status!=='merged');
  const target=$('mergeTarget'),sources=$('mergeSources');
