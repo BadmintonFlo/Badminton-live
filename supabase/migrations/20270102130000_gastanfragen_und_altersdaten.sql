@@ -1,5 +1,4 @@
 -- BadminOne: Turnieranfragen ohne Konto und Schutz der Geburtsjahre
--- ENTWURF - erst nach Freigabe in Supabase einspielen.
 
 begin;
 

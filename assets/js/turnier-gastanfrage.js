@@ -44,7 +44,7 @@ function build() {
     <button type="button" id="guestRequestAdd" class="tournament-reset">＋ Spieler hinzufügen</button>
     <label>Nachricht (optional)<textarea id="guestRequestText" maxlength="1000" rows="3"></textarea></label>
     <div class="guest-request-trap" aria-hidden="true"><label>Webseite<input id="guestRequestWebsite" tabindex="-1" autocomplete="off"></label></div>
-    <label class="guest-request-consent"><input id="guestRequestConsent" type="checkbox"><span>Ich stimme zu, dass die Turnierleitung diese Angaben zur Bearbeitung der Anfrage speichert. Die genannten Spieler sind damit einverstanden.</span></label>
+    <label class="guest-request-consent"><input id="guestRequestConsent" type="checkbox"><span>Ich stimme zu, dass die Turnierleitung diese Angaben zur Bearbeitung der Anfrage speichert. Die genannten Spieler sind damit einverstanden. Es gilt die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
     <p id="guestRequestMessage" class="tournament-message" role="alert" hidden></p>
     <div class="team-registration-actions"><button type="button" class="tournament-reset" data-guest-close>Abbrechen</button><button type="submit" id="guestRequestSubmit" class="tournament-create-link">Anfrage senden</button></div>
    </form>

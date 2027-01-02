@@ -296,3 +296,22 @@
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
+
+/* Impressum und Datenschutz auf jeder Seite verlinken (nicht in eingebetteten Ansichten). */
+(() => {
+  "use strict";
+  const add=()=>{
+    if(window.self!==window.top||document.querySelector(".legal-links"))return;
+    let footer=document.querySelector("body > footer, footer.footer, footer.player-footer, footer.stats-footer");
+    if(!footer){footer=document.createElement("footer");footer.className="footer";document.body.append(footer);}
+    const nav=document.createElement("nav");
+    nav.className="legal-links";nav.setAttribute("aria-label","Rechtliches");
+    nav.style.cssText="display:flex;justify-content:center;gap:18px;margin-top:8px";
+    [["impressum.html","Impressum"],["datenschutz.html","Datenschutz"]].forEach(([href,label])=>{
+      const a=document.createElement("a");a.href=href;a.textContent=label;
+      a.style.cssText="color:#8ecbff;padding:6px 4px";nav.append(a);
+    });
+    footer.append(nav);
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add,{once:true});else add();
+})();

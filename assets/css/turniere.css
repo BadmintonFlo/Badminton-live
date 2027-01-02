@@ -155,3 +155,4 @@
 .team-registration-panel .guest-request-consent input{width:22px;min-height:22px;height:22px;margin:0}
 .guest-request-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:600px){#guestRequestDialog .team-player-fields{grid-template-columns:minmax(0,1fr)}}
+.guest-request-consent a{color:#9ed2ff}
