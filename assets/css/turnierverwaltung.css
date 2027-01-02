@@ -233,3 +233,13 @@
 .management-staff-search-selected small{display:block;margin-top:2px;color:#a9c1d8;font-size:11px}
 .management-staff-search-clear{width:28px;height:28px;border:1px solid #38536b;border-radius:8px;background:transparent;color:#e8f1fb;font-size:19px;cursor:pointer}
 @media(max-width:700px){.management-staff-add-grid{grid-template-columns:1fr}}
+
+/* Anfragen ohne Konto */
+.guest-inbox{margin:18px 0;padding:16px;border:1px solid rgba(251,191,36,.4);border-radius:16px}
+.guest-inbox[hidden]{display:none}
+.guest-inbox h3{margin:0 0 6px}
+.guest-inbox-players{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.guest-inbox-players li{display:flex;flex-wrap:wrap;gap:4px 12px}
+.guest-inbox-contact{overflow-wrap:anywhere}
+.guest-inbox-contact a{color:#9ed2ff}
+.guest-inbox-text{white-space:pre-wrap;overflow-wrap:anywhere}

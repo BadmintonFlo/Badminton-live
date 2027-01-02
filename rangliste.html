@@ -678,6 +678,14 @@ async function openTeamRanking(teamId){
    if(baxError)console.warn('Öffentliche BAX-Werte für Rangliste konnten nicht geladen werden:',baxError.message);
    else for(const row of (baxRows||[])){if(!baxByPlayer.has(String(row.player_id)))baxByPlayer.set(String(row.player_id),{});baxByPlayer.get(String(row.player_id))[row.discipline]=row;}
   }
+  // Altersklasse ist freiwillig: fehlt das Leserecht oder der Wert, bleibt die Liste unverändert.
+  const ageByPlayer=new Map();
+  if(rankingPlayerIds.length){
+   const {data:ageRows,error:ageError}=await sb.from('players').select('id,turnierde_age_class').in('id',rankingPlayerIds);
+   if(ageError)console.warn('Altersklassen konnten nicht geladen werden:',ageError.message);
+   else for(const row of (ageRows||[]))if(row.turnierde_age_class)ageByPlayer.set(String(row.id),row.turnierde_age_class);
+  }
+  const ageTag=playerId=>{const age=ageByPlayer.get(String(playerId));return age?` <small class="ranking-age-class" title="Altersklasse">${esc(age)}</small>`:'';};
   const baxCell=(playerId,discipline)=>{
    const row=baxByPlayer.get(String(playerId))?.[discipline];
    const value=row?.bax_value_raw??row?.bax_value_numeric;
@@ -685,7 +693,7 @@ async function openTeamRanking(teamId){
   };
   const sections=['Herren','Damen'].map(g=>{
    const list=ranked.filter(r=>normalizeGender(r.gender)===g);
-   return `<section class="ranking-modal-section"><h3>${g}</h3><div class="ranking-bax-head"><span>Platz</span><span>Spieler</span><span>Einzel</span><span>Doppel</span><span>Mixed</span></div>${list.length?list.map((r,i)=>`<div class="ranking-player ranking-player-bax"><div class="ranking-rank">${officialRanking&&r.rank_position!=null?Number(r.rank_position):i+1}.</div><div class="ranking-player-name">${r.player_id?`<a class="ranking-community-player-link" href="#" data-community-player-id="${esc(r.player_id)}" data-community-player-name="${esc(r.player_name)}">${esc(r.player_name)}</a>`:esc(r.player_name)}</div><div class="ranking-bax-value">${r.player_id?baxCell(r.player_id,'Einzel'):'–'}</div><div class="ranking-bax-value">${r.player_id?baxCell(r.player_id,'Doppel'):'–'}</div><div class="ranking-bax-value">${r.player_id?baxCell(r.player_id,'Mixed'):'–'}</div></div>`).join(''):'<p class="ranking-hint">Keine Spieler eingetragen.</p>'}</section>`;
+   return `<section class="ranking-modal-section"><h3>${g}</h3><div class="ranking-bax-head"><span>Platz</span><span>Spieler</span><span>Einzel</span><span>Doppel</span><span>Mixed</span></div>${list.length?list.map((r,i)=>`<div class="ranking-player ranking-player-bax"><div class="ranking-rank">${officialRanking&&r.rank_position!=null?Number(r.rank_position):i+1}.</div><div class="ranking-player-name">${r.player_id?`<a class="ranking-community-player-link" href="#" data-community-player-id="${esc(r.player_id)}" data-community-player-name="${esc(r.player_name)}">${esc(r.player_name)}</a>${ageTag(r.player_id)}`:esc(r.player_name)}</div><div class="ranking-bax-value">${r.player_id?baxCell(r.player_id,'Einzel'):'–'}</div><div class="ranking-bax-value">${r.player_id?baxCell(r.player_id,'Doppel'):'–'}</div><div class="ranking-bax-value">${r.player_id?baxCell(r.player_id,'Mixed'):'–'}</div></div>`).join(''):'<p class="ranking-hint">Keine Spieler eingetragen.</p>'}</section>`;
   }).join('');
   body.innerHTML=(officialRanking?'':'<p class="ranking-modal-note">Noch keine offizielle Rangfolge veröffentlicht – angezeigt wird der aktuelle Kader, alphabetisch sortiert.</p>')+sections;
   body.querySelectorAll('[data-community-player-id]').forEach(link=>link.addEventListener('click',event=>{

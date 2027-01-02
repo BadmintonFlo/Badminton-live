@@ -7,9 +7,10 @@
 <link rel="stylesheet" href="assets/css/badminton-header.css?v=20261102">
 <link rel="stylesheet" href="assets/css/auth-popup.css?v=20261102">
 <link rel="stylesheet" href="assets/css/turniere.css?v=20261214-3">
-<link rel="stylesheet" href="assets/css/turnierverwaltung.css?v=20270101-staffprefs1">
+<link rel="stylesheet" href="assets/css/turnierverwaltung.css?v=20270102-gast1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/turnierverwaltung.js?v=20270101-staffprefs4" defer></script>
+<script src="assets/js/turnier-gastanfragen-verwaltung.js?v=20270102-gast1" defer></script>
+<script src="assets/js/turnierverwaltung.js?v=20270102-gast1" defer></script>
 </head>
 <body>
 <nav id="platformNav" aria-label="Hauptnavigation">
@@ -154,6 +155,12 @@
     <p id="guestEntryMessage" class="tournament-message" role="status" hidden></p>
    </form>
   </details>
+  <section id="guestInbox" class="guest-inbox" aria-labelledby="guestInboxTitle" hidden>
+   <h3 id="guestInboxTitle">Anfragen ohne Konto <span id="guestInboxCount" class="management-chip">0</span></h3>
+   <p class="tournament-muted">Beim Annehmen entsteht die fertige Meldung mit allen Spielern. Die angegebenen Ligen gelten damit als geprüft.</p>
+   <p id="guestInboxMessage" class="tournament-message" role="status" hidden></p>
+   <div id="guestInboxRows" class="management-registration-list"></div>
+  </section>
   <div id="competitionTabs" class="management-tabs" aria-label="Wettbewerbe"></div>
   <div id="registrationStats" class="management-stats"></div>
   <div id="registrationRows" class="management-registration-list"><p class="management-empty">Bitte wähle ein Turnier.</p></div>
