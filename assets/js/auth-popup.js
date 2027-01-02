@@ -1,8 +1,5 @@
 (() => {
   "use strict";
-  const pageName = location.pathname.split("/").pop() || "index.html";
-  const allowed = new Set(["index.html","vereine.html","mannschaft.html","live.html","spielplan.html","aufstellung.html","profil.html","rangliste.html","moderator.html","passwort.html","community.html","community-feed.html","bax-abgleich.html"]);
-  const returnPage = allowed.has(pageName.toLowerCase()) ? pageName : "index.html";
   const dialog = document.createElement("dialog");
   dialog.className = "auth-popup-dialog";
   dialog.setAttribute("aria-label", "Bei BadminOne anmelden");
@@ -22,6 +19,7 @@
   document.body.append(dialog);
   function openAuth(mode) {
     const selected = mode === "register" ? "register" : "login";
+    const returnPage = (location.pathname.split("/").pop() || "index.html") + location.search + location.hash;
     frame.src = `login.html?embed=1&mode=${selected}&return=${encodeURIComponent(returnPage)}`;
     if (!dialog.open) dialog.showModal();
   }
@@ -36,8 +34,8 @@
     if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
     if (event.data?.type === "badminone-auth-success") {
       closeAuth();
-      // Navigation und Rollen aktualisieren, ohne die aktuelle Seite neu zu laden.
-      window.dispatchEvent(new CustomEvent("badminone:auth-updated"));
+      // Dieselbe Seite neu laden, damit alle Inhalte zum angemeldeten Konto passen.
+      location.reload();
     }
   });
   window.openBadminAuth = openAuth;

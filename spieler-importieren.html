@@ -247,7 +247,7 @@ document.getElementById('confirmAllSafeImports').addEventListener('click',async(
 document.getElementById('turnierPreviewTableWrap').addEventListener('click',async e=>{const b=e.target.closest('.confirmTurnierImport');if(!b)return;const id=Number(b.dataset.id),possible=b.dataset.duplicate==='1';if(possible&&!confirm('Dieser Name kann bereits existieren. Hast du Vereinszugehörigkeit und Identität geprüft und möchtest du trotzdem importieren?'))return;if(!confirm('Import wirklich bestätigen? Ein eindeutiger vorhandener Spieler wird verknüpft; andernfalls wird ein neuer Spieler angelegt.'))return;b.disabled=true;const status=document.getElementById('turnierStagingStatus');message(status,'Import wird bestätigt …','');try{const {data,error}=await sb.rpc('confirm_turnierde_player_import',{p_staging_id:id,p_confirm_name_duplicate:possible});if(error)throw error;message(status,'Import erfolgreich. Spieler-ID: '+String(data),'success');await loadTurnierStaging();}catch(err){message(status,'Import fehlgeschlagen: '+(err?.message||String(err)),'error');b.disabled=false;}});
 initializePage().catch(err=>message(document.getElementById('accessStatus'),'Seite konnte nicht initialisiert werden: '+(err?.message||String(err)),'error'));
 </script>
-<script src="assets/js/shared-nav.js?v=20270102-legal1"></script>
-<script src="assets/js/auth-popup.js?v=20261112"></script>
+<script src="assets/js/shared-nav.js?v=20270102-return1"></script>
+<script src="assets/js/auth-popup.js?v=20270102-return1"></script>
 </body>
 </html>

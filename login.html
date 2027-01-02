@@ -82,48 +82,37 @@
     }
   }
 
-  // Only allow relative HTML pages on this site; no external redirect destinations.
-  const allowedPages = new Set([
-    "index.html","vereine.html","mannschaft.html","mannschaftsverwaltung.html",
-    "live.html","spielerstatistik.html","spielplan.html","aufstellung.html",
-    "spielbericht.html","profil.html","community.html","community-feed.html","rangliste.html","Rangliste.html","Rangliste_aus_Mannschaften.html","moderator.html","admin.html","passwort.html"
-  ]);
-  // Diese Ziele leiten nicht angemeldete Nutzer häufig direkt wieder zur Anmeldung.
-  // Sie sind deshalb kein sinnvolles Zurück-Ziel von der Login-Seite.
-  const authGatePages = new Set(["profil.html", "moderator.html", "admin.html"]);
-
-  function canonicalPage(value) {
+  // Rücksprungziel: nur HTML-Seiten dieser Website, nie fremde Adressen.
+  // Liefert Seite samt Parametern, z. B. "turnier-live.html?id=…", sonst null.
+  function sitePage(value) {
     if (!value) return null;
-    const clean = value.split(/[?#]/)[0].split("/").pop();
-    return [...allowedPages].find(p => p.toLowerCase() === clean.toLowerCase()) || null;
+    try {
+      const base = new URL(".", location.href), url = new URL(value, base);
+      if (url.origin !== location.origin || !url.pathname.startsWith(base.pathname)) return null;
+      const page = url.pathname.slice(base.pathname.length) || "index.html";
+      if (!/^[\w-]+\.html$/.test(page) || page.toLowerCase() === "login.html") return null;
+      return page + url.search + url.hash;
+    } catch (_) { return null; }
   }
+  const pageOf = target => target.split(/[?#]/)[0].toLowerCase();
 
   function getReturnTarget() {
-    const requested = canonicalPage(params.get("return"));
-    if (requested && !authGatePages.has(requested.toLowerCase())) return requested;
-
-    try {
-      if (document.referrer) {
-        const ref = new URL(document.referrer);
-        const previous = ref.origin === location.origin
-          ? canonicalPage(ref.pathname)
-          : null;
-        if (previous && !authGatePages.has(previous.toLowerCase()) &&
-            previous.toLowerCase() !== "login.html") {
-          return previous;
-        }
-      }
-    } catch (_) {}
-    return "index.html";
+    const requested = sitePage(params.get("return")), previous = sitePage(document.referrer);
+    // Nennt der Link nur die Seite, ergänzt die vorherige Adresse deren Parameter.
+    if (requested && previous && requested.toLowerCase() === pageOf(previous)) return previous;
+    return requested || previous || "index.html";
   }
 
   const returnTarget = getReturnTarget();
-  $("backLink").href = returnTarget;
-  $("backLink").textContent = returnTarget === "index.html" ? "← Zur Startseite" : "← Zurück";
+  // Diese Seiten schicken Nutzer ohne Anmeldung sofort wieder hierher. Nach dem
+  // Anmelden sind sie das richtige Ziel, für "Zurück" ohne Anmeldung nicht.
+  const loginOnly = new Set(["profil.html", "moderator.html", "admin.html", "spielerprofil-detail.html"]);
+  const backTarget = loginOnly.has(pageOf(returnTarget)) ? "index.html" : returnTarget;
+  $("backLink").href = backTarget;
+  $("backLink").textContent = pageOf(backTarget) === "index.html" ? "← Zur Startseite" : "← Zurück";
   $("backLink").addEventListener("click", event => {
     event.preventDefault();
-    // Verhindert, dass ein geschützter Bereich direkt wieder auf Login umleitet.
-    location.replace(returnTarget || "index.html");
+    location.replace(backTarget);
   });
 
   let supabaseClient = null;

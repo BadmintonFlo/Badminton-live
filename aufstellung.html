@@ -1114,8 +1114,8 @@ document.addEventListener("click",event=>{
   document.addEventListener("click",function(event){if(!event.target.closest(".pn-profile-wrap"))closeMenu();});
   document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMenu();});
 
-  if(login)login.addEventListener("click",function(){location.href="login.html?return=aufstellung.html";});
-  if(register)register.addEventListener("click",function(){location.href="login.html?mode=register&return=aufstellung.html";});
+  if(login)login.addEventListener("click",function(){location.href="login.html?return="+encodeURIComponent(location.pathname.split("/").pop()+location.search);});
+  if(register)register.addEventListener("click",function(){location.href="login.html?mode=register&return="+encodeURIComponent(location.pathname.split("/").pop()+location.search);});
   if(logout)logout.addEventListener("click",async function(){
     logout.disabled=true;
     try{const result=await sb.auth.signOut();if(result.error)throw result.error;location.href="index.html";}
@@ -1136,6 +1136,6 @@ document.addEventListener("click",event=>{
   sb.auth.onAuthStateChange((_event,session)=>showAuthState(session));
 })();
 </script>
-<script src="assets/js/shared-nav.js?v=20270102-legal1"></script>
+<script src="assets/js/shared-nav.js?v=20270102-return1"></script>
 </body>
 </html>

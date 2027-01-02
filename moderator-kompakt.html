@@ -1291,12 +1291,12 @@ sb.auth.onAuthStateChange(async(event,session)=>{
 
   if (login) {
     login.addEventListener("click", function () {
-      window.location.href = "login.html?return=moderator.html";
+      window.location.href = "login.html?return=" + encodeURIComponent(location.pathname.split("/").pop()+location.search);
     });
   }
   if (register) {
     register.addEventListener("click", function () {
-      window.location.href = "login.html?return=moderator.html&mode=register";
+      window.location.href = "login.html?mode=register&return=" + encodeURIComponent(location.pathname.split("/").pop()+location.search);
     });
   }
   if (logout) {
@@ -1329,6 +1329,6 @@ sb.auth.onAuthStateChange(async(event,session)=>{
 })();
 </script>
 
-<script src="assets/js/shared-nav.js?v=20270102-legal1" defer></script>
+<script src="assets/js/shared-nav.js?v=20270102-return1" defer></script>
 </body>
 </html>

@@ -315,3 +315,24 @@
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add,{once:true});else add();
 })();
+
+/* Anmeldung: nach dem Login zurück zur aktuellen Seite, samt Parametern. */
+(() => {
+  "use strict";
+  const here=()=>(location.pathname.split("/").pop()||"index.html")+location.search+location.hash;
+  // Anmeldelinks erhalten die Rücksprungadresse erst beim Klick, dann ist sie aktuell.
+  document.addEventListener("click",event=>{
+    const link=event.target.closest?.('a[href*="login.html"]');
+    if(!link)return;
+    const url=new URL(link.href);
+    url.searchParams.set("return",here());
+    link.href=url.href;
+  },true);
+  // Seiten ohne Anmeldefenster öffnen die Anmeldeseite.
+  document.addEventListener("click",event=>{
+    const trigger=event.target.closest?.("[data-auth-open]:not(.pn-profile-btn)");
+    if(!trigger||window.openBadminAuth)return;
+    event.preventDefault();
+    location.href=`login.html?mode=${trigger.dataset.authOpen==="register"?"register":"login"}&return=${encodeURIComponent(here())}`;
+  });
+})();
